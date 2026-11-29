@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://natumass.com/sitemap.xml
