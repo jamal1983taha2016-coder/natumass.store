@@ -21,6 +21,7 @@
   <!-- DNS Prefetch & Performance Hints -->
   <link rel="dns-prefetch" href="https://wa.me" />
   <link rel="dns-prefetch" href="https://hnckntnwruchargtfqmh.supabase.co" />
+  <link rel="dns-prefetch" href="https://script.google.com" />
 
   <!-- Structured Product Data (Schema.org JSON-LD) -->
   <script id="natumass-jsonld" type="application/ld+json">
@@ -205,7 +206,7 @@
       </div>
     </div>
 
-    <!-- Sticky Header (Strictly Constrained for All Mobile Screens >= 320px) -->
+    <!-- Sticky Header -->
     <header class="sticky top-0 z-40 w-full bg-emeraldDeepest/95 backdrop-blur-md border-b border-goldDesert/25 text-creamWarm shadow-lg">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
         <!-- Brand Logo -->
@@ -274,7 +275,7 @@
           <button
             type="button"
             onclick="requestAdminAccess()"
-            title="لوحة تحكم الإدارة (Supabase Backend)"
+            title="لوحة تحكم الإدارة (Supabase + Google Sheets)"
             class="inline-flex items-center gap-1 bg-white/10 hover:bg-goldDesert hover:text-emeraldDeepest text-creamWarm border border-white/20 text-xs font-cairo font-bold px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl transition-all shrink-0"
           >
             <span>🔐</span>
@@ -985,7 +986,7 @@
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-creamWarm/60 text-center sm:text-start">
-          <span id="footer-copyright">© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦 (v2.2)</span>
+          <span id="footer-copyright">© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦 (v2.3)</span>
           <span id="footer-storage-note">منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.</span>
         </div>
       </div>
@@ -1075,7 +1076,7 @@
 
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: ADMIN BACKEND DASHBOARD (SUPABASE FULL-STACK CMS)             -->
+  <!-- VIEW 2: ADMIN BACKEND DASHBOARD (SUPABASE + GOOGLE SHEETS)            -->
   <!-- ===================================================================== -->
   <div id="admin-backend-view" class="hidden min-h-screen bg-slate-100 text-charcoal pb-20">
     <header class="sticky top-0 z-40 bg-emeraldDeepest text-white border-b-2 border-goldDesert shadow-lg">
@@ -1084,7 +1085,7 @@
           <span class="w-9 h-9 rounded-xl bg-goldDesert text-emeraldDeepest font-cairo font-black flex items-center justify-center text-lg shrink-0">⚙️</span>
           <div class="min-w-0">
             <h1 class="font-cairo font-black text-sm sm:text-lg text-goldLight leading-none truncate">لوحة تحكم الإدارة — NATUMASS Backend</h1>
-            <span class="text-[11px] text-creamWarm/75 block truncate">إدارة حقيقية متصلة بقاعدة بيانات Supabase &amp; Storage</span>
+            <span class="text-[11px] text-creamWarm/75 block truncate">إدارة حقيقية متصلة بقاعدة بيانات Supabase + Google Sheets</span>
           </div>
         </div>
 
@@ -1138,7 +1139,7 @@
             ❓ الأسئلة الشائعة
           </button>
           <button type="button" onclick="switchAdminTab('settings')" data-admin-tab="settings" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
-            🎛️ الأقسام والنشر
+            🎛️ الأقسام والربط (Google Sheets)
           </button>
         </div>
       </div>
@@ -1415,7 +1416,7 @@
         </div>
       </section>
 
-      <!-- TAB 7: SECTIONS VISIBILITY, SUPABASE CONFIG & CLOUDFLARE DEPLOYMENT -->
+      <!-- TAB 7: SECTIONS VISIBILITY, GOOGLE SHEETS SYNC & CLOUDFLARE DEPLOYMENT -->
       <section id="admin-panel-settings" class="admin-panel hidden space-y-6">
         <!-- Section Toggles -->
         <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
@@ -1455,10 +1456,26 @@
           </div>
         </div>
 
-        <!-- Brand & WhatsApp Settings -->
+        <!-- Brand, WhatsApp & Google Sheets Settings -->
         <form id="admin-general-settings-form" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <h2 class="font-cairo font-black text-lg text-charcoal border-b border-slate-100 pb-3">⚙️ إعدادات البراند، الواتساب، والتتبع (Supabase)</h2>
+          <h2 class="font-cairo font-black text-lg text-charcoal border-b border-slate-100 pb-3">📊 إعدادات البراند، الواتساب، والربط التلقائي مع Google Sheets</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2 bg-emerald-50/80 border-2 border-emeraldNatural/40 rounded-2xl p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="set-gsheet-url" class="font-cairo font-black text-sm text-emeraldDeepest">📗 رابط Google Apps Script Web App URL (لحفظ الطلبات في Google Sheets تلقائياً):</label>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="copyGoogleAppsScriptCode()" class="bg-emeraldDeepest text-goldLight font-cairo font-bold text-xs px-3 py-1.5 rounded-xl hover:bg-emeraldRoyal">
+                    📋 نسخ كود Google Apps Script
+                  </button>
+                  <button type="button" onclick="testGoogleSheetsConnection()" class="bg-emeraldNatural text-white font-cairo font-bold text-xs px-3 py-1.5 rounded-xl hover:brightness-105">
+                    🧪 إرسال صف تجريبي الآن
+                  </button>
+                </div>
+              </div>
+              <input id="set-gsheet-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full rounded-xl border border-emeraldRoyal/30 bg-white px-3.5 py-2.5 text-xs font-mono text-left" />
+              <p class="text-[11px] text-slate-600">بمجرد لصق الرابط وحفظ الإعدادات، كل طلبية جديدة من الزبائن ستُسجَّل تلقائياً في قاعدة بيانات Supabase <strong>وفي نفس اللحظة</strong> تُضاف كصف جديد في جدول Google Sheets الخاص بك!</p>
+            </div>
+
             <div>
               <label class="block text-xs font-bold text-charcoal mb-1">اسم البراند في الهيدر</label>
               <input id="set-brand-title" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold" />
@@ -1490,23 +1507,23 @@
           </div>
 
           <button type="submit" class="bg-emeraldDeepest hover:bg-emeraldRoyal text-goldLight font-cairo font-black text-sm py-3 px-6 rounded-xl shadow transition-all">
-            💾 حفظ الإعدادات العامة في Supabase
+            💾 حفظ الإعدادات ورابط Google Sheets في Supabase
           </button>
         </form>
 
-        <!-- Supabase Setup & Cloudflare Pages Deployment Kit -->
+        <!-- Deployment & Export Kit -->
         <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
           <div class="border-b border-slate-100 pb-3">
-            <h2 class="font-cairo font-black text-xl text-charcoal">🚀 إعداد Supabase والنشر على GitHub و Cloudflare Pages</h2>
-            <p class="text-xs text-slate-500">خطوات التفعيل النهائي لقاعدة البيانات وترويسات الأمان لنطاق <strong>natumass.com</strong>.</p>
+            <h2 class="font-cairo font-black text-xl text-charcoal">🚀 التصدير والنشر على GitHub و Cloudflare Pages</h2>
+            <p class="text-xs text-slate-500">أدوات التصدير والنسخ الاحتياطي وترويسات الأمان لنطاق <strong>natumass.com</strong>.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
             <button type="button" onclick="exportStandaloneStoreHTML()" class="bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs py-3 px-4 rounded-xl shadow-goldGlow">
               🚀 تحميل ملف الموقع (index.html)
             </button>
-            <button type="button" onclick="copyCloudflareFunctionCode()" class="bg-emeraldDeepest text-goldLight font-cairo font-bold text-xs py-3 px-4 rounded-xl">
-              ⚡ نسخ كود Cloudflare Function
+            <button type="button" onclick="copyGoogleAppsScriptCode()" class="bg-emeraldDeepest text-goldLight font-cairo font-bold text-xs py-3 px-4 rounded-xl">
+              📗 نسخ كود Google Apps Script
             </button>
             <button type="button" onclick="copyCloudflareHeadersCode()" class="bg-slate-800 text-white font-cairo font-bold text-xs py-3 px-4 rounded-xl">
               🛡️ نسخ ملف الأمان (_headers)
@@ -1552,7 +1569,7 @@
     </div>
   </div>
 
-  <!-- Legal Policy Modal (Shipping/Returns & Privacy Law 09-08) -->
+  <!-- Legal Policy Modal -->
   <div id="legal-policy-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-goldDesert space-y-4 animate-fadeUp relative max-h-[88vh] overflow-y-auto">
       <button type="button" onclick="closeLegalModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
@@ -1638,7 +1655,7 @@
   <div id="toast-notification" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-emeraldDeepest text-goldLight border-2 border-goldDesert font-cairo font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-2xl animate-fadeUp text-center max-w-[92vw]"></div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT ENGINE (SUPABASE FULL-STACK + BILINGUAL AR/FR + ADMIN)     -->
+  <!-- JAVASCRIPT ENGINE (SUPABASE + GOOGLE SHEETS + BILINGUAL AR/FR)        -->
   <!-- ===================================================================== -->
   <script id="natumass-app-script">
     const SUPABASE_URL = 'https://hnckntnwruchargtfqmh.supabase.co';
@@ -1650,7 +1667,7 @@
 
     let isSupabaseSchemaReady = false;
     let currentAdminUser = null;
-    const DB_STORAGE_KEY = 'natumass_cms_db_v6';
+    const DB_STORAGE_KEY = 'natumass_cms_db_v7';
 
     const WHATSAPP_SVG_ICON = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.616h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2Zm0 23.404h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.962 1.04 1.058-3.864-.252-.402a10.576 10.576 0 0 1-1.624-5.664c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.508 3.112a10.556 10.556 0 0 1 3.108 7.512c0 5.856-4.764 10.596-10.664 10.596Zm5.826-7.95c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.522-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.458.208 2.008.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374Z"/></svg>`;
 
@@ -1698,7 +1715,7 @@
     }
 
     /* =========================================================================
-       1. BILINGUAL DEFAULT STORE SCHEMA (ARABIC + FRENCH)
+       1. BILINGUAL DEFAULT STORE SCHEMA (ARABIC + FRENCH + GOOGLE SHEETS)
        ========================================================================= */
     /* __NATUMASS_DEFAULT_DB_START__ */
     function createDefaultDatabase() {
@@ -1712,6 +1729,7 @@
           announcementHtmlFr: '🔥 Offre Officielle : 1 Pot <span class="text-goldLight">1KG à 199 DH</span> | 2 Pots <span class="text-goldLight">2KG à 299 DH seulement</span> (Économie 199 DH) | Livraison Gratuite 100% au Maroc 🇲🇦',
           whatsappNumber: '212715662347',
           whatsappDisplay: '07.15.66.23.47',
+          googleSheetWebhookUrl: '',
           ga4Id: '',
           metaPixelId: '',
           showTopBar: true,
@@ -2325,7 +2343,7 @@
         footerWaSub: 'تواصل معنا مباشرة للاستفسار أو تأكيد طلبيتك:',
         footerWaBtn: 'واتساب:',
         footerAdmin: '🔐 لوحة تحكم الإدارة',
-        footerCopyright: '© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦 (v2.2)',
+        footerCopyright: '© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦 (v2.3)',
         footerStorage: 'منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.',
         stickySub: 'توصيل مجاني + الدفع عند الاستلام',
         stickyBtn: 'اطلب الآن 🛒',
@@ -2465,7 +2483,7 @@
         footerWaSub: 'Contactez-nous directement pour toute question ou confirmation :',
         footerWaBtn: 'WhatsApp :',
         footerAdmin: '🔐 Tableau de bord Admin',
-        footerCopyright: '© 2026 NATUMASS. Tous droits réservés — Fabriqué au Maroc 🇲🇦 (v2.2)',
+        footerCopyright: '© 2026 NATUMASS. Tous droits réservés — Fabriqué au Maroc 🇲🇦 (v2.3)',
         footerStorage: 'Produit 100% naturel — À conserver dans un endroit frais et sec.',
         stickySub: 'Livraison Gratuite + Paiement à la livraison',
         stickyBtn: 'Commander 🛒',
@@ -2604,7 +2622,6 @@
       setHtml('label-other-city', t.labelOtherCity);
       setPlaceholder('order-other-city', t.placeholderOtherCity);
 
-      // Translate Region and City <option> labels dynamically
       document.querySelectorAll('#order-region option[data-ar], #order-city option[data-ar]').forEach((opt) => {
         opt.textContent = currentLang === 'fr' ? (opt.dataset.fr || opt.dataset.ar) : opt.dataset.ar;
       });
@@ -3189,7 +3206,7 @@
     }
 
     /* =========================================================================
-       4. SMART AI CALCULATOR & SUPABASE COD ORDER HANDLER
+       4. SMART AI CALCULATOR, SUPABASE & GOOGLE SHEETS ORDER SYNC
        ========================================================================= */
     const calcForm = document.getElementById('ai-calculator-form');
     if (calcForm) {
@@ -3376,6 +3393,37 @@
       }
     }
 
+    // Real-time Google Sheets Webhook Sync Helper
+    async function sendOrderToGoogleSheets(orderObj) {
+      const sheetUrl = sanitizeUrl(STORE_DB.settings.googleSheetWebhookUrl || '');
+      if (!sheetUrl) return false;
+      try {
+        await fetch(sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            orderId: orderObj.orderId,
+            dateTime: orderObj.dateTime,
+            fullName: orderObj.fullName,
+            phone: orderObj.phone,
+            region: orderObj.region || '',
+            city: orderObj.city,
+            pack: orderObj.pack,
+            variant: orderObj.variant,
+            totalPrice: orderObj.totalPrice,
+            priceNumber: orderObj.priceNumber,
+            notes: orderObj.notes || '',
+            status: orderObj.status || 'جديد',
+          }),
+        });
+        return true;
+      } catch (err) {
+        logSystemError('GoogleSheetsSync', err?.message || 'Fetch error');
+        return false;
+      }
+    }
+
     const codForm = document.getElementById('cod-order-form');
     if (codForm) {
       codForm.addEventListener('focusin', () => {
@@ -3456,6 +3504,7 @@
           let syncResult = 'local_only';
           const dateTime = getMoroccoDateTime();
 
+          // 1. Save in Supabase PostgreSQL
           if (supabaseClient) {
             const { data: rpcData, error: rpcError } = await supabaseClient.rpc('submit_cod_order', {
               p_full_name: name,
@@ -3494,6 +3543,9 @@
             status: 'جديد',
             syncStatus: syncResult,
           };
+
+          // 2. Simultaneously append row to Google Sheets if configured
+          sendOrderToGoogleSheets(newOrder);
 
           STORE_DB.orders.unshift(newOrder);
           saveDatabase();
@@ -3672,7 +3724,7 @@
 
         closeAdminPinModal();
         switchToAdminBackend();
-        showToast(`🔐 مرحباً ${currentAdminUser.full_name} — تم الاتصال بـ Supabase بنجاح!`);
+        showToast(`🔐 مرحباً ${currentAdminUser.full_name} — تم الاتصال بنجاح!`);
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -3892,7 +3944,7 @@
             details: { new_status: dbStatus },
           });
         }
-        showToast(`✅ تم حفظ حالة الطلب ${orderId} في Supabase (${newStatus})`);
+        showToast(`✅ تم حفظ حالة الطلب ${orderId} (${newStatus})`);
       }
     }
 
@@ -3943,7 +3995,7 @@
       showToast('تم تصدير ملف الطلبات CSV بنجاح!');
     }
 
-    // --- PACKAGES CRUD (PERSISTED TO SUPABASE PROMOTIONS) ---
+    // --- PACKAGES CRUD ---
     function renderAdminPacks() {
       const container = document.getElementById('admin-packs-list');
       if (!container) return;
@@ -4506,6 +4558,7 @@
           showReviews: s.showReviews,
           showFaq: s.showFaq,
           showAiChat: s.showAiChat,
+          googleSheetWebhookUrl: s.googleSheetWebhookUrl || '',
         },
         ingredients_json: STORE_DB.ingredients,
         reviews_json: STORE_DB.reviews,
@@ -4651,7 +4704,7 @@
       showToast('تمت إضافة السؤال الجديد ✅');
     });
 
-    // --- SETTINGS & CLOUDFLARE DEPLOYMENT HELPERS ---
+    // --- SETTINGS, GOOGLE SHEETS TEST & DEPLOYMENT HELPERS ---
     function loadAdminSettings() {
       const s = STORE_DB.settings;
       document.getElementById('toggle-sec-topbar').checked = s.showTopBar !== false;
@@ -4662,6 +4715,7 @@
       document.getElementById('toggle-sec-faq').checked = s.showFaq !== false;
       document.getElementById('toggle-sec-chat').checked = s.showAiChat !== false;
 
+      document.getElementById('set-gsheet-url').value = s.googleSheetWebhookUrl || '';
       document.getElementById('set-brand-title').value = s.brandTitle;
       document.getElementById('set-brand-sub').value = s.brandSubtitle;
       document.getElementById('set-wa-display').value = s.whatsappDisplay;
@@ -4681,6 +4735,8 @@
     document.getElementById('admin-general-settings-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const s = STORE_DB.settings;
+      const rawSheetUrl = document.getElementById('set-gsheet-url').value.trim();
+      s.googleSheetWebhookUrl = rawSheetUrl ? sanitizeUrl(rawSheetUrl) : '';
       s.brandTitle = document.getElementById('set-brand-title').value.trim() || s.brandTitle;
       s.brandSubtitle = document.getElementById('set-brand-sub').value.trim() || s.brandSubtitle;
       s.whatsappDisplay = document.getElementById('set-wa-display').value.trim() || s.whatsappDisplay;
@@ -4691,8 +4747,40 @@
 
       saveDatabase();
       await syncStoreSettingsJsonToSupabase();
-      showToast('☁️ تم حفظ الإعدادات العامة في Supabase بنجاح!');
+      showToast('☁️ تم حفظ الإعدادات ورابط Google Sheets في Supabase بنجاح!');
     });
+
+    async function testGoogleSheetsConnection() {
+      const inputUrl = sanitizeUrl(document.getElementById('set-gsheet-url')?.value || STORE_DB.settings.googleSheetWebhookUrl || '');
+      if (!inputUrl) {
+        showToast('⚠️ يرجى لصق رابط Google Apps Script Web App URL أولاً.');
+        return;
+      }
+      STORE_DB.settings.googleSheetWebhookUrl = inputUrl;
+      saveDatabase();
+      await syncStoreSettingsJsonToSupabase();
+
+      const ok = await sendOrderToGoogleSheets({
+        orderId: `NTM-TEST-${Math.floor(100 + Math.random() * 900)}`,
+        dateTime: getMoroccoDateTime(),
+        fullName: 'طلبية اختبار NATUMASS',
+        phone: '0715662347',
+        region: 'الرباط - سلا - القنيطرة',
+        city: 'سلا (الرباط - سلا - القنيطرة)',
+        pack: 'قنينتان (2KG صافي)',
+        variant: 'رجال + نساء (عرض الثنائي)',
+        priceNumber: 299,
+        totalPrice: '299 درهم',
+        notes: 'اختبار ربط Google Sheets بنجاح',
+        status: 'تجريبي',
+      });
+
+      if (ok) {
+        showToast('📗 تم إرسال صف تجريبي إلى Google Sheets! افتح جدولك للتحقق من وصوله.');
+      } else {
+        showToast('❌ تعذر الإرسال؛ تأكد من صحة رابط Web App وصلاحية Anyone.');
+      }
+    }
 
     function copyTextToClipboard(text, successMsg) {
       const ta = document.createElement('textarea');
@@ -4706,44 +4794,56 @@
       showToast(successMsg);
     }
 
-    function copyCloudflareFunctionCode() {
-      const cfCode = `// Save as: functions/api/create-order.js in GitHub repository for Cloudflare Pages
-export async function onRequestPost(context) {
-  const { request, env } = context;
+    function copyGoogleAppsScriptCode() {
+      const gasCode = `// كود ربط متجر NATUMASS بجدول Google Sheets تلقائياً
+// الصقه في: الإضافات (Extensions) -> Apps Script ثم انشره كـ Web App (Anyone)
+
+function doPost(e) {
   try {
-    const body = await request.json();
-    const res = await fetch(\`\${env.SUPABASE_URL}/rest/v1/rpc/submit_cod_order\`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
-        'Authorization': \`Bearer \${env.SUPABASE_SERVICE_ROLE_KEY}\`
-      },
-      body: JSON.stringify({
-        p_full_name: body.fullName,
-        p_phone: body.phone,
-        p_city: body.city,
-        p_region: body.region || '',
-        p_delivery_address: body.notes || '',
-        p_promotion_code: body.promotionCode || 'PACK_2_BOTTLES',
-        p_product_slug: body.productSlug || 'duo',
-        p_idempotency_key: body.idempotencyKey || null,
-        p_source_lang: body.lang || 'ar'
-      })
-    });
-    const data = await res.json();
-    return new Response(JSON.stringify(data), {
-      status: res.ok ? 200 : 400,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        'رقم الطلب',
+        'التاريخ والوقت (المغرب)',
+        'الاسم الكامل',
+        'رقم الهاتف',
+        'الجهة',
+        'المدينة',
+        'الباقة المختارة',
+        'النسخة',
+        'الثمن الإجمالي',
+        'العنوان / ملاحظات',
+        'حالة الطلب'
+      ]);
+      sheet.getRange(1, 1, 1, 11).setFontWeight('bold').setBackground('#06231d').setFontColor('#f3d066');
+      sheet.setFrozenRows(1);
+    }
+
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      data.orderId || '',
+      data.dateTime || new Date().toLocaleString('fr-MA'),
+      data.fullName || '',
+      "'" + (data.phone || ''),
+      data.region || '',
+      data.city || '',
+      data.pack || '',
+      data.variant || '',
+      data.totalPrice || '',
+      data.notes || '',
+      data.status || 'جديد'
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: 'success', orderId: data.orderId }))
+      .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
-    return new Response(JSON.stringify({ success: false, error: 'SERVER_ERROR' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }`;
-      copyTextToClipboard(cfCode, '⚡ تم نسخ كود Cloudflare Pages Function (functions/api/create-order.js)!');
+      copyTextToClipboard(gasCode, '📋 تم نسخ كود Google Apps Script الجاهز! الصقه في محرر Apps Script بجدولك.');
     }
 
     function copyCloudflareHeadersCode() {
