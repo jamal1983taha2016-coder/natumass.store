@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>NATUMASS | ناتوماس — اللحسة الصحراوية الطبيعية 100% (1KG) للرجال والنساء</title>
   <meta name="description" content="ناتوماس NATUMASS: لحسة صحراوية طبيعية 100% بوزن 1 كيلوغرام صافي لزيادة الوزن، فتح الشهية وبناء العضلات للرجال والنساء. 1KG بـ 199 درهم و 2KG بـ 299 درهم مع توصيل مجاني والدفع عند الاستلام بكل المغرب." />
   <meta name="robots" content="index, follow" />
@@ -81,7 +81,7 @@
     }
   </script>
 
-  <!-- Arabic Google Fonts: Cairo & Tajawal -->
+  <!-- Arabic & Latin Google Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -137,11 +137,21 @@
   </script>
 
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      max-width: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+      margin: 0;
+      padding: 0;
+    }
     body {
       font-family: 'Tajawal', sans-serif;
       background-color: #fdfbf7;
       color: #17201d;
-      overflow-x: hidden;
     }
     h1, h2, h3, h4, .font-cairo {
       font-family: 'Cairo', sans-serif;
@@ -182,37 +192,37 @@
   <!-- ===================================================================== -->
   <!-- VIEW 1: CUSTOMER STOREFRONT (FRONTEND)                                -->
   <!-- ===================================================================== -->
-  <div id="storefront-view">
+  <div id="storefront-view" class="w-full max-w-full overflow-x-hidden">
 
     <!-- Top Announcement Bar -->
-    <div id="top-announcement-bar" class="bg-emeraldDeepest text-creamWarm border-b border-goldDesert/30 text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-        <span class="inline-block w-2 h-2 rounded-full bg-goldDesert animate-ping"></span>
-        <span id="top-announcement-text" class="font-cairo font-bold">
+    <div id="top-announcement-bar" class="w-full bg-emeraldDeepest text-creamWarm border-b border-goldDesert/30 text-[11px] sm:text-sm py-2 px-3 text-center font-medium">
+      <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-goldDesert animate-ping shrink-0"></span>
+        <span id="top-announcement-text" class="font-cairo font-bold leading-snug">
           🔥 عرض رسمي: قنينة <span class="text-goldLight">1KG بـ 199 درهم</span> | قنينتان <span class="text-goldLight">2KG بـ 299 درهم فقط</span> (توفير 199 د.م) | توصيل مجاني 100% لجميع مدن المغرب 🇲🇦
         </span>
       </div>
     </div>
 
-    <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 bg-emeraldDeepest/95 backdrop-blur-md border-b border-goldDesert/25 text-creamWarm shadow-lg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
-        <!-- Brand Logo -->
-        <a href="#" class="flex items-center gap-2.5 group shrink-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-goldLight via-goldDesert to-amber-700 p-[2px] shadow-goldGlow group-hover:scale-105 transition-transform">
-            <div class="w-full h-full bg-emeraldDeepest rounded-[14px] flex items-center justify-center">
-              <svg class="w-6 h-6 text-goldLight" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Sticky Header (Strictly Constrained for All Mobile Screens >= 320px) -->
+    <header class="sticky top-0 z-40 w-full bg-emeraldDeepest/95 backdrop-blur-md border-b border-goldDesert/25 text-creamWarm shadow-lg">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
+        <!-- Brand Logo (Flexible width so it never pushes buttons off-screen on mobile) -->
+        <a href="#" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 flex-1 lg:flex-initial">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-goldLight via-goldDesert to-amber-700 p-[2px] shadow-goldGlow group-hover:scale-105 transition-transform shrink-0">
+            <div class="w-full h-full bg-emeraldDeepest rounded-[10px] sm:rounded-[14px] flex items-center justify-center">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-goldLight" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M8 24V8L17 20V8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M21 15C21 11.5 23.8 9 27 9C27 12.5 24.5 15 21 15Z" fill="#22C55E" />
                 <circle cx="24" cy="21" r="2.2" fill="currentColor" />
               </svg>
             </div>
           </div>
-          <div>
-            <span id="header-brand-title" class="font-cairo font-black text-lg sm:text-xl tracking-wide text-white block leading-none">
-              NATU<span class="text-emerald-400">MASS</span> <span class="text-goldLight text-sm font-extrabold">| ناتوماس</span>
+          <div class="min-w-0">
+            <span id="header-brand-title" class="font-cairo font-black text-sm sm:text-xl tracking-wide text-white block leading-tight truncate">
+              NATU<span class="text-emerald-400">MASS</span> <span class="text-goldLight text-xs sm:text-sm font-extrabold">| ناتوماس</span>
             </span>
-            <span id="header-brand-subtitle" class="text-[11px] text-goldLight/85 font-medium block mt-0.5">لحسة صحراوية طبيعية 100% — حجم 1KG</span>
+            <span id="header-brand-subtitle" class="hidden sm:block text-[11px] text-goldLight/85 font-medium mt-0.5 truncate">لحسة صحراوية طبيعية 100% — حجم 1KG</span>
           </div>
         </a>
 
@@ -227,13 +237,13 @@
           <a id="nav-link-faq" href="#faq-section" class="hover:text-goldLight transition-colors">الأسئلة الشائعة</a>
         </nav>
 
-        <!-- Header Actions -->
-        <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Header Actions (Compact on Mobile) -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onclick="toggleStoreLanguage()"
             aria-label="تبديل اللغة العربية / الفرنسية"
-            class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-goldLight border border-goldDesert/40 text-xs font-cairo font-extrabold px-2.5 py-2 rounded-xl transition-all"
+            class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-goldLight border border-goldDesert/40 text-[11px] sm:text-xs font-cairo font-extrabold px-2 sm:px-2.5 py-2 rounded-xl transition-all shrink-0"
           >
             <span>🌐</span>
             <span id="lang-toggle-label">FR</span>
@@ -244,32 +254,34 @@
             href="https://wa.me/212715662347"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden md:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-goldDesert/40 text-goldLight text-xs font-bold px-3 py-2 rounded-xl transition-all"
+            class="hidden md:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-goldDesert/40 text-goldLight text-xs font-bold px-3 py-2 rounded-xl transition-all shrink-0"
           >
-            <span>📲</span>
+            <svg class="w-4 h-4 text-[#25D366] shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+              <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.616h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2Zm0 23.404h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.962 1.04 1.058-3.864-.252-.402a10.576 10.576 0 0 1-1.624-5.664c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.508 3.112a10.556 10.556 0 0 1 3.108 7.512c0 5.856-4.764 10.596-10.664 10.596Zm5.826-7.95c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.522-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.458.208 2.008.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374Z"/>
+            </svg>
             <span id="header-whatsapp-text" dir="ltr">07.15.66.23.47</span>
           </a>
 
           <a
             href="#order-section"
-            class="inline-flex items-center gap-1.5 bg-gradient-to-l from-goldDesert to-goldLight hover:brightness-105 text-emeraldDeepest font-cairo font-extrabold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl shadow-goldGlow transition-all"
+            class="inline-flex items-center gap-1 bg-gradient-to-l from-goldDesert to-goldLight hover:brightness-105 text-emeraldDeepest font-cairo font-extrabold text-[11px] sm:text-sm px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-goldGlow transition-all shrink-0"
           >
             <span id="header-order-label">اطلب الآن</span>
-            <span id="header-min-price" class="bg-emeraldDeepest/15 px-1.5 py-0.5 rounded text-[11px]">199 د.م</span>
+            <span id="header-min-price" class="hidden sm:inline bg-emeraldDeepest/15 px-1.5 py-0.5 rounded text-[11px]">199 د.م</span>
           </a>
 
           <button
             type="button"
             onclick="requestAdminAccess()"
             title="لوحة تحكم الإدارة (Supabase Backend)"
-            class="inline-flex items-center gap-1 bg-white/10 hover:bg-goldDesert hover:text-emeraldDeepest text-creamWarm border border-white/20 text-xs font-cairo font-bold px-2.5 sm:px-3 py-2.5 rounded-xl transition-all"
+            class="inline-flex items-center gap-1 bg-white/10 hover:bg-goldDesert hover:text-emeraldDeepest text-creamWarm border border-white/20 text-xs font-cairo font-bold px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl transition-all shrink-0"
           >
             <span>🔐</span>
             <span id="header-admin-label" class="hidden sm:inline">لوحة الإدارة</span>
           </button>
 
-          <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-2 rounded-xl border border-goldDesert/30 text-goldLight hover:bg-white/10">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-1.5 sm:p-2 rounded-xl border border-goldDesert/30 text-goldLight hover:bg-white/10 shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -278,64 +290,64 @@
 
       <!-- Mobile Dropdown -->
       <div id="mobile-menu" class="hidden lg:hidden bg-emeraldRoyal border-t border-goldDesert/20 px-4 pt-3 pb-5 space-y-2 text-sm font-bold">
-        <a href="#hero-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">المنتوجات والعروض</a>
+        <a id="mnav-link-products" href="#hero-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">المنتوجات والعروض</a>
         <a id="mnav-link-calculator" href="#calculator-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10 text-goldLight">✦ حاسبة NATUMASS الذكية</a>
         <a id="mnav-link-ingredients" href="#ingredients-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">المكونات الطبيعية 100%</a>
         <a id="mnav-link-reviews" href="#reviews-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">آراء الزبائن</a>
         <a id="mnav-link-faq" href="#faq-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">الأسئلة الشائعة</a>
-        <button type="button" onclick="requestAdminAccess()" class="w-full text-start py-2 px-3 rounded-lg bg-white/10 text-goldLight">🔐 الدخول إلى لوحة الإدارة</button>
+        <button id="mnav-link-admin" type="button" onclick="requestAdminAccess()" class="w-full text-start py-2 px-3 rounded-lg bg-white/10 text-goldLight">🔐 الدخول إلى لوحة الإدارة</button>
       </div>
     </header>
 
     <!-- =================================================================== -->
     <!-- HERO SECTION: 3-MODE INTERACTIVE SHOWCASE (MEN / WOMEN / DUO)       -->
     <!-- =================================================================== -->
-    <section id="hero-section" class="relative bg-gradient-to-b from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest text-creamWarm desert-pattern pt-8 pb-16 sm:pt-12 sm:pb-24 overflow-hidden">
-      <div id="hero-orb-1" class="absolute -top-24 -right-24 w-96 h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
-      <div id="hero-orb-2" class="absolute -bottom-24 -left-24 w-96 h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
+    <section id="hero-section" class="relative w-full bg-gradient-to-b from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest text-creamWarm desert-pattern pt-7 pb-14 sm:pt-12 sm:pb-24 overflow-hidden">
+      <div id="hero-orb-1" class="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
+      <div id="hero-orb-2" class="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <!-- Dynamic Variant Switcher Tabs -->
-        <div class="flex flex-col items-center mb-8 sm:mb-12">
-          <span id="hero-tabs-prompt" class="text-xs sm:text-sm font-bold text-goldLight/90 mb-3">اختر النسخة أو العرض المناسب لهدفك:</span>
-          <div id="hero-tabs-container" class="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-black/35 border border-goldDesert/35 backdrop-blur-md shadow-xl gap-1.5"></div>
+        <!-- Dynamic Variant Switcher Tabs (Mobile Responsive) -->
+        <div class="flex flex-col items-center mb-7 sm:mb-12 w-full">
+          <span id="hero-tabs-prompt" class="text-xs sm:text-sm font-bold text-goldLight/90 mb-3 text-center">اختر النسخة أو العرض المناسب لهدفك:</span>
+          <div id="hero-tabs-container" class="w-full sm:w-auto max-w-full flex flex-col sm:inline-flex sm:flex-row sm:flex-wrap justify-center p-1.5 rounded-2xl bg-black/35 border border-goldDesert/35 backdrop-blur-md shadow-xl gap-1.5"></div>
         </div>
 
         <!-- Hero Main Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Copy & Pricing Column -->
-          <div id="hero-copy-block" class="lg:col-span-7 space-y-5 text-center lg:text-start transition-opacity duration-200">
-            <div id="hero-badge-wrap" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldDesert/15 border border-goldDesert/45 text-goldLight text-xs sm:text-sm font-bold">
-              <span>🌿</span>
-              <span id="hero-badge-text">اللحسة الصحراوية الطبيعية 100% — حجم عائلي 1 كيلوغرام صافي</span>
+          <div id="hero-copy-block" class="lg:col-span-7 space-y-5 text-center lg:text-start transition-opacity duration-200 min-w-0">
+            <div id="hero-badge-wrap" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldDesert/15 border border-goldDesert/45 text-goldLight text-xs sm:text-sm font-bold max-w-full">
+              <span class="shrink-0">🌿</span>
+              <span id="hero-badge-text" class="leading-snug">اللحسة الصحراوية الطبيعية 100% — حجم عائلي 1 كيلوغرام صافي</span>
             </div>
 
-            <h1 id="hero-headline" class="font-cairo font-black text-3xl sm:text-4xl lg:text-5xl leading-[1.24] text-white">
+            <h1 id="hero-headline" class="font-cairo font-black text-2xl sm:text-4xl lg:text-5xl leading-[1.28] text-white break-words">
               بناء العضلات، الطاقة القصوى و<span class="gold-text-gradient">زيادة الوزن الصحي</span> بقوة الطبيعة 100%
             </h1>
 
-            <p id="hero-subheadline" class="text-base sm:text-lg text-creamWarm/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <p id="hero-subheadline" class="text-sm sm:text-lg text-creamWarm/85 leading-relaxed max-w-2xl mx-auto lg:mx-0">
               بديل مغربي طبيعي وفاخر للمكملات الصناعية! قنينة <strong class="text-goldLight">1 كيلوغرام صافي</strong> غنية بالعسل الحر، اللوز، الكركاع، الفستق، الكاجو، وحبوب اللقاح لزيادة الوزن وبناء العضلات بدون أي كورتيزون.
             </p>
 
             <!-- Hero Price Box -->
-            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-4 bg-black/30 border border-goldDesert/35 rounded-2xl px-5 py-3.5">
+            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 bg-black/30 border border-goldDesert/35 rounded-2xl px-4 sm:px-5 py-3.5 max-w-full">
               <div>
-                <span class="text-xs text-creamWarm/70 block">الثمن الرسمي المخفّض:</span>
+                <span id="hero-price-label" class="text-xs text-creamWarm/70 block">الثمن الرسمي المخفّض:</span>
                 <div class="flex items-baseline gap-2.5">
-                  <span id="hero-price-current" class="font-cairo font-black text-3xl sm:text-4xl text-goldLight">199 <span class="text-base font-bold">درهم</span></span>
-                  <span id="hero-price-old" class="text-base sm:text-lg text-creamWarm/45 line-through font-bold">249 درهم</span>
+                  <span id="hero-price-current" class="font-cairo font-black text-2xl sm:text-4xl text-goldLight">199 <span class="text-base font-bold">درهم</span></span>
+                  <span id="hero-price-old" class="text-sm sm:text-lg text-creamWarm/45 line-through font-bold">249 درهم</span>
                 </div>
               </div>
               <div class="h-9 w-[1px] bg-goldDesert/25 hidden sm:block"></div>
               <div class="text-start">
                 <span id="hero-price-unit" class="inline-block bg-emeraldNatural/25 border border-emeraldNatural/50 text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-lg">توصيل مجاني 100%</span>
-                <span class="block text-[11px] text-creamWarm/75 mt-1">الدفع نقداً عند الاستلام (COD)</span>
+                <span id="hero-cod-note" class="block text-[11px] text-creamWarm/75 mt-1">الدفع نقداً عند الاستلام (COD)</span>
               </div>
             </div>
 
             <!-- Dynamic Benefit Bullets -->
-            <ul id="hero-bullets" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-creamWarm/95 pt-1 text-start"></ul>
+            <ul id="hero-bullets" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-medium text-creamWarm/95 pt-1 text-start"></ul>
 
             <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
@@ -358,15 +370,15 @@
           </div>
 
           <!-- Product Visual Showcase Column -->
-          <div class="lg:col-span-5 flex flex-col items-center">
-            <div class="relative w-full max-w-[390px] mx-auto animate-floatSlow">
+          <div class="lg:col-span-5 flex flex-col items-center min-w-0">
+            <div class="relative w-full max-w-[360px] sm:max-w-[390px] mx-auto animate-floatSlow">
               <div id="hero-pedestal-glow" class="absolute inset-4 rounded-full bg-gradient-to-tr from-goldDesert/35 via-emeraldNatural/25 to-transparent blur-3xl transition-all duration-500"></div>
 
               <div id="hero-image-frame" class="relative z-10 rounded-[2rem] bg-white border-2 border-goldDesert/75 shadow-[0_25px_70px_-15px_rgba(212,175,55,0.38)] overflow-hidden aspect-[4/4.4] flex items-center justify-center p-4 sm:p-6 transition-all duration-500">
-                <div class="absolute top-3.5 right-3.5 z-20 bg-emeraldDeepest/95 border border-goldDesert/70 text-goldLight text-xs font-cairo font-extrabold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-md">
+                <div class="absolute top-3.5 right-3.5 z-20 bg-emeraldDeepest/95 border border-goldDesert/70 text-goldLight text-[11px] sm:text-xs font-cairo font-extrabold px-2.5 sm:px-3 py-1 rounded-full flex items-center gap-1.5 shadow-md">
                   <span id="hero-weight-chip">⚖️ 1 كيلوغرام صافي (1KG)</span>
                 </div>
-                <div class="absolute top-3.5 left-3.5 z-20 bg-emeraldNatural text-white text-xs font-cairo font-black px-3 py-1 rounded-full shadow-md">
+                <div class="absolute top-3.5 left-3.5 z-20 bg-emeraldNatural text-white text-[11px] sm:text-xs font-cairo font-black px-2.5 sm:px-3 py-1 rounded-full shadow-md">
                   <span id="hero-promo-chip">وفر 50 درهم</span>
                 </div>
 
@@ -382,7 +394,7 @@
               id="hero-best-offer-btn"
               type="button"
               onclick="jumpToBestOffer()"
-              class="mt-4 inline-flex items-center gap-2 bg-goldDesert/20 hover:bg-goldDesert/30 border border-goldDesert/60 text-goldLight text-xs font-cairo font-extrabold px-4 py-2 rounded-full transition-all"
+              class="mt-4 inline-flex items-center justify-center text-center gap-2 bg-goldDesert/20 hover:bg-goldDesert/30 border border-goldDesert/60 text-goldLight text-xs font-cairo font-extrabold px-4 py-2 rounded-full transition-all max-w-full"
             >
               🔥 عرض الثنائي: قنينتان (2KG) بـ 299 درهم فقط + توصيل مجاني
             </button>
@@ -394,35 +406,35 @@
     <!-- =================================================================== -->
     <!-- TRUST & GUARANTEES STRIP                                            -->
     <!-- =================================================================== -->
-    <section id="trust-strip" class="bg-white border-y border-emeraldDeepest/10 py-6">
+    <section id="trust-strip" class="w-full bg-white border-y border-emeraldDeepest/10 py-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div class="flex items-center gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
-            <div class="w-11 h-11 rounded-xl bg-emeraldRoyal/10 text-emeraldRoyal flex items-center justify-center text-xl shrink-0">🌿</div>
-            <div>
-              <h3 id="trust-1-title" class="font-cairo font-extrabold text-sm text-charcoal">طبيعي 100%</h3>
-              <p id="trust-1-sub" class="text-xs text-slate-600">مكسرات كاملة وعسل حر</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+          <div class="flex items-center gap-2.5 sm:gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emeraldRoyal/10 text-emeraldRoyal flex items-center justify-center text-lg sm:text-xl shrink-0">🌿</div>
+            <div class="min-w-0">
+              <h3 id="trust-1-title" class="font-cairo font-extrabold text-xs sm:text-sm text-charcoal">طبيعي 100%</h3>
+              <p id="trust-1-sub" class="text-[11px] sm:text-xs text-slate-600">مكسرات كاملة وعسل حر</p>
             </div>
           </div>
-          <div class="flex items-center gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
-            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center text-xl shrink-0">🛡️</div>
-            <div>
-              <h3 id="trust-2-title" class="font-cairo font-extrabold text-sm text-charcoal">خالي من الكورتيزون</h3>
-              <p id="trust-2-sub" class="text-xs text-slate-600">آمن ومضمون بدون دردك</p>
+          <div class="flex items-center gap-2.5 sm:gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center text-lg sm:text-xl shrink-0">🛡️</div>
+            <div class="min-w-0">
+              <h3 id="trust-2-title" class="font-cairo font-extrabold text-xs sm:text-sm text-charcoal">خالي من الكورتيزون</h3>
+              <p id="trust-2-sub" class="text-[11px] sm:text-xs text-slate-600">آمن ومضمون بدون دردك</p>
             </div>
           </div>
-          <div class="flex items-center gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
-            <div class="w-11 h-11 rounded-xl bg-emeraldNatural/10 text-emeraldNatural flex items-center justify-center text-xl shrink-0">⚖️</div>
-            <div>
-              <h3 id="trust-3-title" class="font-cairo font-extrabold text-sm text-charcoal">وزن صافي 1KG</h3>
-              <p id="trust-3-sub" class="text-xs text-slate-600">حجم عائلي يدوم طويلاً</p>
+          <div class="flex items-center gap-2.5 sm:gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emeraldNatural/10 text-emeraldNatural flex items-center justify-center text-lg sm:text-xl shrink-0">⚖️</div>
+            <div class="min-w-0">
+              <h3 id="trust-3-title" class="font-cairo font-extrabold text-xs sm:text-sm text-charcoal">وزن صافي 1KG</h3>
+              <p id="trust-3-sub" class="text-[11px] sm:text-xs text-slate-600">حجم عائلي يدوم طويلاً</p>
             </div>
           </div>
-          <div class="flex items-center gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
-            <div class="w-11 h-11 rounded-xl bg-emeraldDeepest/10 text-emeraldDeepest flex items-center justify-center text-xl shrink-0">🚚</div>
-            <div>
-              <h3 id="trust-4-title" class="font-cairo font-extrabold text-sm text-charcoal">توصيل مجاني 100%</h3>
-              <p id="trust-4-sub" class="text-xs text-slate-600">الدفع عند الاستلام بكل المغرب</p>
+          <div class="flex items-center gap-2.5 sm:gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emeraldDeepest/10 text-emeraldDeepest flex items-center justify-center text-lg sm:text-xl shrink-0">🚚</div>
+            <div class="min-w-0">
+              <h3 id="trust-4-title" class="font-cairo font-extrabold text-xs sm:text-sm text-charcoal">توصيل مجاني 100%</h3>
+              <p id="trust-4-sub" class="text-[11px] sm:text-xs text-slate-600">الدفع عند الاستلام بكل المغرب</p>
             </div>
           </div>
         </div>
@@ -432,7 +444,7 @@
     <!-- =================================================================== -->
     <!-- SMART AI BODY & DOSE CALCULATOR                                     -->
     <!-- =================================================================== -->
-    <section id="calculator-section" class="py-14 sm:py-20 bg-creamWarm">
+    <section id="calculator-section" class="w-full py-14 sm:py-20 bg-creamWarm">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-cairo font-extrabold text-xs mb-3">
@@ -516,7 +528,7 @@
 
             <div id="calc-loading" class="hidden text-center space-y-4 py-10">
               <div class="w-12 h-12 mx-auto rounded-full border-4 border-goldDesert/30 border-t-goldLight animate-spin"></div>
-              <p class="font-cairo font-bold text-goldLight text-base">جاري تحليل هدفك واختيار النسخة والباقة الأنسب...</p>
+              <p id="calc-loading-text" class="font-cairo font-bold text-goldLight text-base">جاري تحليل هدفك واختيار النسخة والباقة الأنسب...</p>
               <div class="w-56 mx-auto h-2 bg-white/10 rounded-full overflow-hidden">
                 <div id="calc-bar" class="h-full bg-gradient-to-l from-goldDesert to-goldLight w-0 transition-all duration-700"></div>
               </div>
@@ -526,7 +538,7 @@
               <div class="flex items-center gap-3 bg-white/10 border border-goldDesert/35 rounded-2xl p-3">
                 <div id="calc-res-media" class="w-14 h-16 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden"></div>
                 <div>
-                  <span class="text-[11px] font-bold text-goldLight block">النسخة المقترحة لك:</span>
+                  <span id="res-variant-label-title" class="text-[11px] font-bold text-goldLight block">النسخة المقترحة لك:</span>
                   <strong id="res-variant-name" class="font-cairo font-black text-base text-white block"></strong>
                   <span id="res-variant-tag" class="text-xs text-emerald-300 font-bold"></span>
                 </div>
@@ -534,24 +546,24 @@
 
               <div class="grid grid-cols-2 gap-3">
                 <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
-                  <span class="text-xs text-creamWarm/70 block">الزيادة المطلوبة</span>
+                  <span id="res-diff-label" class="text-xs text-creamWarm/70 block">الزيادة المطلوبة</span>
                   <strong id="res-diff" class="font-cairo text-xl font-black text-goldLight">+8 كغ</strong>
                 </div>
                 <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
-                  <span class="text-xs text-creamWarm/70 block">المدة المتوقعة</span>
+                  <span id="res-weeks-label" class="text-xs text-creamWarm/70 block">المدة المتوقعة</span>
                   <strong id="res-weeks" class="font-cairo text-xl font-black text-white">8 - 10 أسابيع</strong>
                 </div>
               </div>
 
               <div class="bg-black/25 rounded-2xl p-3.5 border border-goldDesert/25">
-                <span class="text-xs font-bold text-goldLight block mb-1">🥄 الجرعة اليومية الموصى بها:</span>
+                <span id="res-dosage-label" class="text-xs font-bold text-goldLight block mb-1">🥄 الجرعة اليومية الموصى بها:</span>
                 <p id="res-dosage" class="text-xs sm:text-sm text-creamWarm/95 leading-relaxed"></p>
               </div>
 
               <div class="bg-gradient-to-l from-goldDesert/25 to-emeraldNatural/20 rounded-2xl p-4 border border-goldDesert/50">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <span class="text-xs font-bold text-goldLight block">📦 الباقة الأوفر لهدفك:</span>
+                    <span id="res-pack-label" class="text-xs font-bold text-goldLight block">📦 الباقة الأوفر لهدفك:</span>
                     <strong id="res-pack-title" class="font-cairo text-base sm:text-lg font-black text-white"></strong>
                     <span id="res-pack-save" class="block text-xs text-emerald-300 font-bold mt-0.5"></span>
                   </div>
@@ -578,7 +590,7 @@
     <!-- =================================================================== -->
     <!-- INGREDIENTS TRANSPARENCY SECTION                                    -->
     <!-- =================================================================== -->
-    <section id="ingredients-section" class="py-14 sm:py-20 bg-white border-y border-emeraldDeepest/10">
+    <section id="ingredients-section" class="w-full py-14 sm:py-20 bg-white border-y border-emeraldDeepest/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <span id="ing-badge-text" class="inline-block px-3.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-cairo font-extrabold text-xs mb-3">🔍 بطاقة الشفافية الكاملة للمكونات</span>
@@ -603,7 +615,7 @@
               ناتوماس تعتمد على التغذية الطبيعية الخالصة لمنحك زيادة وزن حقيقية وصحية تبقى ثابتة حتى بعد التوقف عن الاستعمال، بدون أي احتباس سوائل أو أضرار جانبية.
             </p>
           </div>
-          <a href="#order-section" class="shrink-0 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-sm px-6 py-3.5 rounded-2xl shadow-goldGlow hover:brightness-105 transition-all">
+          <a id="cortisone-cta-btn" href="#order-section" class="shrink-0 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-sm px-6 py-3.5 rounded-2xl shadow-goldGlow hover:brightness-105 transition-all">
             اطلب نسختك الأصلية الآن
           </a>
         </div>
@@ -613,9 +625,9 @@
     <!-- =================================================================== -->
     <!-- ROYAL HIGH-CONTRAST CHECKOUT SECTION                                -->
     <!-- =================================================================== -->
-    <section id="order-section" class="relative py-16 sm:py-24 bg-gradient-to-b from-emeraldDeepest via-[#082c24] to-emeraldDeepest desert-pattern overflow-hidden">
+    <section id="order-section" class="relative w-full py-16 sm:py-24 bg-gradient-to-b from-emeraldDeepest via-[#082c24] to-emeraldDeepest desert-pattern overflow-hidden">
       <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-goldDesert to-transparent"></div>
-      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[620px] h-[300px] bg-goldDesert/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-full max-w-[620px] h-[300px] bg-goldDesert/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="text-center max-w-2xl mx-auto mb-10">
@@ -634,15 +646,15 @@
         <div class="rounded-[2.25rem] p-[2px] bg-gradient-to-b from-goldLight via-goldDesert to-amber-700 shadow-[0_30px_90px_-15px_rgba(0,0,0,0.9)]">
           <div class="bg-[#fffdf9] rounded-[2.15rem] overflow-hidden">
             <!-- Top Form Ribbon -->
-            <div class="bg-gradient-to-l from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest text-creamWarm px-6 py-4 border-b border-goldDesert/40 flex flex-wrap items-center justify-between gap-2">
+            <div class="bg-gradient-to-l from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest text-creamWarm px-5 sm:px-6 py-4 border-b border-goldDesert/40 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                 <span id="order-ribbon-title" class="font-cairo font-black text-sm sm:text-base text-goldLight">اطلب الآن — الدفع عند الاستلام والتوصيل مجاني 100%</span>
               </div>
               <span id="order-ribbon-fast" class="text-xs font-bold bg-white/10 border border-goldDesert/40 text-white px-3 py-1 rounded-full">⚡ شحن سريع خلال 24-48 ساعة</span>
             </div>
 
-            <div class="p-6 sm:p-9 space-y-8">
+            <div class="p-5 sm:p-9 space-y-8">
               <!-- STEP 1: DYNAMIC PACKAGE SELECTION -->
               <div>
                 <div class="flex items-center gap-2.5 mb-3">
@@ -669,7 +681,7 @@
 
               <!-- STEP 3: CUSTOMER DETAILS FORM -->
               <form id="cod-order-form" class="border-t border-slate-200/80 pt-7 space-y-5" novalidate>
-                <!-- Anti-bot Honeypot Field (Invisible to real humans) -->
+                <!-- Anti-bot Honeypot Field -->
                 <div class="hidden" aria-hidden="true">
                   <label for="order-website-hp">Website</label>
                   <input id="order-website-hp" type="text" name="website" tabindex="-1" autocomplete="off" />
@@ -727,7 +739,7 @@
                         id="order-region"
                         class="w-full rounded-2xl border-2 border-slate-200 bg-white pr-10 pl-4 py-3.5 text-sm font-bold text-charcoal focus:outline-none focus:border-emeraldRoyal focus:ring-4 focus:ring-emeraldRoyal/10 transition-all"
                       >
-                        <option value="">-- اختر الجهة (اختياري) --</option>
+                        <option id="opt-region-default" value="">-- اختر الجهة (اختياري) --</option>
                         <option value="الدار البيضاء - سطات">الدار البيضاء - سطات</option>
                         <option value="الرباط - سلا - القنيطرة">الرباط - سلا - القنيطرة</option>
                         <option value="طنجة - تطوان - الحسيمة">طنجة - تطوان - الحسيمة</option>
@@ -753,7 +765,7 @@
                         required
                         class="w-full rounded-2xl border-2 border-slate-200 bg-white pr-10 pl-4 py-3.5 text-sm font-bold text-charcoal focus:outline-none focus:border-emeraldRoyal focus:ring-4 focus:ring-emeraldRoyal/10 transition-all"
                       >
-                        <option value="">-- اختر مدينتك --</option>
+                        <option id="opt-city-default" value="">-- اختر مدينتك --</option>
                         <option value="الدار البيضاء">الدار البيضاء (Casablanca)</option>
                         <option value="الرباط">الرباط (Rabat)</option>
                         <option value="سلا">سلا (Salé)</option>
@@ -779,7 +791,7 @@
                         <option value="الحسيمة">الحسيمة (Al Hoceima)</option>
                         <option value="الرشيدية">الرشيدية (Errachidia)</option>
                         <option value="كلميم">كلميم (Guelmim)</option>
-                        <option value="مدينة أخرى">مدينة أخرى</option>
+                        <option id="opt-city-other" value="مدينة أخرى">مدينة أخرى (Autre ville)</option>
                       </select>
                     </div>
                   </div>
@@ -799,7 +811,7 @@
                 </div>
 
                 <div id="other-city-wrap" class="hidden">
-                  <label for="order-other-city" class="block font-cairo font-bold text-sm text-charcoal mb-1.5">اكتب اسم مدينتك <span class="text-red-500">*</span></label>
+                  <label id="label-other-city" for="order-other-city" class="block font-cairo font-bold text-sm text-charcoal mb-1.5">اكتب اسم مدينتك <span class="text-red-500">*</span></label>
                   <input id="order-other-city" type="text" placeholder="أدخل اسم المدينة أو الجماعة" class="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-sm font-bold" />
                 </div>
 
@@ -813,32 +825,32 @@
                   <div class="flex items-center gap-3.5">
                     <div id="summary-media-slot" class="w-14 h-16 rounded-xl bg-white p-1 border border-goldDesert/45 shrink-0 flex items-center justify-center overflow-hidden"></div>
                     <div class="flex-1 text-xs sm:text-sm space-y-1">
-                      <div class="flex justify-between items-center">
-                        <span class="text-creamWarm/75">الباقة المختارة:</span>
-                        <strong id="summary-offer" class="font-cairo font-extrabold text-white"></strong>
+                      <div class="flex justify-between items-center gap-2">
+                        <span id="summary-pack-label" class="text-creamWarm/75">الباقة المختارة:</span>
+                        <strong id="summary-offer" class="font-cairo font-extrabold text-white text-end"></strong>
                       </div>
-                      <div class="flex justify-between items-center">
-                        <span class="text-creamWarm/75">النسخة:</span>
-                        <strong id="summary-variant" class="font-cairo font-bold text-goldLight"></strong>
+                      <div class="flex justify-between items-center gap-2">
+                        <span id="summary-var-label" class="text-creamWarm/75">النسخة:</span>
+                        <strong id="summary-variant" class="font-cairo font-bold text-goldLight text-end"></strong>
                       </div>
-                      <div class="flex justify-between items-center">
+                      <div class="flex justify-between items-center gap-2">
                         <span id="summary-old-label" class="text-creamWarm/75">السعر الأصلي:</span>
                         <span id="summary-old-price" class="line-through text-creamWarm/50 font-bold"></span>
                       </div>
-                      <div class="flex justify-between items-center">
+                      <div class="flex justify-between items-center gap-2">
                         <span id="summary-save-label" class="text-creamWarm/75">قيمة الخصم:</span>
                         <strong id="summary-savings" class="text-emerald-300 font-extrabold"></strong>
                       </div>
-                      <div class="flex justify-between items-center">
+                      <div class="flex justify-between items-center gap-2">
                         <span id="summary-ship-label" class="text-creamWarm/75">التوصيل لجميع المدن:</span>
                         <strong id="summary-ship-val" class="text-emerald-300 font-extrabold">مجاني (0 درهم) ✅</strong>
                       </div>
                     </div>
                   </div>
 
-                  <div class="border-t border-goldDesert/30 pt-3 flex items-center justify-between">
+                  <div class="border-t border-goldDesert/30 pt-3 flex items-center justify-between gap-2">
                     <span id="summary-total-label" class="font-cairo font-extrabold text-sm sm:text-base text-white">المبلغ الإجمالي عند الاستلام:</span>
-                    <strong id="summary-total" class="font-cairo font-black text-2xl sm:text-3xl text-goldLight"></strong>
+                    <strong id="summary-total" class="font-cairo font-black text-2xl sm:text-3xl text-goldLight shrink-0"></strong>
                   </div>
                 </div>
 
@@ -865,7 +877,7 @@
                     <span class="flex items-center gap-1">🚚 <span id="summary-pill-2">توصيل 24-48 ساعة</span></span>
                     <span class="flex items-center gap-1">🌿 <span id="summary-pill-3">طبيعي 100%</span></span>
                   </div>
-                  <p class="text-center text-[11px] text-slate-500">
+                  <p id="privacy-consent-note" class="text-center text-[11px] text-slate-500">
                     بتأكيدك للطلب، أنت توافق على معالجة معطياتك حصرياً لغرض التوصيل وفق
                     <button type="button" onclick="openLegalModal('privacy')" class="underline text-emeraldRoyal font-bold">القانون المغربي 09-08</button>
                     و<button type="button" onclick="openLegalModal('shipping')" class="underline text-emeraldRoyal font-bold">سياسة التوصيل والاسترجاع</button>.
@@ -881,7 +893,7 @@
     <!-- =================================================================== -->
     <!-- SOCIAL PROOF & REVIEWS                                              -->
     <!-- =================================================================== -->
-    <section id="reviews-section" class="py-14 sm:py-20 bg-white border-t border-emeraldDeepest/10">
+    <section id="reviews-section" class="w-full py-14 sm:py-20 bg-white border-t border-emeraldDeepest/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
@@ -889,11 +901,11 @@
             <h2 id="rev-heading" class="font-cairo font-black text-2xl sm:text-4xl text-charcoal">آراء زبائن <span class="text-emeraldRoyal">NATUMASS</span></h2>
             <p id="rev-subheading" class="text-slate-600 text-sm sm:text-base mt-1">نتائج ملموسة لرجال ونساء اعتمدوا على ناتوماس لزيادة الوزن والطاقة بطريقة طبيعية 100%.</p>
           </div>
-          <div class="flex items-center gap-3 bg-creamWarm border border-goldDesert/40 px-4 py-3 rounded-2xl">
+          <div class="flex items-center gap-3 bg-creamWarm border border-goldDesert/40 px-4 py-3 rounded-2xl w-fit">
             <span class="font-cairo font-black text-2xl text-emeraldRoyal">4.9</span>
             <div>
               <div class="text-goldDesert text-sm">★★★★★</div>
-              <span class="text-xs font-bold text-slate-600">تقييم الزبائن عبر مدن المغرب</span>
+              <span id="rev-rating-sub" class="text-xs font-bold text-slate-600">تقييم الزبائن عبر مدن المغرب</span>
             </div>
           </div>
         </div>
@@ -905,7 +917,7 @@
     <!-- =================================================================== -->
     <!-- FAQ ACCORDION                                                       -->
     <!-- =================================================================== -->
-    <section id="faq-section" class="py-14 sm:py-20 bg-creamWarm border-t border-emeraldDeepest/10">
+    <section id="faq-section" class="w-full py-14 sm:py-20 bg-creamWarm border-t border-emeraldDeepest/10">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
           <span id="faq-badge-text" class="inline-block px-3.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-cairo font-extrabold text-xs mb-2">❓ إجابات واضحة وصريحة</span>
@@ -920,31 +932,31 @@
     <!-- =================================================================== -->
     <!-- FOOTER                                                              -->
     <!-- =================================================================== -->
-    <footer class="bg-emeraldDeepest text-creamWarm/85 border-t border-goldDesert/30 pt-12 pb-24 lg:pb-12">
+    <footer class="w-full bg-emeraldDeepest text-creamWarm/85 border-t border-goldDesert/30 pt-12 pb-24 lg:pb-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
           <div class="space-y-3">
             <span id="footer-brand-title" class="font-cairo font-black text-2xl text-white block">NATU<span class="text-emerald-400">MASS</span> <span class="text-goldLight text-base">| ناتوماس</span></span>
-            <p class="text-xs sm:text-sm text-creamWarm/75 leading-relaxed">
+            <p id="footer-brand-desc" class="text-xs sm:text-sm text-creamWarm/75 leading-relaxed">
               العلامة المغربية الرائدة في اللحسة الصحراوية الطبيعية 100% لزيادة الوزن الصحي، فتح الشهية، وبناء العضلات للرجال والنساء بحجم 1 كيلوغرام صافي.
             </p>
             <div class="flex flex-wrap gap-3 pt-1 text-xs font-bold">
-              <button type="button" onclick="openLegalModal('shipping')" class="text-goldLight hover:underline">🚚 سياسة التوصيل والاسترجاع</button>
+              <button id="footer-link-shipping" type="button" onclick="openLegalModal('shipping')" class="text-goldLight hover:underline">🚚 سياسة التوصيل والاسترجاع</button>
               <span class="text-white/25">|</span>
-              <button type="button" onclick="openLegalModal('privacy')" class="text-goldLight hover:underline">🔒 حماية المعطيات (قانون 09-08)</button>
+              <button id="footer-link-privacy" type="button" onclick="openLegalModal('privacy')" class="text-goldLight hover:underline">🔒 حماية المعطيات (قانون 09-08)</button>
             </div>
           </div>
 
           <div class="space-y-2 text-sm">
-            <h4 class="font-cairo font-extrabold text-goldLight text-base mb-2">العروض الرسمية</h4>
-            <p class="text-xs text-creamWarm/80">• قنينة واحدة (1KG): <strong class="text-white">199 درهم</strong> بدل 249 درهم</p>
-            <p class="text-xs text-creamWarm/80">• قنينتان (2KG): <strong class="text-white">299 درهم</strong> بدل 498 درهم</p>
-            <p class="text-xs text-emerald-300 font-bold">✓ توصيل مجاني 100% + الدفع عند الاستلام</p>
+            <h4 id="footer-offers-heading" class="font-cairo font-extrabold text-goldLight text-base mb-2">العروض الرسمية</h4>
+            <p id="footer-offer-1" class="text-xs text-creamWarm/80">• قنينة واحدة (1KG): <strong class="text-white">199 درهم</strong> بدل 249 درهم</p>
+            <p id="footer-offer-2" class="text-xs text-creamWarm/80">• قنينتان (2KG): <strong class="text-white">299 درهم</strong> بدل 498 درهم</p>
+            <p id="footer-offer-ship" class="text-xs text-emerald-300 font-bold">✓ توصيل مجاني 100% + الدفع عند الاستلام</p>
           </div>
 
           <div class="space-y-3">
-            <h4 class="font-cairo font-extrabold text-goldLight text-base">خدمة الزبائن واتساب</h4>
-            <p class="text-xs text-creamWarm/75">تواصل معنا مباشرة للاستفسار أو تأكيد طلبيتك:</p>
+            <h4 id="footer-wa-heading" class="font-cairo font-extrabold text-goldLight text-base">خدمة الزبائن واتساب</h4>
+            <p id="footer-wa-sub" class="text-xs text-creamWarm/75">تواصل معنا مباشرة للاستفسار أو تأكيد طلبيتك:</p>
             <div class="flex flex-wrap items-center gap-2.5">
               <a
                 id="footer-whatsapp-link"
@@ -953,7 +965,10 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-cairo font-bold text-sm px-4 py-2.5 rounded-xl shadow transition-all"
               >
-                <span>📲 واتساب:</span>
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.616h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2Zm0 23.404h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.962 1.04 1.058-3.864-.252-.402a10.576 10.576 0 0 1-1.624-5.664c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.508 3.112a10.556 10.556 0 0 1 3.108 7.512c0 5.856-4.764 10.596-10.664 10.596Zm5.826-7.95c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.522-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.458.208 2.008.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374Z"/>
+                </svg>
+                <span id="footer-wa-btn-label">واتساب:</span>
                 <span id="footer-whatsapp-text" dir="ltr">07.15.66.23.47</span>
               </a>
 
@@ -962,41 +977,43 @@
                 onclick="requestAdminAccess()"
                 class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-goldDesert hover:text-emeraldDeepest text-goldLight border border-goldDesert/40 font-cairo font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all"
               >
-                <span>🔐 لوحة تحكم الإدارة</span>
+                <span id="footer-admin-label">🔐 لوحة تحكم الإدارة</span>
               </button>
             </div>
           </div>
         </div>
 
-        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-creamWarm/60">
-          <span>© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦</span>
-          <span>منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.</span>
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-creamWarm/60 text-center sm:text-start">
+          <span id="footer-copyright">© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦</span>
+          <span id="footer-storage-note">منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.</span>
         </div>
       </div>
     </footer>
 
-    <!-- Floating WhatsApp Quick Contact Button -->
+    <!-- Official WhatsApp Floating Button (Crisp Official WhatsApp Vector Logo) -->
     <a
       id="floating-whatsapp-btn"
       href="https://wa.me/212715662347"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="تواصل معنا عبر واتساب"
-      class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-cairo font-extrabold text-xs sm:text-sm px-3.5 py-3 rounded-full shadow-2xl transition-transform hover:scale-105"
+      class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-cairo font-extrabold text-xs sm:text-sm p-3.5 sm:px-4 sm:py-3 rounded-full shadow-2xl transition-transform hover:scale-105"
     >
-      <span class="text-base">📲</span>
+      <svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.616h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2Zm0 23.404h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.962 1.04 1.058-3.864-.252-.402a10.576 10.576 0 0 1-1.624-5.664c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.508 3.112a10.556 10.556 0 0 1 3.108 7.512c0 5.856-4.764 10.596-10.664 10.596Zm5.826-7.95c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.522-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.458.208 2.008.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374Z"/>
+      </svg>
       <span id="floating-whatsapp-text" class="hidden sm:inline" dir="ltr">07.15.66.23.47</span>
     </a>
 
-    <!-- Floating Darija AI Sales Assistant -->
+    <!-- Floating Darija / French AI Sales Assistant -->
     <div id="ai-assistant-wrapper" class="fixed bottom-20 lg:bottom-6 left-4 sm:left-6 z-40">
-      <div id="ai-chat-window" class="hidden mb-3 w-[320px] sm:w-[350px] bg-white rounded-3xl shadow-2xl border border-goldDesert/40 overflow-hidden animate-fadeUp">
+      <div id="ai-chat-window" class="hidden mb-3 w-[calc(100vw-2rem)] max-w-[350px] bg-white rounded-3xl shadow-2xl border border-goldDesert/40 overflow-hidden animate-fadeUp">
         <div class="bg-emeraldDeepest text-creamWarm p-4 flex items-center justify-between border-b border-goldDesert/30">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-full bg-goldDesert text-emeraldDeepest font-cairo font-black flex items-center justify-center">N</div>
             <div>
-              <h4 class="font-cairo font-bold text-sm text-white leading-none">مساعد NATUMASS الذكي</h4>
-              <span class="text-[11px] text-emerald-300 flex items-center gap-1 mt-1">
+              <h4 id="chat-header-title" class="font-cairo font-bold text-sm text-white leading-none">مساعد NATUMASS الذكي</h4>
+              <span id="chat-header-sub" class="text-[11px] text-emerald-300 flex items-center gap-1 mt-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> يجاوبك بالدارجة المغربية
               </span>
             </div>
@@ -1007,16 +1024,16 @@
         <div id="chat-messages" class="p-4 h-64 overflow-y-auto space-y-3 bg-creamWarm text-xs sm:text-sm">
           <div class="flex gap-2">
             <div class="w-7 h-7 rounded-full bg-emeraldRoyal text-goldLight flex items-center justify-center text-xs shrink-0 font-bold">N</div>
-            <div class="bg-white border border-slate-200 rounded-2xl rounded-tr-sm p-3 text-charcoal shadow-sm leading-relaxed">
+            <div id="chat-welcome-msg" class="bg-white border border-slate-200 rounded-2xl rounded-tr-sm p-3 text-charcoal shadow-sm leading-relaxed">
               مرحباً بك في <strong>NATUMASS</strong>! 👋 بغيتي تعرف الفرق بين نسخة الرجال والنساء (1KG)، أو تسول على عرض قنينتين بـ 299 درهم والتوصيل المجاني؟ أنا هنا نعاونك!
             </div>
           </div>
         </div>
 
         <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto text-[11px]">
-          <button type="button" onclick="askQuickQuestion('شنو الفرق بين نسخة الرجال ونسخة النساء؟')" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-bold hover:bg-emeraldRoyal/20">الرجال vs النساء؟</button>
-          <button type="button" onclick="askQuickQuestion('واش فيها دردك أو كورتيزون؟')" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-bold hover:bg-emeraldRoyal/20">واش فيها دردك؟</button>
-          <button type="button" onclick="askQuickQuestion('شحال الثمن والتوصيل؟')" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-bold hover:bg-emeraldRoyal/20">الثمن والتوصيل؟</button>
+          <button id="chat-q1" type="button" onclick="askQuickQuestion(this.textContent)" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-bold hover:bg-emeraldRoyal/20">الرجال vs النساء؟</button>
+          <button id="chat-q2" type="button" onclick="askQuickQuestion(this.textContent)" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-bold hover:bg-emeraldRoyal/20">واش فيها دردك؟</button>
+          <button id="chat-q3" type="button" onclick="askQuickQuestion(this.textContent)" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-bold hover:bg-emeraldRoyal/20">الثمن والتوصيل؟</button>
         </div>
 
         <div class="p-3 bg-white border-t border-slate-100 flex items-center gap-2">
@@ -1032,23 +1049,23 @@
       <button
         type="button"
         onclick="toggleAiChat()"
-        class="inline-flex items-center gap-2 bg-emeraldDeepest hover:bg-emeraldRoyal text-goldLight border-2 border-goldDesert font-cairo font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl transition-transform hover:scale-105 cursor-pointer"
+        class="inline-flex items-center gap-2 bg-emeraldDeepest hover:bg-emeraldRoyal text-goldLight border-2 border-goldDesert font-cairo font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-3 rounded-full shadow-2xl transition-transform hover:scale-105 cursor-pointer"
       >
         <span class="relative flex h-2.5 w-2.5">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
         </span>
-        <span>💬 سولنا بالدارجة</span>
+        <span id="chat-trigger-label">💬 سولنا بالدارجة</span>
       </button>
     </div>
 
     <!-- Mobile Sticky Bottom CTA -->
     <div id="mobile-sticky-cta" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-emeraldDeepest/95 backdrop-blur-md border-t border-goldDesert/40 px-4 py-2.5 flex items-center justify-between gap-3 translate-y-full transition-transform duration-300">
-      <div>
-        <span class="text-[10px] text-goldLight font-bold block">توصيل مجاني + الدفع عند الاستلام</span>
-        <strong id="sticky-main" class="font-cairo text-white text-sm font-black">قنينتان (2KG) بـ 299 درهم فقط</strong>
+      <div class="min-w-0">
+        <span id="sticky-sub" class="text-[10px] text-goldLight font-bold block truncate">توصيل مجاني + الدفع عند الاستلام</span>
+        <strong id="sticky-main" class="font-cairo text-white text-xs sm:text-sm font-black block truncate">قنينتان (2KG) بـ 299 درهم فقط</strong>
       </div>
-      <a href="#order-section" class="bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs px-4 py-2.5 rounded-xl shadow-goldGlow shrink-0">
+      <a id="sticky-cta-btn" href="#order-section" class="bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs px-4 py-2.5 rounded-xl shadow-goldGlow shrink-0">
         اطلب الآن 🛒
       </a>
     </div>
@@ -1060,19 +1077,18 @@
   <!-- VIEW 2: ADMIN BACKEND DASHBOARD (SUPABASE FULL-STACK CMS)             -->
   <!-- ===================================================================== -->
   <div id="admin-backend-view" class="hidden min-h-screen bg-slate-100 text-charcoal pb-20">
-    <!-- Admin Top Navbar -->
     <header class="sticky top-0 z-40 bg-emeraldDeepest text-white border-b-2 border-goldDesert shadow-lg">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-goldDesert text-emeraldDeepest font-cairo font-black flex items-center justify-center text-lg">⚙️</span>
-          <div>
-            <h1 class="font-cairo font-black text-base sm:text-lg text-goldLight leading-none">لوحة تحكم الإدارة — NATUMASS Backend</h1>
-            <span class="text-[11px] text-creamWarm/75">إدارة حقيقية متصلة بقاعدة بيانات Supabase &amp; Storage</span>
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-goldDesert text-emeraldDeepest font-cairo font-black flex items-center justify-center text-lg shrink-0">⚙️</span>
+          <div class="min-w-0">
+            <h1 class="font-cairo font-black text-sm sm:text-lg text-goldLight leading-none truncate">لوحة تحكم الإدارة — NATUMASS Backend</h1>
+            <span class="text-[11px] text-creamWarm/75 block truncate">إدارة حقيقية متصلة بقاعدة بيانات Supabase &amp; Storage</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-2.5">
-          <span id="supabase-live-status" class="inline-flex items-center gap-1.5 bg-white/10 border border-goldDesert/40 text-goldLight text-[11px] font-bold px-3 py-2 rounded-xl">
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <span id="supabase-live-status" class="hidden md:inline-flex items-center gap-1.5 bg-white/10 border border-goldDesert/40 text-goldLight text-[11px] font-bold px-3 py-2 rounded-xl">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span>جاري التحقق من Supabase...</span>
           </span>
@@ -1080,9 +1096,9 @@
           <button
             type="button"
             onclick="switchToStorefront()"
-            class="inline-flex items-center gap-1.5 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs sm:text-sm px-4 py-2 rounded-xl shadow-goldGlow hover:brightness-105 transition-all"
+            class="inline-flex items-center gap-1.5 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl shadow-goldGlow hover:brightness-105 transition-all"
           >
-            <span>👁️ معاينة المتجر (Frontend)</span>
+            <span>👁️ معاينة المتجر</span>
           </button>
 
           <button
@@ -1484,13 +1500,6 @@
             <p class="text-xs text-slate-500">خطوات التفعيل النهائي لقاعدة البيانات وترويسات الأمان لنطاق <strong>natumass.com</strong>.</p>
           </div>
 
-          <div class="bg-emeraldDeepest/5 border border-emeraldRoyal/20 rounded-2xl p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
-            <p class="font-cairo font-black text-sm text-emeraldDeepest">📋 خطوتان لتفعيل حساب المدير في Supabase:</p>
-            <p>1. افتح <strong>Supabase Dashboard &rarr; SQL Editor</strong> وشغّل ملف <code>supabase/schema.sql</code> لإنشاء الجداول الـ 9 وحاوية الصور <code>product-images</code>.</p>
-            <p>2. أنشئ حسابك في <strong>Authentication &rarr; Users &rarr; Add User</strong> (بالبريد الإلكتروني وكلمة المرور)، ثم شغّل هذا السطر في SQL Editor لمنحك صلاحية المدير العام:</p>
-            <pre dir="ltr" class="bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto text-[11px]">insert into public.admin_users (id, email, full_name, role) select id, email, 'NATUMASS Owner', 'super_admin' from auth.users limit 1 on conflict (id) do nothing;</pre>
-          </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
             <button type="button" onclick="exportStandaloneStoreHTML()" class="bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs py-3 px-4 rounded-xl shadow-goldGlow">
               🚀 تحميل ملف الموقع (index.html)
@@ -1551,7 +1560,7 @@
         <h3 id="legal-modal-title" class="font-cairo font-black text-lg sm:text-xl text-charcoal"></h3>
       </div>
       <div id="legal-modal-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3"></div>
-      <button type="button" onclick="closeLegalModal()" class="w-full bg-emeraldDeepest text-goldLight font-cairo font-bold text-sm py-3 rounded-2xl">
+      <button id="legal-modal-close-btn" type="button" onclick="closeLegalModal()" class="w-full bg-emeraldDeepest text-goldLight font-cairo font-bold text-sm py-3 rounded-2xl">
         فهمت، إغلاق
       </button>
     </div>
@@ -1565,9 +1574,9 @@
       <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emeraldRoyal flex items-center justify-center text-3xl shadow-inner">✅</div>
 
       <div>
-        <span class="inline-block px-3 py-1 rounded-full bg-goldDesert/20 text-emeraldDeepest font-cairo font-extrabold text-[11px] mb-1">تم تسجيل طلبيتك بنجاح!</span>
-        <h3 class="font-cairo font-black text-xl sm:text-2xl text-charcoal">شكراً لثقتك في NATUMASS</h3>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">سيتصل بك فريقنا في أقرب وقت لتأكيد عنوان التوصيل المجاني.</p>
+        <span id="modal-success-badge" class="inline-block px-3 py-1 rounded-full bg-goldDesert/20 text-emeraldDeepest font-cairo font-extrabold text-[11px] mb-1">تم تسجيل طلبيتك بنجاح!</span>
+        <h3 id="modal-success-title" class="font-cairo font-black text-xl sm:text-2xl text-charcoal">شكراً لثقتك في NATUMASS</h3>
+        <p id="modal-success-sub" class="text-xs sm:text-sm text-slate-600 mt-1">سيتصل بك فريقنا في أقرب وقت لتأكيد عنوان التوصيل المجاني.</p>
       </div>
 
       <div class="flex items-center gap-3 bg-emeraldDeepest text-creamWarm rounded-2xl p-3 text-start border border-goldDesert/40">
@@ -1575,46 +1584,49 @@
         <div>
           <strong id="modal-offer" class="block font-cairo font-black text-sm text-goldLight"></strong>
           <span id="modal-variant" class="block text-xs font-bold text-white mt-0.5"></span>
-          <span class="inline-block text-[11px] text-emerald-300 font-bold mt-0.5">🚚 توصيل مجاني 100%</span>
+          <span id="modal-free-ship" class="inline-block text-[11px] text-emerald-300 font-bold mt-0.5">🚚 توصيل مجاني 100%</span>
         </div>
       </div>
 
       <div class="bg-creamWarm border border-emeraldDeepest/10 rounded-2xl p-3.5 text-start text-xs sm:text-sm space-y-2">
         <div class="flex justify-between">
-          <span class="text-slate-500">رقم الطلبية:</span>
+          <span id="modal-lbl-id" class="text-slate-500">رقم الطلبية:</span>
           <strong id="modal-order-id" class="font-cairo text-emeraldRoyal" dir="ltr"></strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-500">التاريخ:</span>
+          <span id="modal-lbl-date" class="text-slate-500">التاريخ:</span>
           <strong id="modal-date" class="font-cairo text-slate-700 text-xs" dir="ltr"></strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-500">الاسم الكامل:</span>
+          <span id="modal-lbl-name" class="text-slate-500">الاسم الكامل:</span>
           <strong id="modal-name" class="text-charcoal"></strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-500">الهاتف:</span>
+          <span id="modal-lbl-phone" class="text-slate-500">الهاتف:</span>
           <strong id="modal-phone" class="text-charcoal" dir="ltr"></strong>
         </div>
         <div class="flex justify-between">
-          <span class="text-slate-500">المدينة:</span>
+          <span id="modal-lbl-city" class="text-slate-500">المدينة:</span>
           <strong id="modal-city" class="text-charcoal"></strong>
         </div>
         <div id="modal-notes-row" class="hidden flex justify-between gap-2">
-          <span class="text-slate-500 shrink-0">العنوان / ملاحظات:</span>
+          <span id="modal-lbl-notes" class="text-slate-500 shrink-0">العنوان / ملاحظات:</span>
           <strong id="modal-notes" class="text-charcoal text-end"></strong>
         </div>
         <div class="border-t border-slate-200 pt-2 flex justify-between items-center">
-          <span class="text-slate-500">المبلغ عند الاستلام:</span>
+          <span id="modal-lbl-total" class="text-slate-500">المبلغ عند الاستلام:</span>
           <strong id="modal-total" class="font-cairo text-lg text-emeraldRoyal"></strong>
         </div>
       </div>
 
       <div class="space-y-2 pt-1">
         <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-cairo font-black text-sm py-3.5 px-4 rounded-2xl shadow-lg transition-all">
-          <span>📲 تأكيد سريع عبر واتساب الآن</span>
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.616h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2Zm0 23.404h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.962 1.04 1.058-3.864-.252-.402a10.576 10.576 0 0 1-1.624-5.664c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.508 3.112a10.556 10.556 0 0 1 3.108 7.512c0 5.856-4.764 10.596-10.664 10.596Zm5.826-7.95c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.522-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.458.208 2.008.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374Z"/>
+          </svg>
+          <span id="modal-wa-btn-label">تأكيد سريع عبر واتساب الآن</span>
         </a>
-        <button type="button" onclick="closeOrderModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-charcoal font-cairo font-bold text-xs sm:text-sm py-3 rounded-2xl transition-colors">
+        <button id="modal-back-btn" type="button" onclick="closeOrderModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-charcoal font-cairo font-bold text-xs sm:text-sm py-3 rounded-2xl transition-colors">
           العودة إلى المتجر
         </button>
       </div>
@@ -1625,10 +1637,9 @@
   <div id="toast-notification" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-emeraldDeepest text-goldLight border-2 border-goldDesert font-cairo font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-2xl animate-fadeUp text-center max-w-[92vw]"></div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT ENGINE (SUPABASE FULL-STACK + STOREFRONT + ADMIN)          -->
+  <!-- JAVASCRIPT ENGINE (SUPABASE FULL-STACK + BILINGUAL AR/FR + ADMIN)     -->
   <!-- ===================================================================== -->
   <script id="natumass-app-script">
-    // Public Supabase Configuration (Publishable Key Only - Governed by PostgreSQL RLS)
     const SUPABASE_URL = 'https://hnckntnwruchargtfqmh.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9BLQAhnl-oLIg7ZbD08A8g_oSSc-TlV';
     const supabaseClient =
@@ -1638,7 +1649,9 @@
 
     let isSupabaseSchemaReady = false;
     let currentAdminUser = null;
-    const DB_STORAGE_KEY = 'natumass_cms_db_v4';
+    const DB_STORAGE_KEY = 'natumass_cms_db_v5';
+
+    const WHATSAPP_SVG_ICON = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.616h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2Zm0 23.404h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.962 1.04 1.058-3.864-.252-.402a10.576 10.576 0 0 1-1.624-5.664c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.508 3.112a10.556 10.556 0 0 1 3.108 7.512c0 5.856-4.764 10.596-10.664 10.596Zm5.826-7.95c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.522-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.458.208 2.008.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374Z"/></svg>`;
 
     /* =========================================================================
        0. SECURITY UTILITIES (XSS PREVENTION & URL SANITIZATION)
@@ -1684,15 +1697,18 @@
     }
 
     /* =========================================================================
-       1. DEFAULT STORE SCHEMA (FALLBACK & SYNC CACHE)
+       1. BILINGUAL DEFAULT STORE SCHEMA (ARABIC + FRENCH)
        ========================================================================= */
     /* __NATUMASS_DEFAULT_DB_START__ */
     function createDefaultDatabase() {
       return {
         settings: {
           brandTitle: 'NATUMASS | ناتوماس',
+          brandTitleFr: 'NATUMASS | Maroc',
           brandSubtitle: 'لحسة صحراوية طبيعية 100% — حجم 1KG',
+          brandSubtitleFr: 'Pâte Saharienne 100% Naturelle — Format 1KG',
           announcementHtml: '🔥 عرض رسمي: قنينة <span class="text-goldLight">1KG بـ 199 درهم</span> | قنينتان <span class="text-goldLight">2KG بـ 299 درهم فقط</span> (توفير 199 د.م) | توصيل مجاني 100% لجميع مدن المغرب 🇲🇦',
+          announcementHtmlFr: '🔥 Offre Officielle : 1 Pot <span class="text-goldLight">1KG à 199 DH</span> | 2 Pots <span class="text-goldLight">2KG à 299 DH seulement</span> (Économie 199 DH) | Livraison Gratuite 100% au Maroc 🇲🇦',
           whatsappNumber: '212715662347',
           whatsappDisplay: '07.15.66.23.47',
           ga4Id: '',
@@ -1714,23 +1730,37 @@
           {
             id: 'men',
             tabLabel: '💪 نسخة الرجال (1KG)',
+            tabLabelFr: '💪 Formule Homme (1KG)',
             mediaKey: 'men',
             theme: 'emerald',
             isWhiteCard: true,
             weightText: '1 كيلوغرام صافي (1KG)',
+            weightTextFr: 'Poids Net 1 Kilogramme (1KG)',
             promoChip: 'وفر 50 درهم',
+            promoChipFr: 'Économie 50 DH',
             caption: 'نسخة الرجال والرياضيين (1KG)',
+            captionFr: 'Formule Homme & Sport (1KG)',
             badge: 'اللحسة الصحراوية الطبيعية 100% — حجم عائلي 1 كيلوغرام صافي',
+            badgeFr: 'Pâte Saharienne 100% Naturelle — Format Familial 1 KG Net',
             headline: 'بناء العضلات، الطاقة القصوى و<span class="gold-text-gradient">زيادة الوزن الصحي</span> بقوة الطبيعة 100%',
+            headlineFr: 'Prise de Masse, Énergie Maximale & <span class="gold-text-gradient">Gain de Poids Sain</span> 100% Naturel',
             subheadline: 'بديل مغربي طبيعي وفاخر للمكملات الصناعية! قنينة <strong class="text-goldLight">1 كيلوغرام صافي</strong> غنية بالعسل الحر، اللوز، الكركاع، الفستق، الكاجو، وحبوب اللقاح لزيادة الوزن وبناء العضلات بدون أي كورتيزون.',
+            subheadlineFr: 'L’alternative marocaine 100% naturelle aux compléments chimiques ! Pot de <strong class="text-goldLight">1 KG net</strong> riche en miel pur, amandes, noix, pistaches, cajou et pollen pour prendre du poids et du muscle sans cortisone.',
             price: 199,
             oldPrice: 249,
             unitBadge: 'توصيل مجاني 100%',
+            unitBadgeFr: 'Livraison Gratuite 100%',
             bullets: [
               'سعرات نظيفة وبروتين طبيعي لبناء العضلات',
               'طاقة قوية قبل التمرين واستشفاء أسرع بعده',
               'وزن صافي 1 كيلوغرام كامل (يدوم شهراً)',
               'خالي 100% من الكورتيزون والمواد الحافظة',
+            ],
+            bulletsFr: [
+              'Calories saines et protéines naturelles pour la masse',
+              'Énergie intense avant le sport et récupération rapide',
+              'Format généreux 1 KG net (cure d’un mois complet)',
+              'Garanti 100% sans cortisone ni conservateurs',
             ],
             targetPackId: 'PACK_1_BOTTLE',
             targetVariantId: 'men',
@@ -1738,23 +1768,37 @@
           {
             id: 'women',
             tabLabel: '🌸 نسخة النساء (1KG)',
+            tabLabelFr: '🌸 Formule Femme (1KG)',
             mediaKey: 'women',
             theme: 'rose',
             isWhiteCard: true,
             weightText: '1 كيلوغرام صافي (1KG)',
+            weightTextFr: 'Poids Net 1 Kilogramme (1KG)',
             promoChip: 'نسخة النساء 🌸',
+            promoChipFr: 'Édition Femme 🌸',
             caption: 'نسخة النساء — جمال، صحة وطاقة (1KG)',
+            captionFr: 'Formule Femme — Beauté, Santé & Énergie (1KG)',
             badge: 'الخلاطة الصحراوية الطبيعية 100% للنساء — وزن 1 كيلوغرام صافي',
+            badgeFr: 'Mélange Saharien 100% Naturel Femme — Format 1 KG Net',
             headline: 'فتح الشهية، <span class="rose-gold-gradient">التناسق الجسدي والجمال</span> بطاقة طبيعية 100%',
+            headlineFr: 'Ouverture d’Appétit, <span class="rose-gold-gradient">Silhouette Harmonieuse & Éclat</span> 100% Naturels',
             subheadline: 'وصفة صحراوية أصيلة مُحضّرة خصيصاً للمرأة المغربية! قنينة <strong class="text-roseSoft">1 كيلوغرام صافي</strong> بالعسل الحر والمكسرات الكاملة وحبوب اللقاح لزيادة وزن أنثوية متناسقة ونشاط طوال اليوم بدون أي كورتيزون.',
+            subheadlineFr: 'Recette saharienne authentique pensée pour la femme marocaine ! Pot de <strong class="text-roseSoft">1 KG net</strong> au miel pur, fruits secs entiers et pollen pour une prise de poids harmonieuse et durable sans cortisone.',
             price: 199,
             oldPrice: 249,
             unitBadge: 'توصيل مجاني 100%',
+            unitBadgeFr: 'Livraison Gratuite 100%',
             bullets: [
               'فتح طبيعي وتدريجي للشهية منذ الأسبوع الأول',
               'زيادة متناسقة للوزن وإبراز طبيعي للأنوثة',
               'غنية بالفيتامينات لنضارة البشرة وطاقة اليوم',
               'آمنة 100% وخالية تماماً من الكورتيزون (دردك)',
+            ],
+            bulletsFr: [
+              'Stimulation naturelle de l’appétit dès la 1ère semaine',
+              'Prise de poids harmonieuse et galbe naturel',
+              'Riche en vitamines pour l’éclat de la peau et l’énergie',
+              '100% sûre et garantie sans cortisone ni produits chimiques',
             ],
             targetPackId: 'PACK_1_BOTTLE',
             targetVariantId: 'women',
@@ -1762,23 +1806,37 @@
           {
             id: 'duo',
             tabLabel: '🔥 عرض الثنائي (2KG)',
+            tabLabelFr: '🔥 Pack Duo (2KG)',
             mediaKey: 'duo',
             theme: 'gold',
             isWhiteCard: true,
             weightText: '2 كيلوغرام صافي (2KG)',
+            weightTextFr: 'Poids Net 2 Kilogrammes (2KG)',
             promoChip: 'وفر 199 درهم 🔥',
+            promoChipFr: 'Économie 199 DH 🔥',
             caption: 'عرض الثنائي: قنينة رجال + قنينة نساء (2KG)',
+            captionFr: 'Pack Duo : 1 Pot Homme + 1 Pot Femme (2KG)',
             badge: '🔥 العرض الأقوى في المغرب — القنينة الثانية بـ 100 درهم فقط!',
+            badgeFr: '🔥 Meilleure Offre au Maroc — Le 2ème pot à 100 DH seulement !',
             headline: 'عرض الثنائي <span class="gold-text-gradient">2 كيلوغرام كاملة</span> بـ 299 درهم فقط + توصيل مجاني!',
+            headlineFr: 'Pack Duo <span class="gold-text-gradient">2 Kilogrammes Complets</span> à 299 DH seulement + Livraison Gratuite !',
             subheadline: 'احصل على <strong class="text-goldLight">قنينتين (2 كيلوغرام صافي) بـ 299 درهم فقط</strong> بدل 498 درهم! اختر (رجال + نساء) أو قنينتين من نفس النسخة ووفّر 199 درهم فوراً مع توصيل مجاني 100%.',
+            subheadlineFr: 'Profitez de <strong class="text-goldLight">2 pots (2 KG net) à 299 DH seulement</strong> au lieu de 498 DH ! Choisissez (Homme + Femme) ou 2 pots identiques et économisez 199 DH avec livraison gratuite.',
             price: 299,
             oldPrice: 498,
             unitBadge: 'توفير 199 درهم + توصيل مجاني',
+            unitBadgeFr: 'Économie 199 DH + Livraison Gratuite',
             bullets: [
               'القنينة الثانية بـ 100 درهم فقط — توفير 199 درهم!',
               'حرية الاختيار: (رجال + نساء) أو قنينتان من نفس النسخة',
               'حجم إجمالي 2 كيلوغرام صافي يكفي لشهرين كاملين',
               'توصيل مجاني 100% والدفع نقداً عند الاستلام',
+            ],
+            bulletsFr: [
+              'Le 2ème pot à 100 DH seulement — 199 DH d’économie !',
+              'Libre choix : (Homme + Femme) ou 2 pots de la même formule',
+              'Format total 2 KG net pour 2 mois complets',
+              'Livraison gratuite 100% et paiement cash à la réception',
             ],
             targetPackId: 'PACK_2_BOTTLES',
             targetVariantId: 'duo',
@@ -1789,8 +1847,11 @@
             id: 'PACK_1_BOTTLE',
             code: 'PACK_1_BOTTLE',
             title: 'قنينة واحدة (1KG)',
+            titleFr: '1 Pot (1KG Net)',
             desc: 'حجم 1 كيلوغرام صافي — لتجربة النتائج',
+            descFr: 'Format 1 KG net — Cure découverte',
             badge: '',
+            badgeFr: '',
             price: 199,
             oldPrice: 249,
             bottleQuantity: 1,
@@ -1801,8 +1862,11 @@
             id: 'PACK_2_BOTTLES',
             code: 'PACK_2_BOTTLES',
             title: 'قنينتان (2KG صافي)',
+            titleFr: '2 Pots (2KG Net)',
             desc: 'القنينة الثانية بـ 100 درهم فقط!',
+            descFr: 'Le 2ème pot à 100 DH seulement !',
             badge: '🔥 الأكثر طلباً — توفير 199 درهم',
+            badgeFr: '🔥 Plus populaire — Économie 199 DH',
             price: 299,
             oldPrice: 498,
             bottleQuantity: 2,
@@ -1816,7 +1880,9 @@
             sku: 'NTM-DUO-2KG',
             mediaKey: 'duo',
             label: 'رجال + نساء (عرض الثنائي)',
+            labelFr: 'Duo Homme + Femme',
             shortDesc: 'قنينة رجال + قنينة نساء 🔥',
+            shortDescFr: '1 pot Homme + 1 pot Femme 🔥',
             bgClass: 'bg-white',
             accent: 'gold',
           },
@@ -1825,7 +1891,9 @@
             sku: 'NTM-MEN-1KG',
             mediaKey: 'men',
             label: 'نسخة الرجال والرياضيين',
+            labelFr: 'Formule Homme & Sport',
             shortDesc: 'بناء العضلات والطاقة',
+            shortDescFr: 'Prise de masse & Énergie',
             bgClass: 'bg-white',
             accent: 'gold',
           },
@@ -1834,71 +1902,93 @@
             sku: 'NTM-WMN-1KG',
             mediaKey: 'women',
             label: 'نسخة النساء (الوردية)',
+            labelFr: 'Formule Femme (Rose)',
             shortDesc: 'فتح الشهية والتناسق',
+            shortDescFr: 'Ouverture d’appétit & Galbe',
             bgClass: 'bg-white',
             accent: 'rose',
           },
         ],
         ingredients: [
-          { id: 'ing_1', icon: '🍯', name: 'عسل حر طبيعي', desc: 'طاقة فورية ومناعة قوية مع مذاق طبيعي أصيل بدون سكر صناعي.' },
-          { id: 'ing_2', icon: '🫒', name: 'زيت الزيتون البكر', desc: 'سعرات حرارية نظيفة تدعم الهضم الصحي وامتصاص الفيتامينات.' },
-          { id: 'ing_3', icon: '🌼', name: 'حبوب اللقاح', desc: 'تفتح الشهية بشكل طبيعي وتقضي على التعب والعياء اليومي.' },
-          { id: 'ing_4', icon: '🌰', name: 'لوز بلدي فاخر', desc: 'غني بالبروتين والألياف لدعم الكتلة العضلية وصحة الجسم.' },
-          { id: 'ing_5', icon: '🧠', name: 'كركاع (جوز)', desc: 'أحماض أوميغا 3 وسعرات مركزة لزيادة الوزن بطريقة صحية.' },
-          { id: 'ing_6', icon: '💚', name: 'فستق (بيستاش)', desc: 'مضادات أكسدة وبروتين نباتي عالي الجودة لحيوية ونضارة دائمة.' },
-          { id: 'ing_7', icon: '🥜', name: 'كاجو محمص طبيعي', desc: 'معادن أساسية وطاقة مستدامة طوال اليوم وللرياضيين.' },
-          { id: 'ing_8', icon: '🌿', name: 'أعشاب صحراوية طبيعية', desc: 'وصفة صحراوية أصيلة لتحسين التناسق الجسدي وتثبيت الوزن.' },
+          { id: 'ing_1', icon: '🍯', name: 'عسل حر طبيعي', nameFr: 'Miel Pur Naturel', desc: 'طاقة فورية ومناعة قوية مع مذاق طبيعي أصيل بدون سكر صناعي.', descFr: 'Énergie immédiate et immunité renforcée sans aucun sucre raffiné.' },
+          { id: 'ing_2', icon: '🫒', name: 'زيت الزيتون البكر', nameFr: 'Huile d’Olive Vierge', desc: 'سعرات حرارية نظيفة تدعم الهضم الصحي وامتصاص الفيتامينات.', descFr: 'Calories saines favorisant une digestion optimale et l’absorption des vitamines.' },
+          { id: 'ing_3', icon: '🌼', name: 'حبوب اللقاح', nameFr: 'Pollen d’Abeille', desc: 'تفتح الشهية بشكل طبيعي وتقضي على التعب والعياء اليومي.', descFr: 'Stimule naturellement l’appétit et réduit la fatigue quotidienne.' },
+          { id: 'ing_4', icon: '🌰', name: 'لوز بلدي فاخر', nameFr: 'Amandes du Maroc', desc: 'غني بالبروتين والألياف لدعم الكتلة العضلية وصحة الجسم.', descFr: 'Riches en protéines végétales et fibres pour soutenir la masse musculaire.' },
+          { id: 'ing_5', icon: '🧠', name: 'كركاع (جوز)', nameFr: 'Noix Entières', desc: 'أحماض أوميغا 3 وسعرات مركزة لزيادة الوزن بطريقة صحية.', descFr: 'Source d’Oméga-3 et de calories denses pour une prise de poids saine.' },
+          { id: 'ing_6', icon: '💚', name: 'فستق (بيستاش)', nameFr: 'Pistaches Sélectionnées', desc: 'مضادات أكسدة وبروتين نباتي عالي الجودة لحيوية ونضارة دائمة.', descFr: 'Antioxydants et protéines de haute qualité pour une vitalité durable.' },
+          { id: 'ing_7', icon: '🥜', name: 'كاجو محمص طبيعي', nameFr: 'Noix de Cajou', desc: 'معادن أساسية وطاقة مستدامة طوال اليوم وللرياضيين.', descFr: 'Minéraux essentiels et énergie durable tout au long de la journée.' },
+          { id: 'ing_8', icon: '🌿', name: 'أعشاب صحراوية طبيعية', nameFr: 'Plantes Sahariennes', desc: 'وصفة صحراوية أصيلة لتحسين التناسق الجسدي وتثبيت الوزن.', descFr: 'Recette saharienne authentique pour harmoniser la silhouette et stabiliser le poids.' },
         ],
         reviews: [
           {
             id: 'rev_1',
             name: 'أمين البقالي',
             city: 'الدار البيضاء',
+            cityFr: 'Casablanca',
             badge: '💪 نسخة الرجال 1KG',
+            badgeFr: '💪 Formule Homme 1KG',
             text: '"أول مرة نشوف قنينة ديال كيلو كامل عامرة باللوز والكركاع والبيستاش بهاد الثمن! خديت عرض 2 كيلو بـ 299 درهم والتوصيل مجاني للدار البيضاء. مع لاصال زدت 4 كيلو ديال الصح."',
+            textFr: '"Première fois que je vois un pot d’un kilo complet rempli d’amandes, noix et pistaches à ce prix ! J’ai pris le pack 2KG à 299 DH avec livraison gratuite à Casablanca. Avec la salle j’ai pris 4 kg propres."',
           },
           {
             id: 'rev_2',
             name: 'سلمى التازي',
             city: 'الرباط',
+            cityFr: 'Rabat',
             badge: '🌸 نسخة النساء 1KG',
+            badgeFr: '🌸 Formule Femme 1KG',
             text: '"النسخة الوردية ديال النساء رائعة بزاف والمذاق ديال العسل الحر والمكسرات بنين! كنت كنخاف من دردك ولكن Natumass طبيعية 100% كتفتح الشهية والوزن كيتزاد بتناسق وبلا نفخة."',
+            textFr: '"La version rose pour femme est excellente et le goût du miel pur et des fruits secs est délicieux ! J’avais peur de la cortisone mais Natumass est 100% naturelle et ouvre l’appétit en douceur."',
           },
           {
             id: 'rev_3',
             name: 'نادية أمزيل',
             city: 'أكادير',
+            cityFr: 'Agadir',
             badge: '🔥 عرض الثنائي 2KG',
+            badgeFr: '🔥 Pack Duo 2KG',
             text: '"خديت عرض الثنائي (قنينة ليا وقنينة لراجلي) غير بـ 299 درهم يعني 2 كيلو كاملة! وصلاتنا لأكادير فـ 24 ساعة والتوصيل مجاني، القنينات مسدودين مزيان والجودة ممتازة."',
+            textFr: '"J’ai commandé le Pack Duo (1 pot pour moi et 1 pour mon mari) à 299 DH seulement pour 2 KG complets ! Livré à Agadir en 24h gratuitement, emballage hermétique et qualité top."',
           },
           {
             id: 'rev_4',
             name: 'يوسف العمراني',
             city: 'طنجة',
+            cityFr: 'Tanger',
             badge: '💪 رياضي — طنجة',
+            badgeFr: '💪 Sportif — Tanger',
             text: '"الحاسبة الذكية نصحاتني بعرض 2 كيلو، وتبعت 3 معالق فالنهار قبل وبعد التمرين. القنينة فيها كيلو كامل كدوز وقت طويل، والوزن اللي زدت بقى ثابت. تبارك الله عليكم!"',
+            textFr: '"Le calculateur IA m’a recommandé le pack 2KG, j’ai pris 3 cuillères par jour avant et après l’entraînement. Le pot de 1KG dure longtemps et le poids gagné reste stable !"',
           },
         ],
         faqs: [
           {
             id: 'faq_1',
             q: 'شنو الفرق بين نسخة الرجال ونسخة النساء؟',
+            qFr: 'Quelle est la différence entre la formule Homme et la formule Femme ?',
             a: 'النسختان طبيعيتان 100% وبوزن 1 كيلوغرام صافي: نسخة الرجال والرياضيين مُركّزة أكثر لبناء العضلات والطاقة القصوى قبل التمرين، ونسخة النساء مُصمّمة لفتح الشهية وزيادة الوزن بتناسق أنثوي ودعم الصحة والجمال.',
+            aFr: 'Les deux formules sont 100% naturelles en format 1 KG net : la formule Homme & Sport est axée sur l’énergie intense et la masse musculaire, tandis que la formule Femme favorise l’appétit, un galbe harmonieux et la vitalité.',
           },
           {
             id: 'faq_2',
             q: 'واش فيها الكورتيزون (دردك) أو مواد كيميائية؟',
+            qFr: 'Contient-elle de la cortisone ou des produits chimiques ?',
             a: 'لا أبداً! ناتوماس طبيعية 100% وخالية كلياً من الكورتيكويدات (دردك) والمواد الحافظة. مكوناتها واضحة: عسل حر، زيت الزيتون البكر، حبوب اللقاح، لوز، كركاع، فستق (بيستاش)، كاجو، وأعشاب صحراوية طبيعية.',
+            aFr: 'Jamais ! NATUMASS est 100% naturelle et totalement exempte de corticoïdes et de conservateurs. Ses ingrédients sont transparents : miel pur, huile d’olive vierge, pollen, amandes, noix, pistaches, cajou et plantes sahariennes.',
           },
           {
             id: 'faq_3',
             q: 'شحال الثمن؟ وواش التوصيل مجاني بصح؟',
+            qFr: 'Quels sont les tarifs et la livraison est-elle vraiment gratuite ?',
             a: 'قنينة واحدة (1KG) بـ 199 درهم بدل 249 درهم، وقنينتان (2KG — الأكثر طلباً) بـ 299 درهم فقط بدل 498 درهم. والتوصيل مجاني 100% لجميع مدن المغرب مع الدفع نقداً عند الاستلام.',
+            aFr: '1 pot (1KG) est à 199 DH au lieu de 249 DH, et 2 pots (2KG — Pack Duo) sont à 299 DH seulement au lieu de 498 DH. La livraison est 100% gratuite partout au Maroc avec paiement cash à la livraison.',
           },
           {
             id: 'faq_4',
             q: 'كيفاش طريقة الاستعمال الصحيحة؟',
+            qFr: 'Comment consommer NATUMASS pour de meilleurs résultats ?',
             a: 'ملعقتان كبيرتان يومياً (ملعقة بعد الفطور وملعقة بعد العشاء مع حليب دافئ أو ياغورت). وللرياضيين، يُنصح بإضافة ملعقة ثالثة قبل التمرين بـ 45 دقيقة للطاقة القصوى أو بعده للاستشفاء العضلي.',
+            aFr: '2 cuillères à soupe par jour (1 après le petit-déjeuner et 1 après le dîner avec du lait tiède ou un yaourt). Pour les sportifs, ajoutez une 3ème cuillère 45 minutes avant l’entraînement.',
           },
         ],
         orders: [],
@@ -1971,6 +2061,8 @@
         isSupabaseSchemaReady = true;
         updateSupabaseStatusUI(true, 'متصل بقاعدة بيانات Supabase 🟢');
 
+        const defDb = createDefaultDatabase();
+
         if (settingsRes.data) {
           const st = settingsRes.data;
           STORE_DB.settings.brandTitle = st.brand_title_ar || STORE_DB.settings.brandTitle;
@@ -1984,13 +2076,22 @@
             Object.assign(STORE_DB.settings, st.sections_visibility);
           }
           if (Array.isArray(st.ingredients_json) && st.ingredients_json.length) {
-            STORE_DB.ingredients = st.ingredients_json;
+            STORE_DB.ingredients = st.ingredients_json.map((item, idx) => ({
+              ...defDb.ingredients[idx],
+              ...item,
+            }));
           }
           if (Array.isArray(st.reviews_json) && st.reviews_json.length) {
-            STORE_DB.reviews = st.reviews_json;
+            STORE_DB.reviews = st.reviews_json.map((item, idx) => ({
+              ...defDb.reviews[idx],
+              ...item,
+            }));
           }
           if (Array.isArray(st.faqs_json) && st.faqs_json.length) {
-            STORE_DB.faqs = st.faqs_json;
+            STORE_DB.faqs = st.faqs_json.map((item, idx) => ({
+              ...defDb.faqs[idx],
+              ...item,
+            }));
           }
         }
 
@@ -1999,13 +2100,16 @@
             if (p.image_url) {
               STORE_DB.images[p.slug] = p.image_url;
             }
+            const fallbackVar = defDb.variants.find((v) => v.id === p.slug);
             return {
               id: p.slug,
               dbId: p.id,
               sku: p.sku,
               mediaKey: p.slug,
               label: p.name_ar,
+              labelFr: p.name_fr || fallbackVar?.labelFr || p.name_ar,
               shortDesc: p.subtitle_ar || 'طبيعي 100%',
+              shortDescFr: p.subtitle_fr || fallbackVar?.shortDescFr || '100% Naturel',
               bgClass: 'bg-white',
               accent: p.accent_theme === 'rose' ? 'rose' : 'gold',
             };
@@ -2022,19 +2126,25 @@
         }
 
         if (Array.isArray(promosRes.data) && promosRes.data.length > 0) {
-          STORE_DB.packs = promosRes.data.map((pr) => ({
-            id: pr.code,
-            dbId: pr.id,
-            code: pr.code,
-            title: pr.title_ar,
-            desc: pr.description_ar,
-            badge: pr.badge_ar || '',
-            price: Number(pr.promo_price_mad),
-            oldPrice: Number(pr.original_price_mad),
-            bottleQuantity: pr.bottle_quantity,
-            mediaKey: pr.bottle_quantity >= 2 ? 'duo' : 'men',
-            isPopular: Boolean(pr.is_popular),
-          }));
+          STORE_DB.packs = promosRes.data.map((pr) => {
+            const fallbackPack = defDb.packs.find((pk) => pk.id === pr.code);
+            return {
+              id: pr.code,
+              dbId: pr.id,
+              code: pr.code,
+              title: pr.title_ar,
+              titleFr: pr.title_fr || fallbackPack?.titleFr || pr.title_ar,
+              desc: pr.description_ar,
+              descFr: pr.description_fr || fallbackPack?.descFr || pr.description_ar,
+              badge: pr.badge_ar || '',
+              badgeFr: pr.badge_fr || fallbackPack?.badgeFr || pr.badge_ar || '',
+              price: Number(pr.promo_price_mad),
+              oldPrice: Number(pr.original_price_mad),
+              bottleQuantity: pr.bottle_quantity,
+              mediaKey: pr.bottle_quantity >= 2 ? 'duo' : 'men',
+              isPopular: Boolean(pr.is_popular),
+            };
+          });
         }
 
         saveDatabase();
@@ -2098,7 +2208,7 @@
     let hasTrackedInitiateCheckout = false;
 
     /* =========================================================================
-       1B. BILINGUAL (AR / FR) DICTIONARY & LANGUAGE SWITCHER
+       1B. COMPLETE BILINGUAL (AR / FR) DICTIONARY & TRANSLATOR
        ========================================================================= */
     const UI_I18N = {
       ar: {
@@ -2109,9 +2219,17 @@
         navIng: 'المكونات',
         navRev: 'آراء الزبائن',
         navFaq: 'الأسئلة الشائعة',
+        mnavProducts: 'المنتوجات والعروض',
+        mnavCalc: '✦ حاسبة NATUMASS الذكية',
+        mnavIng: 'المكونات الطبيعية 100%',
+        mnavRev: 'آراء الزبائن',
+        mnavFaq: 'الأسئلة الشائعة',
+        mnavAdmin: '🔐 الدخول إلى لوحة الإدارة',
         orderNow: 'اطلب الآن',
         adminBtn: 'لوحة الإدارة',
         heroPrompt: 'اختر النسخة أو العرض المناسب لهدفك:',
+        heroPriceLabel: 'الثمن الرسمي المخفّض:',
+        heroCodNote: 'الدفع نقداً عند الاستلام (COD)',
         heroPrimaryCta: 'اطلب الآن — توصيل مجاني 🚚',
         heroCalcCta: '🤖 احسب برنامجك بالذكاء الاصطناعي',
         trust1Title: 'طبيعي 100%',
@@ -2138,6 +2256,12 @@
         calcSubmit: 'احسب برنامجي المثالي الآن',
         calcIdleTitle: 'برنامجك الشخصي جاهز للحساب',
         calcIdleDesc: 'أدخل العمر والوزن ومستوى النشاط واضغط على <strong>"احسب برنامجي المثالي الآن"</strong> للحصول على توصية مخصصة من NATUMASS.',
+        calcLoading: 'جاري تحليل هدفك واختيار النسخة والباقة الأنسب...',
+        resVarTitle: 'النسخة المقترحة لك:',
+        resDiffLabel: 'الزيادة المطلوبة',
+        resWeeksLabel: 'المدة المتوقعة',
+        resDosageLabel: '🥄 الجرعة اليومية الموصى بها:',
+        resPackLabel: '📦 الباقة الأوفر لهدفك:',
         calcApplyBtn: 'اعتماد هذه التوصية في استمارة الطلب',
         ingBadge: '🔍 بطاقة الشفافية الكاملة للمكونات',
         ingHeading: 'مكونات <span class="text-emeraldRoyal">طبيعية 100%</span> واضحة ومضمونة',
@@ -2145,6 +2269,7 @@
         cortisoneBadge: 'شهادة الشفافية والأمان 100%',
         cortisoneTitle: 'خالي تماماً من الكورتيزون (دردك) والمواد الحافظة',
         cortisoneDesc: 'ناتوماس تعتمد على التغذية الطبيعية الخالصة لمنحك زيادة وزن حقيقية وصحية تبقى ثابتة حتى بعد التوقف عن الاستعمال، بدون أي احتباس سوائل أو أضرار جانبية.',
+        cortisoneCta: 'اطلب نسختك الأصلية الآن',
         orderTopBadge: 'استمارة الطلب السريعة — الدفع عند الاستلام والتوصيل مجاني 100%',
         orderHeading: 'اطلب الآن من <span class="gold-text-gradient">NATUMASS</span>',
         orderSub: 'استفد من التخفيض الرسمي والتوصيل المجاني لجميع المدن المغربية — لا تدفع شيئاً الآن، الدفع نقداً فقط عند استلام طلبيتك.',
@@ -2157,12 +2282,21 @@
         step3Title: 'أدخل معلومات التوصيل لتأكيد طلبك',
         step3Sub: 'لن تدفع شيئاً الآن — الدفع نقداً عند استلام طلبيتك وفحصها',
         labelName: 'الاسم الكامل <span class="text-red-500">*</span>',
+        placeholderName: 'مثال: محمد العلمي / سلمى بناني',
         labelPhone: 'رقم الهاتف المغربي (واتساب أو اتصال) <span class="text-red-500">*</span>',
+        phoneHint: 'مثال: 0612345678',
         labelRegion: 'الجهة (المغرب) <span class="text-xs text-slate-400 font-semibold">(اختياري)</span>',
+        optRegionDefault: '-- اختر الجهة (اختياري) --',
         labelCity: 'المدينة <span class="text-red-500">*</span>',
+        optCityDefault: '-- اختر مدينتك --',
         labelNotes: 'العنوان / ملاحظات التوصيل <span class="text-xs text-slate-400 font-semibold">(اختياري)</span>',
+        placeholderNotes: 'الحي أو وقت الاتصال المناسب بك',
+        labelOtherCity: 'اكتب اسم مدينتك <span class="text-red-500">*</span>',
+        placeholderOtherCity: 'أدخل اسم المدينة أو الجماعة',
         summaryHeading: '🧾 ملخص طلبيتك',
         summaryReady: 'جاهز للشحن',
+        summaryPackLabel: 'الباقة المختارة:',
+        summaryVarLabel: 'النسخة:',
         summaryOld: 'السعر الأصلي:',
         summarySave: 'قيمة الخصم:',
         summaryShip: 'التوصيل لجميع المدن:',
@@ -2171,12 +2305,51 @@
         summaryPill1: 'الدفع عند الاستلام',
         summaryPill2: 'توصيل 24-48 ساعة',
         summaryPill3: 'طبيعي 100%',
+        privacyConsent: 'بتأكيدك للطلب، أنت توافق على معالجة معطياتك حصرياً لغرض التوصيل وفق <button type="button" onclick="openLegalModal(\'privacy\')" class="underline text-emeraldRoyal font-bold">القانون المغربي 09-08</button> و<button type="button" onclick="openLegalModal(\'shipping\')" class="underline text-emeraldRoyal font-bold">سياسة التوصيل والاسترجاع</button>.',
         revBadge: '⭐ تجارب حقيقية من مدن المغرب',
         revHeading: 'آراء زبائن <span class="text-emeraldRoyal">NATUMASS</span>',
         revSub: 'نتائج ملموسة لرجال ونساء اعتمدوا على ناتوماس لزيادة الوزن والطاقة بطريقة طبيعية 100%.',
+        revRatingSub: 'تقييم الزبائن عبر مدن المغرب',
         faqBadge: '❓ إجابات واضحة وصريحة',
         faqHeading: 'الأسئلة الشائعة حول NATUMASS',
         faqSub: 'كل ما تحتاج معرفته قبل تأكيد طلبك.',
+        footerDesc: 'العلامة المغربية الرائدة في اللحسة الصحراوية الطبيعية 100% لزيادة الوزن الصحي، فتح الشهية، وبناء العضلات للرجال والنساء بحجم 1 كيلوغرام صافي.',
+        footerShipping: '🚚 سياسة التوصيل والاسترجاع',
+        footerPrivacy: '🔒 حماية المعطيات (قانون 09-08)',
+        footerOffersHeading: 'العروض الرسمية',
+        footerOffer1: '• قنينة واحدة (1KG): <strong class="text-white">199 درهم</strong> بدل 249 درهم',
+        footerOffer2: '• قنينتان (2KG): <strong class="text-white">299 درهم</strong> بدل 498 درهم',
+        footerOfferShip: '✓ توصيل مجاني 100% + الدفع عند الاستلام',
+        footerWaHeading: 'خدمة الزبائن واتساب',
+        footerWaSub: 'تواصل معنا مباشرة للاستفسار أو تأكيد طلبيتك:',
+        footerWaBtn: 'واتساب:',
+        footerAdmin: '🔐 لوحة تحكم الإدارة',
+        footerCopyright: '© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦',
+        footerStorage: 'منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.',
+        stickySub: 'توصيل مجاني + الدفع عند الاستلام',
+        stickyBtn: 'اطلب الآن 🛒',
+        chatTitle: 'مساعد NATUMASS الذكي',
+        chatSub: 'يجاوبك بالدارجة المغربية',
+        chatWelcome: 'مرحباً بك في <strong>NATUMASS</strong>! 👋 بغيتي تعرف الفرق بين نسخة الرجال والنساء (1KG)، أو تسول على عرض قنينتين بـ 299 درهم والتوصيل المجاني؟ أنا هنا نعاونك!',
+        chatQ1: 'الرجال vs النساء؟',
+        chatQ2: 'واش فيها دردك؟',
+        chatQ3: 'الثمن والتوصيل؟',
+        chatPlaceholder: 'اكتب سؤالك بالدارجة هنا...',
+        chatTrigger: '💬 سولنا بالدارجة',
+        modalBadge: 'تم تسجيل طلبيتك بنجاح!',
+        modalTitle: 'شكراً لثقتك في NATUMASS',
+        modalSub: 'سيتصل بك فريقنا في أقرب وقت لتأكيد عنوان التوصيل المجاني.',
+        modalFreeShip: '🚚 توصيل مجاني 100%',
+        modalLblId: 'رقم الطلبية:',
+        modalLblDate: 'التاريخ:',
+        modalLblName: 'الاسم الكامل:',
+        modalLblPhone: 'الهاتف:',
+        modalLblCity: 'المدينة:',
+        modalLblNotes: 'العنوان / ملاحظات:',
+        modalLblTotal: 'المبلغ عند الاستلام:',
+        modalWaBtn: 'تأكيد سريع عبر واتساب الآن',
+        modalBackBtn: 'العودة إلى المتجر',
+        legalClose: 'فهمت، إغلاق',
       },
       fr: {
         dir: 'ltr',
@@ -2186,9 +2359,17 @@
         navIng: 'Ingrédients',
         navRev: 'Avis Clients',
         navFaq: 'FAQ',
+        mnavProducts: 'Produits & Offres',
+        mnavCalc: '✦ Calculateur IA NATUMASS',
+        mnavIng: 'Ingrédients 100% Naturels',
+        mnavRev: 'Avis Clients',
+        mnavFaq: 'Questions Fréquentes',
+        mnavAdmin: '🔐 Accès Administration',
         orderNow: 'Commander',
         adminBtn: 'Admin',
         heroPrompt: 'Choisissez la formule adaptée à votre objectif :',
+        heroPriceLabel: 'Prix officiel remisé :',
+        heroCodNote: 'Paiement en espèces à la livraison (COD)',
         heroPrimaryCta: 'Commander — Livraison Gratuite 🚚',
         heroCalcCta: '🤖 Calculer mon programme IA',
         trust1Title: '100% Naturel',
@@ -2215,6 +2396,12 @@
         calcSubmit: 'Calculer mon programme idéal',
         calcIdleTitle: 'Votre programme personnalisé est prêt',
         calcIdleDesc: 'Renseignez votre âge, poids et activité puis cliquez sur <strong>"Calculer mon programme idéal"</strong>.',
+        calcLoading: 'Analyse de votre objectif et sélection de la formule idéale...',
+        resVarTitle: 'Formule recommandée pour vous :',
+        resDiffLabel: 'Gain souhaité',
+        resWeeksLabel: 'Durée estimée',
+        resDosageLabel: '🥄 Dose quotidienne recommandée :',
+        resPackLabel: '📦 Pack le plus avantageux :',
         calcApplyBtn: 'Appliquer cette recommandation au formulaire',
         ingBadge: '🔍 Transparence Totale des Ingrédients',
         ingHeading: 'Ingrédients <span class="text-emeraldRoyal">100% Naturels</span> et Garantis',
@@ -2222,6 +2409,7 @@
         cortisoneBadge: 'Garantie Pureté & Sécurité 100%',
         cortisoneTitle: 'Garanti sans cortisone ni conservateurs chimiques',
         cortisoneDesc: 'NATUMASS mise uniquement sur la nutrition naturelle dense pour une prise de poids saine et stable, sans effets secondaires.',
+        cortisoneCta: 'Commander mon pot original',
         orderTopBadge: 'Commande Rapide — Paiement à la Livraison & Livraison Gratuite 100%',
         orderHeading: 'Commandez <span class="gold-text-gradient">NATUMASS</span> Maintenant',
         orderSub: 'Profitez de l’offre officielle et de la livraison gratuite partout au Maroc — Vous payez uniquement en espèces à la réception.',
@@ -2234,12 +2422,21 @@
         step3Title: 'Vos informations de livraison',
         step3Sub: 'Aucun paiement en ligne requis — Paiement cash à la livraison',
         labelName: 'Nom complet <span class="text-red-500">*</span>',
+        placeholderName: 'Ex : Youssef Alami / Salma Bennani',
         labelPhone: 'Téléphone marocain (WhatsApp / Appel) <span class="text-red-500">*</span>',
+        phoneHint: 'Ex : 0612345678',
         labelRegion: 'Région (Maroc) <span class="text-xs text-slate-400 font-semibold">(optionnel)</span>',
+        optRegionDefault: '-- Choisir votre région (optionnel) --',
         labelCity: 'Ville <span class="text-red-500">*</span>',
+        optCityDefault: '-- Choisir votre ville --',
         labelNotes: 'Adresse / Notes de livraison <span class="text-xs text-slate-400 font-semibold">(optionnel)</span>',
+        placeholderNotes: 'Quartier ou créneau horaire souhaité',
+        labelOtherCity: 'Saisissez votre ville <span class="text-red-500">*</span>',
+        placeholderOtherCity: 'Entrez le nom de votre ville',
         summaryHeading: '🧾 Récapitulatif de commande',
         summaryReady: 'Prêt à expédier',
+        summaryPackLabel: 'Pack sélectionné :',
+        summaryVarLabel: 'Formule :',
         summaryOld: 'Prix initial :',
         summarySave: 'Économie réalisée :',
         summaryShip: 'Livraison partout au Maroc :',
@@ -2248,20 +2445,58 @@
         summaryPill1: 'Paiement à la livraison',
         summaryPill2: 'Livraison 24-48h',
         summaryPill3: '100% Naturel',
+        privacyConsent: 'En confirmant votre commande, vous acceptez le traitement de vos données uniquement pour la livraison conformément à la <button type="button" onclick="openLegalModal(\'privacy\')" class="underline text-emeraldRoyal font-bold">Loi Marocaine 09-08</button> et à notre <button type="button" onclick="openLegalModal(\'shipping\')" class="underline text-emeraldRoyal font-bold">Politique de Livraison & Retour</button>.',
         revBadge: '⭐ Expériences clients au Maroc',
         revHeading: 'Avis des clients <span class="text-emeraldRoyal">NATUMASS</span>',
         revSub: 'Des résultats concrets pour hommes et femmes avec une formule 100% naturelle.',
+        revRatingSub: 'Note moyenne des clients au Maroc',
         faqBadge: '❓ Réponses claires et transparentes',
         faqHeading: 'Questions Fréquentes sur NATUMASS',
         faqSub: 'Tout ce qu’il faut savoir avant de valider votre commande.',
+        footerDesc: 'La marque marocaine de référence pour la pâte saharienne 100% naturelle : prise de poids saine, ouverture d’appétit et masse musculaire en format 1 KG net.',
+        footerShipping: '🚚 Politique de Livraison & Retour',
+        footerPrivacy: '🔒 Protection des Données (Loi 09-08)',
+        footerOffersHeading: 'Offres Officielles',
+        footerOffer1: '• 1 Pot (1KG) : <strong class="text-white">199 DH</strong> au lieu de 249 DH',
+        footerOffer2: '• 2 Pots (2KG) : <strong class="text-white">299 DH</strong> au lieu de 498 DH',
+        footerOfferShip: '✓ Livraison gratuite 100% + Paiement à la livraison',
+        footerWaHeading: 'Service Client WhatsApp',
+        footerWaSub: 'Contactez-nous directement pour toute question ou confirmation :',
+        footerWaBtn: 'WhatsApp :',
+        footerAdmin: '🔐 Tableau de bord Admin',
+        footerCopyright: '© 2026 NATUMASS. Tous droits réservés — Fabriqué au Maroc 🇲🇦',
+        footerStorage: 'Produit 100% naturel — À conserver dans un endroit frais et sec.',
+        stickySub: 'Livraison Gratuite + Paiement à la livraison',
+        stickyBtn: 'Commander 🛒',
+        chatTitle: 'Assistant IA NATUMASS',
+        chatSub: 'Réponse instantanée FR / Darija',
+        chatWelcome: 'Bienvenue chez <strong>NATUMASS</strong> ! 👋 Vous souhaitez connaître la différence entre la formule Homme et Femme (1KG), ou profiter du Pack Duo 2KG à 299 DH avec livraison gratuite ? Posez votre question !',
+        chatQ1: 'Homme vs Femme ?',
+        chatQ2: 'Sans cortisone ?',
+        chatQ3: 'Prix & Livraison ?',
+        chatPlaceholder: 'Écrivez votre question ici...',
+        chatTrigger: '💬 Assistant IA',
+        modalBadge: 'Votre commande est enregistrée !',
+        modalTitle: 'Merci pour votre confiance en NATUMASS',
+        modalSub: 'Notre équipe vous contactera très rapidement pour confirmer votre livraison gratuite.',
+        modalFreeShip: '🚚 Livraison Gratuite 100%',
+        modalLblId: 'N° de commande :',
+        modalLblDate: 'Date :',
+        modalLblName: 'Nom complet :',
+        modalLblPhone: 'Téléphone :',
+        modalLblCity: 'Ville :',
+        modalLblNotes: 'Adresse / Notes :',
+        modalLblTotal: 'Total à payer à la livraison :',
+        modalWaBtn: 'Confirmer rapidement sur WhatsApp',
+        modalBackBtn: 'Retour à la boutique',
+        legalClose: 'J’ai compris, fermer',
       },
     };
 
     function toggleStoreLanguage() {
       currentLang = currentLang === 'ar' ? 'fr' : 'ar';
-      applyStoreLanguage();
       renderEntireStorefront();
-      showToast(currentLang === 'fr' ? 'Langue changée en Français 🇫🇷' : 'تم التبديل إلى اللغة العربية 🇲🇦');
+      showToast(currentLang === 'fr' ? 'Boutique traduite en Français 🇫🇷' : 'تمت ترجمة المتجر بالكامل إلى العربية 🇲🇦');
     }
 
     function applyStoreLanguage() {
@@ -2277,6 +2512,10 @@
         const el = document.getElementById(id);
         if (el) el.innerHTML = val;
       };
+      const setPlaceholder = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      };
 
       setTxt('lang-toggle-label', t.toggleLabel);
       setTxt('nav-link-products', t.navProducts);
@@ -2284,9 +2523,18 @@
       setTxt('nav-link-ingredients', t.navIng);
       setTxt('nav-link-reviews', t.navRev);
       setTxt('nav-link-faq', t.navFaq);
+      setTxt('mnav-link-products', t.mnavProducts);
+      setTxt('mnav-link-calculator', t.mnavCalc);
+      setTxt('mnav-link-ingredients', t.mnavIng);
+      setTxt('mnav-link-reviews', t.mnavRev);
+      setTxt('mnav-link-faq', t.mnavFaq);
+      setTxt('mnav-link-admin', t.mnavAdmin);
       setTxt('header-order-label', t.orderNow);
       setTxt('header-admin-label', t.adminBtn);
+
       setTxt('hero-tabs-prompt', t.heroPrompt);
+      setTxt('hero-price-label', t.heroPriceLabel);
+      setTxt('hero-cod-note', t.heroCodNote);
       setTxt('hero-primary-cta-text', t.heroPrimaryCta);
       setTxt('hero-calc-cta-text', t.heroCalcCta);
 
@@ -2315,6 +2563,12 @@
       setTxt('calc-submit-text', t.calcSubmit);
       setTxt('calc-idle-title', t.calcIdleTitle);
       setHtml('calc-idle-desc', t.calcIdleDesc);
+      setTxt('calc-loading-text', t.calcLoading);
+      setTxt('res-variant-label-title', t.resVarTitle);
+      setTxt('res-diff-label', t.resDiffLabel);
+      setTxt('res-weeks-label', t.resWeeksLabel);
+      setTxt('res-dosage-label', t.resDosageLabel);
+      setTxt('res-pack-label', t.resPackLabel);
       setTxt('calc-apply-btn-text', t.calcApplyBtn);
 
       setTxt('ing-badge-text', t.ingBadge);
@@ -2323,6 +2577,7 @@
       setTxt('cortisone-badge-text', t.cortisoneBadge);
       setTxt('cortisone-banner-title', t.cortisoneTitle);
       setTxt('cortisone-banner-desc', t.cortisoneDesc);
+      setTxt('cortisone-cta-btn', t.cortisoneCta);
 
       setTxt('order-top-badge', t.orderTopBadge);
       setHtml('order-main-heading', t.orderHeading);
@@ -2336,13 +2591,22 @@
       setTxt('step3-title', t.step3Title);
       setTxt('step3-sub', t.step3Sub);
       setHtml('label-order-name', t.labelName);
+      setPlaceholder('order-name', t.placeholderName);
       setHtml('label-order-phone', t.labelPhone);
+      setTxt('phone-live-status', t.phoneHint);
       setHtml('label-order-region', t.labelRegion);
+      setTxt('opt-region-default', t.optRegionDefault);
       setHtml('label-order-city', t.labelCity);
+      setTxt('opt-city-default', t.optCityDefault);
       setHtml('label-order-notes', t.labelNotes);
+      setPlaceholder('order-notes', t.placeholderNotes);
+      setHtml('label-other-city', t.labelOtherCity);
+      setPlaceholder('order-other-city', t.placeholderOtherCity);
 
       setTxt('summary-heading', t.summaryHeading);
       setTxt('summary-ready-badge', t.summaryReady);
+      setTxt('summary-pack-label', t.summaryPackLabel);
+      setTxt('summary-var-label', t.summaryVarLabel);
       setTxt('summary-old-label', t.summaryOld);
       setTxt('summary-save-label', t.summarySave);
       setTxt('summary-ship-label', t.summaryShip);
@@ -2351,13 +2615,56 @@
       setTxt('summary-pill-1', t.summaryPill1);
       setTxt('summary-pill-2', t.summaryPill2);
       setTxt('summary-pill-3', t.summaryPill3);
+      setHtml('privacy-consent-note', t.privacyConsent);
 
       setTxt('rev-badge-text', t.revBadge);
       setHtml('rev-heading', t.revHeading);
       setTxt('rev-subheading', t.revSub);
+      setTxt('rev-rating-sub', t.revRatingSub);
       setTxt('faq-badge-text', t.faqBadge);
       setTxt('faq-heading', t.faqHeading);
       setTxt('faq-subheading', t.faqSub);
+
+      setTxt('footer-brand-desc', t.footerDesc);
+      setTxt('footer-link-shipping', t.footerShipping);
+      setTxt('footer-link-privacy', t.footerPrivacy);
+      setTxt('footer-offers-heading', t.footerOffersHeading);
+      setHtml('footer-offer-1', t.footerOffer1);
+      setHtml('footer-offer-2', t.footerOffer2);
+      setTxt('footer-offer-ship', t.footerOfferShip);
+      setTxt('footer-wa-heading', t.footerWaHeading);
+      setTxt('footer-wa-sub', t.footerWaSub);
+      setTxt('footer-wa-btn-label', t.footerWaBtn);
+      setTxt('footer-admin-label', t.footerAdmin);
+      setTxt('footer-copyright', t.footerCopyright);
+      setTxt('footer-storage-note', t.footerStorage);
+
+      setTxt('sticky-sub', t.stickySub);
+      setTxt('sticky-cta-btn', t.stickyBtn);
+
+      setTxt('chat-header-title', t.chatTitle);
+      setTxt('chat-header-sub', t.chatSub);
+      setHtml('chat-welcome-msg', t.chatWelcome);
+      setTxt('chat-q1', t.chatQ1);
+      setTxt('chat-q2', t.chatQ2);
+      setTxt('chat-q3', t.chatQ3);
+      setPlaceholder('chat-input', t.chatPlaceholder);
+      setTxt('chat-trigger-label', t.chatTrigger);
+
+      setTxt('modal-success-badge', t.modalBadge);
+      setTxt('modal-success-title', t.modalTitle);
+      setTxt('modal-success-sub', t.modalSub);
+      setTxt('modal-free-ship', t.modalFreeShip);
+      setTxt('modal-lbl-id', t.modalLblId);
+      setTxt('modal-lbl-date', t.modalLblDate);
+      setTxt('modal-lbl-name', t.modalLblName);
+      setTxt('modal-lbl-phone', t.modalLblPhone);
+      setTxt('modal-lbl-city', t.modalLblCity);
+      setTxt('modal-lbl-notes', t.modalLblNotes);
+      setTxt('modal-lbl-total', t.modalLblTotal);
+      setTxt('modal-wa-btn-label', t.modalWaBtn);
+      setTxt('modal-back-btn', t.modalBackBtn);
+      setTxt('legal-modal-close-btn', t.legalClose);
     }
 
     /* =========================================================================
@@ -2445,6 +2752,7 @@
        ========================================================================= */
     function renderEntireStorefront() {
       const s = STORE_DB.settings;
+      const isFr = currentLang === 'fr';
       applyStoreLanguage();
 
       document.getElementById('top-announcement-bar')?.classList.toggle('hidden', !s.showTopBar);
@@ -2465,10 +2773,10 @@
       document.getElementById('mnav-link-faq')?.classList.toggle('hidden', !s.showFaq);
       document.getElementById('hero-calc-cta')?.classList.toggle('hidden', !s.showCalculator);
 
-      document.getElementById('top-announcement-text').innerHTML = s.announcementHtml;
-      document.getElementById('header-brand-title').textContent = s.brandTitle;
-      document.getElementById('header-brand-subtitle').textContent = s.brandSubtitle;
-      document.getElementById('footer-brand-title').textContent = s.brandTitle;
+      document.getElementById('top-announcement-text').innerHTML = isFr ? (s.announcementHtmlFr || UI_I18N.fr.announcement) : s.announcementHtml;
+      document.getElementById('header-brand-title').textContent = isFr ? (s.brandTitleFr || 'NATUMASS | Maroc') : s.brandTitle;
+      document.getElementById('header-brand-subtitle').textContent = isFr ? (s.brandSubtitleFr || 'Pâte Saharienne 100% Naturelle — 1KG') : s.brandSubtitle;
+      document.getElementById('footer-brand-title').textContent = isFr ? (s.brandTitleFr || 'NATUMASS | Maroc') : s.brandTitle;
 
       const cleanWa = String(s.whatsappNumber || '212715662347').replace(/[^\d]/g, '');
       const waUrl = `https://wa.me/${cleanWa}`;
@@ -2483,15 +2791,15 @@
 
       if (STORE_DB.packs.length > 0) {
         const minPack = STORE_DB.packs.reduce((a, b) => (a.price < b.price ? a : b));
-        document.getElementById('header-min-price').textContent = `${minPack.price} ${currentLang === 'fr' ? 'DH' : 'د.م'}`;
+        document.getElementById('header-min-price').textContent = `${minPack.price} ${isFr ? 'DH' : 'د.م'}`;
 
         const popularPack = STORE_DB.packs.find((p) => p.isPopular) || STORE_DB.packs[STORE_DB.packs.length - 1];
         const bestBtn = document.getElementById('hero-best-offer-btn');
         if (bestBtn && popularPack) {
-          bestBtn.textContent =
-            currentLang === 'fr'
-              ? `🔥 ${popularPack.title} à ${popularPack.price} DH + Livraison Gratuite`
-              : `🔥 ${popularPack.title} بـ ${popularPack.price} درهم فقط + توصيل مجاني`;
+          const pTitle = isFr ? (popularPack.titleFr || popularPack.title) : popularPack.title;
+          bestBtn.textContent = isFr
+            ? `🔥 ${pTitle} à ${popularPack.price} DH + Livraison Gratuite`
+            : `🔥 ${pTitle} بـ ${popularPack.price} درهم فقط + توصيل مجاني`;
         }
       }
 
@@ -2511,6 +2819,7 @@
       if (!STORE_DB.heroSlides.some((h) => h.id === currentHeroSlideId)) {
         currentHeroSlideId = STORE_DB.heroSlides[0]?.id || 'men';
       }
+      const isFr = currentLang === 'fr';
 
       container.innerHTML = STORE_DB.heroSlides
         .map((slide) => {
@@ -2520,13 +2829,14 @@
               ? 'bg-gradient-to-l from-roseBrand to-pink-500 text-white shadow-roseGlow'
               : 'bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest shadow-goldGlow';
           const idleStyle = 'text-creamWarm/85 hover:text-white hover:bg-white/5';
+          const lbl = isFr ? (slide.tabLabelFr || slide.tabLabel) : slide.tabLabel;
           return `
             <button
               type="button"
               onclick="switchHeroSlide('${escapeHTML(slide.id)}')"
-              class="flex-1 min-w-[140px] px-4 py-3 rounded-xl font-cairo font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center justify-center gap-2 ${active ? activeStyle : idleStyle}"
+              class="w-full sm:w-auto sm:min-w-[140px] px-4 py-2.5 sm:py-3 rounded-xl font-cairo font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center justify-center gap-2 ${active ? activeStyle : idleStyle}"
             >
-              <span>${escapeHTML(slide.tabLabel)}</span>
+              <span>${escapeHTML(lbl)}</span>
             </button>
           `;
         })
@@ -2538,6 +2848,7 @@
       if (!slide) return;
       currentHeroSlideId = slide.id;
       renderHeroTabs();
+      const isFr = currentLang === 'fr';
 
       const orb1 = document.getElementById('hero-orb-1');
       const orb2 = document.getElementById('hero-orb-2');
@@ -2548,37 +2859,46 @@
       const mediaSlot = document.getElementById('hero-media-slot');
 
       if (slide.theme === 'rose') {
-        orb1.className = 'absolute -top-24 -right-24 w-96 h-96 bg-roseBrand/25 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
-        orb2.className = 'absolute -bottom-24 -left-24 w-96 h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
+        orb1.className = 'absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-roseBrand/25 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
+        orb2.className = 'absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
         glow.className = 'absolute inset-4 rounded-full bg-gradient-to-tr from-roseBrand/40 via-goldDesert/30 to-transparent blur-3xl transition-all duration-500';
-        badgeWrap.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-roseBrand/15 border border-roseBrand/50 text-roseSoft text-xs sm:text-sm font-bold';
+        badgeWrap.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-roseBrand/15 border border-roseBrand/50 text-roseSoft text-xs sm:text-sm font-bold max-w-full';
       } else {
-        orb1.className = 'absolute -top-24 -right-24 w-96 h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
-        orb2.className = 'absolute -bottom-24 -left-24 w-96 h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
+        orb1.className = 'absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
+        orb2.className = 'absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
         glow.className = 'absolute inset-4 rounded-full bg-gradient-to-tr from-goldDesert/35 via-emeraldNatural/25 to-transparent blur-3xl transition-all duration-500';
-        badgeWrap.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldDesert/15 border border-goldDesert/45 text-goldLight text-xs sm:text-sm font-bold';
+        badgeWrap.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldDesert/15 border border-goldDesert/45 text-goldLight text-xs sm:text-sm font-bold max-w-full';
       }
 
       const applyContent = () => {
+        const caption = isFr ? (slide.captionFr || slide.caption) : slide.caption;
+        const weight = isFr ? (slide.weightTextFr || slide.weightText) : slide.weightText;
+        const promo = isFr ? (slide.promoChipFr || slide.promoChip) : slide.promoChip;
+        const badge = isFr ? (slide.badgeFr || slide.badge) : slide.badge;
+        const headline = isFr ? (slide.headlineFr || slide.headline) : slide.headline;
+        const subheadline = isFr ? (slide.subheadlineFr || slide.subheadline) : slide.subheadline;
+        const unitBadge = isFr ? (slide.unitBadgeFr || slide.unitBadge) : slide.unitBadge;
+        const bullets = isFr ? (slide.bulletsFr || slide.bullets || []) : (slide.bullets || []);
+
         frame.className = 'relative z-10 rounded-[2rem] bg-white border-2 border-goldDesert/75 shadow-[0_25px_70px_-15px_rgba(212,175,55,0.38)] overflow-hidden aspect-[4/4.4] flex items-center justify-center p-4 sm:p-6 transition-all duration-500';
-        mediaSlot.innerHTML = buildSmartMediaHTML(slide.mediaKey, slide.caption, true);
-        document.getElementById('hero-weight-chip').innerHTML = `<span>⚖️</span><span>${escapeHTML(slide.weightText)}</span>`;
-        document.getElementById('hero-promo-chip').textContent = slide.promoChip;
-        document.getElementById('hero-caption-text').textContent = slide.caption;
-        document.getElementById('hero-badge-text').textContent = slide.badge;
-        document.getElementById('hero-headline').innerHTML = slide.headline;
-        document.getElementById('hero-subheadline').innerHTML = slide.subheadline;
-        const currLabel = currentLang === 'fr' ? 'DH' : 'درهم';
+        mediaSlot.innerHTML = buildSmartMediaHTML(slide.mediaKey, caption, true);
+        document.getElementById('hero-weight-chip').innerHTML = `<span>⚖️</span><span>${escapeHTML(weight)}</span>`;
+        document.getElementById('hero-promo-chip').textContent = promo;
+        document.getElementById('hero-caption-text').textContent = caption;
+        document.getElementById('hero-badge-text').textContent = badge;
+        document.getElementById('hero-headline').innerHTML = headline;
+        document.getElementById('hero-subheadline').innerHTML = subheadline;
+        const currLabel = isFr ? 'DH' : 'درهم';
         document.getElementById('hero-price-current').innerHTML = `${Number(slide.price)} <span class="text-base font-bold">${currLabel}</span>`;
         document.getElementById('hero-price-old').textContent = `${Number(slide.oldPrice)} ${currLabel}`;
-        document.getElementById('hero-price-unit').textContent = slide.unitBadge;
+        document.getElementById('hero-price-unit').textContent = unitBadge;
 
         const tickColor = slide.theme === 'rose' ? 'text-roseSoft' : 'text-goldLight';
-        document.getElementById('hero-bullets').innerHTML = (slide.bullets || [])
+        document.getElementById('hero-bullets').innerHTML = bullets
           .map(
             (b) => `
             <li class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5">
-              <span class="${tickColor} font-black">✓</span>
+              <span class="${tickColor} font-black shrink-0">✓</span>
               <span>${escapeHTML(b)}</span>
             </li>`
           )
@@ -2626,13 +2946,14 @@
     function renderStoreIngredients() {
       const grid = document.getElementById('store-ingredients-grid');
       if (!grid) return;
+      const isFr = currentLang === 'fr';
       grid.innerHTML = STORE_DB.ingredients
         .map(
           (ing) => `
           <div class="bg-white rounded-3xl p-5 border border-emeraldDeepest/10 shadow-cardSoft hover:-translate-y-1 hover:border-goldDesert transition-all">
             <div class="w-12 h-12 rounded-2xl bg-amber-100/70 text-charcoal flex items-center justify-center text-2xl mb-3">${escapeHTML(ing.icon)}</div>
-            <h3 class="font-cairo font-black text-base text-charcoal mb-1">${escapeHTML(ing.name)}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(ing.desc)}</p>
+            <h3 class="font-cairo font-black text-base text-charcoal mb-1">${escapeHTML(isFr ? (ing.nameFr || ing.name) : ing.name)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(isFr ? (ing.descFr || ing.desc) : ing.desc)}</p>
           </div>`
         )
         .join('');
@@ -2644,25 +2965,30 @@
       if (!STORE_DB.packs.some((p) => p.id === selectedPackId)) {
         selectedPackId = STORE_DB.packs[0]?.id || '';
       }
+      const isFr = currentLang === 'fr';
 
       grid.className =
         STORE_DB.packs.length >= 3
           ? 'grid grid-cols-1 md:grid-cols-3 gap-4 pt-2'
           : 'grid grid-cols-1 md:grid-cols-2 gap-4 pt-2';
 
-      const currShort = currentLang === 'fr' ? 'DH' : 'د.م';
-      const freeShipLabel = currentLang === 'fr' ? 'Livraison gratuite ✅' : 'توصيل مجاني ✅';
+      const currShort = isFr ? 'DH' : 'د.م';
+      const freeShipLabel = isFr ? 'Livraison gratuite ✅' : 'توصيل مجاني ✅';
 
       grid.innerHTML = STORE_DB.packs
         .map((pack) => {
           const isSelected = pack.id === selectedPackId;
           const savings = Math.max(0, (Number(pack.oldPrice) || Number(pack.price)) - Number(pack.price));
-          const saveLabel = currentLang === 'fr' ? `Économie ${savings} DH` : `توفير ${savings} درهم`;
+          const saveLabel = isFr ? `Économie ${savings} DH` : `توفير ${savings} درهم`;
+          const title = isFr ? (pack.titleFr || pack.title) : pack.title;
+          const desc = isFr ? (pack.descFr || pack.desc) : pack.desc;
+          const badge = isFr ? (pack.badgeFr || pack.badge || '') : (pack.badge || '');
+
           const cardStyle = isSelected
             ? 'border-goldDesert bg-gradient-to-bl from-emeraldRoyal/[0.08] via-white to-goldDesert/[0.14] shadow-lg'
             : 'border-slate-200 bg-white hover:border-goldDesert/80 shadow-sm';
-          const badgeHtml = pack.badge
-            ? `<span class="absolute -top-3.5 left-4 bg-gradient-to-l from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest border border-goldDesert text-goldLight font-cairo font-black text-[11px] px-3 py-1 rounded-full shadow-md">${escapeHTML(pack.badge)}</span>`
+          const badgeHtml = badge
+            ? `<span class="absolute -top-3.5 left-4 bg-gradient-to-l from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest border border-goldDesert text-goldLight font-cairo font-black text-[11px] px-3 py-1 rounded-full shadow-md">${escapeHTML(badge)}</span>`
             : '';
 
           return `
@@ -2670,16 +2996,16 @@
               onclick="selectOrderPack('${escapeHTML(pack.id)}')"
               role="button"
               tabindex="0"
-              class="relative cursor-pointer rounded-3xl p-5 border-2 transition-all flex items-center justify-between gap-3 ${cardStyle}"
+              class="relative cursor-pointer rounded-3xl p-4 sm:p-5 border-2 transition-all flex items-center justify-between gap-3 ${cardStyle}"
             >
               ${badgeHtml}
-              <div class="flex items-center gap-3.5">
+              <div class="flex items-center gap-3 min-w-0">
                 <div class="w-6 h-6 rounded-full border-2 ${isSelected ? 'border-emeraldRoyal' : 'border-slate-300'} flex items-center justify-center shrink-0">
                   <div class="w-3 h-3 rounded-full bg-emeraldRoyal ${isSelected ? '' : 'hidden'}"></div>
                 </div>
-                <div>
-                  <h4 class="font-cairo font-black text-base sm:text-lg text-charcoal">${escapeHTML(pack.title)}</h4>
-                  <p class="text-xs text-slate-600 mt-0.5">${escapeHTML(pack.desc)}</p>
+                <div class="min-w-0">
+                  <h4 class="font-cairo font-black text-sm sm:text-lg text-charcoal">${escapeHTML(title)}</h4>
+                  <p class="text-xs text-slate-600 mt-0.5">${escapeHTML(desc)}</p>
                   <div class="flex flex-wrap gap-1.5 mt-2">
                     <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emeraldRoyal">${freeShipLabel}</span>
                     ${savings > 0 ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900">${saveLabel}</span>` : ''}
@@ -2688,7 +3014,7 @@
               </div>
               <div class="text-end shrink-0">
                 ${Number(pack.oldPrice) > Number(pack.price) ? `<span class="block text-xs text-slate-400 line-through font-bold">${Number(pack.oldPrice)} ${currShort}</span>` : ''}
-                <span class="font-cairo font-black text-2xl sm:text-3xl ${isSelected ? 'text-emeraldRoyal' : 'text-charcoal'}">${Number(pack.price)} <span class="text-xs font-bold">${currShort}</span></span>
+                <span class="font-cairo font-black text-xl sm:text-3xl ${isSelected ? 'text-emeraldRoyal' : 'text-charcoal'}">${Number(pack.price)} <span class="text-xs font-bold">${currShort}</span></span>
               </div>
             </div>
           `;
@@ -2708,10 +3034,14 @@
       if (!STORE_DB.variants.some((v) => v.id === selectedVariantId)) {
         selectedVariantId = STORE_DB.variants[0]?.id || '';
       }
+      const isFr = currentLang === 'fr';
 
       container.innerHTML = STORE_DB.variants
         .map((v) => {
           const isSelected = v.id === selectedVariantId;
+          const vLabel = isFr ? (v.labelFr || v.label) : v.label;
+          const vDesc = isFr ? (v.shortDescFr || v.shortDesc) : v.shortDesc;
+
           const activeClass =
             v.accent === 'rose'
               ? 'border-roseBrand bg-rose-50/70 shadow-md'
@@ -2730,11 +3060,11 @@
             >
               ${checkBadge}
               <div class="w-16 h-20 sm:w-24 sm:h-24 rounded-xl bg-white p-1.5 border border-emeraldDeepest/10 shrink-0 flex items-center justify-center overflow-hidden">
-                ${buildSmartMediaHTML(v.mediaKey, v.label)}
+                ${buildSmartMediaHTML(v.mediaKey, vLabel)}
               </div>
-              <div class="flex-1">
-                <strong class="block font-cairo font-extrabold text-xs sm:text-sm text-charcoal leading-snug">${escapeHTML(v.label)}</strong>
-                <span class="block text-[11px] text-slate-600 font-semibold mt-0.5">${escapeHTML(v.shortDesc)}</span>
+              <div class="flex-1 min-w-0">
+                <strong class="block font-cairo font-extrabold text-xs sm:text-sm text-charcoal leading-snug">${escapeHTML(vLabel)}</strong>
+                <span class="block text-[11px] text-slate-600 font-semibold mt-0.5">${escapeHTML(vDesc)}</span>
               </div>
             </div>
           `;
@@ -2752,52 +3082,60 @@
       const pack = STORE_DB.packs.find((p) => p.id === selectedPackId) || STORE_DB.packs[0];
       const variant = STORE_DB.variants.find((v) => v.id === selectedVariantId) || STORE_DB.variants[0];
       if (!pack || !variant) return;
+      const isFr = currentLang === 'fr';
+
+      const packTitle = isFr ? (pack.titleFr || pack.title) : pack.title;
+      const varLabel = isFr ? (variant.labelFr || variant.label) : variant.label;
 
       const summarySlot = document.getElementById('summary-media-slot');
       if (summarySlot) {
         summarySlot.className = 'w-14 h-16 rounded-xl bg-white p-1 border border-goldDesert/45 shrink-0 flex items-center justify-center overflow-hidden';
-        summarySlot.innerHTML = buildSmartMediaHTML(variant.mediaKey, variant.label);
+        summarySlot.innerHTML = buildSmartMediaHTML(variant.mediaKey, varLabel);
       }
 
-      const currLabel = currentLang === 'fr' ? 'DH' : 'درهم';
+      const currLabel = isFr ? 'DH' : 'درهم';
       const savings = Math.max(0, (Number(pack.oldPrice) || Number(pack.price)) - Number(pack.price));
-      document.getElementById('summary-offer').textContent = pack.title;
-      document.getElementById('summary-variant').textContent = variant.label;
+      document.getElementById('summary-offer').textContent = packTitle;
+      document.getElementById('summary-variant').textContent = varLabel;
       document.getElementById('summary-old-price').textContent = `${Number(pack.oldPrice)} ${currLabel}`;
-      document.getElementById('summary-savings').textContent = currentLang === 'fr' ? `Économie ${savings} DH 🔥` : `توفير ${savings} درهم 🔥`;
+      document.getElementById('summary-savings').textContent = isFr ? `Économie ${savings} DH 🔥` : `توفير ${savings} درهم 🔥`;
       document.getElementById('summary-total').textContent = `${Number(pack.price)} ${currLabel}`;
       document.getElementById('checkout-btn-label').textContent =
-        currentLang === 'fr' ? `Confirmer la commande (${Number(pack.price)} DH)` : `تأكيد الطلب الآن (${Number(pack.price)} درهم)`;
+        isFr ? `Confirmer la commande (${Number(pack.price)} DH)` : `تأكيد الطلب الآن (${Number(pack.price)} درهم)`;
 
       const stickyMain = document.getElementById('sticky-main');
       if (stickyMain) {
         stickyMain.textContent =
-          currentLang === 'fr' ? `${pack.title} à ${Number(pack.price)} DH` : `${pack.title} بـ ${Number(pack.price)} درهم فقط`;
+          isFr ? `${packTitle} à ${Number(pack.price)} DH` : `${packTitle} بـ ${Number(pack.price)} درهم فقط`;
       }
     }
 
     function renderStoreReviews() {
       const grid = document.getElementById('store-reviews-grid');
       if (!grid) return;
-      const verifiedLabel = currentLang === 'fr' ? '✓ Achat vérifié' : '✓ مشتري مؤكد';
+      const isFr = currentLang === 'fr';
+      const verifiedLabel = isFr ? '✓ Achat vérifié' : '✓ مشتري مؤكد';
       grid.innerHTML = STORE_DB.reviews
         .map((rev) => {
           const initial = (rev.name || 'ز').trim().charAt(0);
+          const badge = isFr ? (rev.badgeFr || rev.badge) : rev.badge;
+          const text = isFr ? (rev.textFr || rev.text) : rev.text;
+          const city = isFr ? (rev.cityFr || rev.city) : rev.city;
           return `
             <article class="bg-white border border-emeraldDeepest/10 rounded-3xl p-6 shadow-cardSoft flex flex-col justify-between hover:border-goldDesert transition-colors">
               <div>
-                <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center justify-between mb-3 gap-2">
                   <span class="text-goldDesert text-sm">★★★★★</span>
-                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal">${escapeHTML(rev.badge)}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal">${escapeHTML(badge)}</span>
                 </div>
-                <p class="text-sm text-slate-700 leading-relaxed mb-5">${escapeHTML(rev.text)}</p>
+                <p class="text-sm text-slate-700 leading-relaxed mb-5">${escapeHTML(text)}</p>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-slate-100">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-full bg-emeraldDeepest text-goldLight font-cairo font-black text-sm flex items-center justify-center">${escapeHTML(initial)}</div>
+                  <div class="w-9 h-9 rounded-full bg-emeraldDeepest text-goldLight font-cairo font-black text-sm flex items-center justify-center shrink-0">${escapeHTML(initial)}</div>
                   <div>
                     <h4 class="font-cairo font-bold text-sm text-charcoal">${escapeHTML(rev.name)}</h4>
-                    <span class="text-[11px] text-slate-500">${escapeHTML(rev.city)}</span>
+                    <span class="text-[11px] text-slate-500">${escapeHTML(city)}</span>
                   </div>
                 </div>
                 <span class="text-[10px] font-bold text-emeraldNatural">${verifiedLabel}</span>
@@ -2811,16 +3149,17 @@
     function renderStoreFaqs() {
       const list = document.getElementById('store-faq-list');
       if (!list) return;
+      const isFr = currentLang === 'fr';
       list.innerHTML = STORE_DB.faqs
         .map(
           (faq) => `
           <div class="faq-item bg-white rounded-2xl border border-emeraldDeepest/10 shadow-sm overflow-hidden">
-            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-start flex items-center justify-between gap-4 font-cairo font-extrabold text-sm sm:text-base text-charcoal hover:bg-creamWarm transition-colors">
-              <span>${escapeHTML(faq.q)}</span>
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 text-start flex items-center justify-between gap-4 font-cairo font-extrabold text-sm sm:text-base text-charcoal hover:bg-creamWarm transition-colors">
+              <span>${escapeHTML(isFr ? (faq.qFr || faq.q) : faq.q)}</span>
               <span class="faq-icon w-7 h-7 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal flex items-center justify-center shrink-0 transition-all">+</span>
             </button>
             <div class="faq-body max-h-0 opacity-0 overflow-hidden">
-              <div class="px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100">${escapeHTML(faq.a)}</div>
+              <div class="px-5 sm:px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100">${escapeHTML(isFr ? (faq.aFr || faq.a) : faq.a)}</div>
             </div>
           </div>`
         )
@@ -2853,6 +3192,7 @@
         const errBox = document.getElementById('calc-error');
         const errText = document.getElementById('calc-error-text');
         errBox.classList.add('hidden');
+        const isFr = currentLang === 'fr';
 
         const gender = document.querySelector('input[name="calcGender"]:checked')?.value || 'male';
         const age = parseInt(document.getElementById('calc-age').value, 10);
@@ -2861,12 +3201,12 @@
         const activity = document.getElementById('calc-activity').value;
 
         if (isNaN(age) || age < 15 || age > 80) {
-          errText.textContent = currentLang === 'fr' ? 'Veuillez saisir un âge valide entre 15 et 80 ans.' : 'يرجى إدخال عمر صحيح بين 15 و 80 سنة.';
+          errText.textContent = isFr ? 'Veuillez saisir un âge valide entre 15 et 80 ans.' : 'يرجى إدخال عمر صحيح بين 15 و 80 سنة.';
           errBox.classList.remove('hidden');
           return;
         }
         if (isNaN(currentWeight) || isNaN(targetWeight) || currentWeight < 30 || targetWeight <= currentWeight) {
-          errText.textContent = currentLang === 'fr' ? 'Le poids souhaité doit être supérieur au poids actuel.' : 'يرجى التأكد أن الوزن المطلوب أكبر من الوزن الحالي.';
+          errText.textContent = isFr ? 'Le poids souhaité doit être supérieur au poids actuel.' : 'يرجى التأكد أن الوزن المطلوب أكبر من الوزن الحالي.';
           errBox.classList.remove('hidden');
           return;
         }
@@ -2895,21 +3235,35 @@
           resMedia.innerHTML = buildSmartMediaHTML(mediaKey, 'NATUMASS');
 
           document.getElementById('res-variant-name').textContent = isFemale
-            ? 'NATUMASS نسخة النساء (1KG)'
-            : 'NATUMASS نسخة الرجال والرياضيين (1KG)';
+            ? isFr
+              ? 'NATUMASS Formule Femme (1KG)'
+              : 'NATUMASS نسخة النساء (1KG)'
+            : isFr
+              ? 'NATUMASS Formule Homme & Sport (1KG)'
+              : 'NATUMASS نسخة الرجال والرياضيين (1KG)';
+
           document.getElementById('res-variant-tag').textContent =
-            activity === 'gym' ? '💪 مكمل طبيعي للطاقة والعضلات' : '🌿 فتح الشهية وزيادة الوزن الصحي';
+            activity === 'gym'
+              ? isFr
+                ? '💪 Complément naturel pour l’énergie et la masse'
+                : '💪 مكمل طبيعي للطاقة والعضلات'
+              : isFr
+                ? '🌿 Ouverture d’appétit et prise de poids saine'
+                : '🌿 فتح الشهية وزيادة الوزن الصحي';
 
           const minWeeks = Math.max(4, Math.round(diff * 1.1));
           const maxWeeks = minWeeks + 2;
-          document.getElementById('res-diff').textContent = `+${diff} كغ`;
-          document.getElementById('res-weeks').textContent =
-            currentLang === 'fr' ? `${minWeeks} - ${maxWeeks} sem.` : `${minWeeks} - ${maxWeeks} أسابيع`;
+          document.getElementById('res-diff').textContent = `+${diff} kg`;
+          document.getElementById('res-weeks').textContent = isFr ? `${minWeeks} - ${maxWeeks} sem.` : `${minWeeks} - ${maxWeeks} أسابيع`;
 
           document.getElementById('res-dosage').textContent =
             activity === 'gym'
-              ? '3 ملاعق كبيرة يومياً: ملعقة بعد الفطور، ملعقة قبل التمرين بـ 45 دقيقة، وملعقة بعد العشاء.'
-              : 'ملعقتان كبيرتان يومياً: ملعقة بعد وجبة الفطور وملعقة بعد وجبة العشاء مع كأس حليب دافئ أو ياغورت.';
+              ? isFr
+                ? '3 cuillères à soupe par jour : 1 après le petit-déjeuner, 1 avant l’entraînement (45 min) et 1 après le dîner.'
+                : '3 ملاعق كبيرة يومياً: ملعقة بعد الفطور، ملعقة قبل التمرين بـ 45 دقيقة، وملعقة بعد العشاء.'
+              : isFr
+                ? '2 cuillères à soupe par jour : 1 après le petit-déjeuner et 1 après le dîner avec un verre de lait tiède ou un yaourt.'
+                : 'ملعقتان كبيرتان يومياً: ملعقة بعد وجبة الفطور وملعقة بعد وجبة العشاء مع كأس حليب دافئ أو ياغورت.';
 
           const useDuoPack = diff >= 5 && STORE_DB.packs.length >= 2;
           const recPack = useDuoPack
@@ -2922,11 +3276,12 @@
             variantId: STORE_DB.variants.some((v) => v.id === recVariant) ? recVariant : STORE_DB.variants[0].id,
           };
 
-          const currLabel = currentLang === 'fr' ? 'DH' : 'درهم';
+          const currLabel = isFr ? 'DH' : 'درهم';
           const savings = Math.max(0, (Number(recPack.oldPrice) || Number(recPack.price)) - Number(recPack.price));
-          document.getElementById('res-pack-title').textContent = recPack.title;
-          document.getElementById('res-pack-save').textContent =
-            currentLang === 'fr' ? `Économie ${savings} DH + Livraison Gratuite 🚚` : `توفير ${savings} درهم + توصيل مجاني 🚚`;
+          document.getElementById('res-pack-title').textContent = isFr ? (recPack.titleFr || recPack.title) : recPack.title;
+          document.getElementById('res-pack-save').textContent = isFr
+            ? `Économie ${savings} DH + Livraison Gratuite 🚚`
+            : `توفير ${savings} درهم + توصيل مجاني 🚚`;
           document.getElementById('res-pack-old').textContent = `${recPack.oldPrice} ${currLabel}`;
           document.getElementById('res-pack-price').textContent = `${recPack.price} ${currLabel}`;
         }, 650);
@@ -2951,7 +3306,7 @@
         const statusEl = document.getElementById('phone-live-status');
         const validIcon = document.getElementById('phone-valid-icon');
         if (!cleaned) {
-          statusEl.textContent = 'مثال: 0612345678';
+          statusEl.textContent = currentLang === 'fr' ? 'Ex : 0612345678' : 'مثال: 0612345678';
           statusEl.className = 'text-[11px] font-bold text-slate-400';
           validIcon.classList.add('hidden');
           validIcon.classList.remove('flex');
@@ -3076,17 +3431,20 @@
         if (submitBtn) submitBtn.disabled = true;
 
         try {
-          const baseCity = cityVal === 'مدينة أخرى' ? otherCity || 'مدينة مغربية أخرى' : cityVal;
+          const isFr = currentLang === 'fr';
+          const baseCity = cityVal === 'مدينة أخرى' ? otherCity || (isFr ? 'Autre ville (Maroc)' : 'مدينة مغربية أخرى') : cityVal;
           const finalCity = regionVal ? `${baseCity} (${regionVal})` : baseCity;
           const pack = STORE_DB.packs.find((p) => p.id === selectedPackId) || STORE_DB.packs[0];
           const variant = STORE_DB.variants.find((v) => v.id === selectedVariantId) || STORE_DB.variants[0];
+          const packDisplayTitle = isFr ? (pack.titleFr || pack.title) : pack.title;
+          const varDisplayLabel = isFr ? (variant.labelFr || variant.label) : variant.label;
+
           const idempotencyKey = `idemp_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
           let orderId = `NTM-${Math.floor(1000 + Math.random() * 9000)}`;
           let confirmedTotalMad = Number(pack.price);
           let syncResult = 'local_only';
           const dateTime = getMoroccoDateTime();
 
-          // Submit directly to Supabase PostgreSQL via Server-Side RPC (submit_cod_order)
           if (supabaseClient) {
             const { data: rpcData, error: rpcError } = await supabaseClient.rpc('submit_cod_order', {
               p_full_name: name,
@@ -3140,16 +3498,16 @@
 
           const modalSlot = document.getElementById('modal-media-slot');
           modalSlot.className = 'w-14 h-16 rounded-xl bg-white p-1 border border-goldDesert/45 shrink-0 flex items-center justify-center overflow-hidden';
-          modalSlot.innerHTML = buildSmartMediaHTML(variant.mediaKey, variant.label);
+          modalSlot.innerHTML = buildSmartMediaHTML(variant.mediaKey, varDisplayLabel);
 
-          document.getElementById('modal-offer').textContent = pack.title;
-          document.getElementById('modal-variant').textContent = variant.label;
+          document.getElementById('modal-offer').textContent = packDisplayTitle;
+          document.getElementById('modal-variant').textContent = varDisplayLabel;
           document.getElementById('modal-order-id').textContent = orderId;
           document.getElementById('modal-date').textContent = dateTime;
           document.getElementById('modal-name').textContent = name;
           document.getElementById('modal-phone').textContent = phone;
           document.getElementById('modal-city').textContent = finalCity;
-          document.getElementById('modal-total').textContent = `${confirmedTotalMad} ${currentLang === 'fr' ? 'DH' : 'درهم'}`;
+          document.getElementById('modal-total').textContent = `${confirmedTotalMad} ${isFr ? 'DH' : 'درهم'}`;
 
           const notesRow = document.getElementById('modal-notes-row');
           if (notes) {
@@ -3159,19 +3517,33 @@
             notesRow.classList.add('hidden');
           }
 
-          const waText = [
-            `السلام عليكم فريق NATUMASS 🌿`,
-            `أؤكد طلبيتي رقم: *${orderId}*`,
-            `• الباقة: ${pack.title}`,
-            `• النسخة: ${variant.label}`,
-            `• المجموع عند الاستلام: *${confirmedTotalMad} درهم* (توصيل مجاني)`,
-            `• الاسم: ${name}`,
-            `• الهاتف: ${phone}`,
-            `• المدينة: ${finalCity}`,
-            notes ? `• العنوان/ملاحظات: ${notes}` : null,
-          ]
-            .filter(Boolean)
-            .join('\n');
+          const waText = isFr
+            ? [
+                `Bonjour l'équipe NATUMASS 🌿`,
+                `Je confirme ma commande N° : *${orderId}*`,
+                `• Pack : ${packDisplayTitle}`,
+                `• Formule : ${varDisplayLabel}`,
+                `• Total à la livraison : *${confirmedTotalMad} DH* (Livraison Gratuite)`,
+                `• Nom : ${name}`,
+                `• Téléphone : ${phone}`,
+                `• Ville : ${finalCity}`,
+                notes ? `• Adresse / Notes : ${notes}` : null,
+              ]
+                .filter(Boolean)
+                .join('\n')
+            : [
+                `السلام عليكم فريق NATUMASS 🌿`,
+                `أؤكد طلبيتي رقم: *${orderId}*`,
+                `• الباقة: ${pack.title}`,
+                `• النسخة: ${variant.label}`,
+                `• المجموع عند الاستلام: *${confirmedTotalMad} درهم* (توصيل مجاني)`,
+                `• الاسم: ${name}`,
+                `• الهاتف: ${phone}`,
+                `• المدينة: ${finalCity}`,
+                notes ? `• العنوان/ملاحظات: ${notes}` : null,
+              ]
+                .filter(Boolean)
+                .join('\n');
 
           const cleanWa = String(STORE_DB.settings.whatsappNumber || '212715662347').replace(/[^\d]/g, '');
           document.getElementById('modal-whatsapp-link').href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(waText)}`;
@@ -3300,6 +3672,8 @@
         requestAdminAccess();
         return;
       }
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
       document.getElementById('storefront-view').classList.add('hidden');
       document.getElementById('admin-backend-view').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3311,7 +3685,7 @@
       document.getElementById('storefront-view').classList.remove('hidden');
       renderEntireStorefront();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast('تم تحديث واجهة المتجر بأحدث تعديلاتك ✅');
+      showToast(currentLang === 'fr' ? 'Boutique mise à jour ✅' : 'تم تحديث واجهة المتجر بأحدث تعديلاتك ✅');
     }
 
     function switchAdminTab(tabName) {
@@ -3466,8 +3840,9 @@
                   <option value="تم التسليم" ${ord.status === 'تم التسليم' ? 'selected' : ''}>💰 تم التسليم</option>
                   <option value="ملغى" ${ord.status === 'ملغى' ? 'selected' : ''}>❌ ملغى</option>
                 </select>
-                <a href="https://wa.me/${cleanPhone}?text=${waConfirmMsg}" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] text-white font-cairo font-bold text-xs px-3 py-2 rounded-xl hover:brightness-105">
-                  📲 واتساب الزبون
+                <a href="https://wa.me/${cleanPhone}?text=${waConfirmMsg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-[#25D366] text-white font-cairo font-bold text-xs px-3 py-2 rounded-xl hover:brightness-105">
+                  ${WHATSAPP_SVG_ICON}
+                  <span>واتساب الزبون</span>
                 </a>
                 <button type="button" onclick="deleteAdminOrder('${escapeHTML(ord.orderId)}')" class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-cairo font-bold text-xs px-3 py-2 rounded-xl">
                   🗑️ حذف
@@ -3663,8 +4038,11 @@
         id: code,
         code,
         title,
+        titleFr: title,
         desc: desc || 'توصيل مجاني لجميع مدن المغرب',
+        descFr: desc || 'Livraison gratuite partout au Maroc',
         badge,
+        badgeFr: badge,
         price,
         oldPrice,
         bottleQuantity: 1,
@@ -3841,7 +4219,9 @@
           sku: `NTM-${Date.now().toString().slice(-4)}`,
           mediaKey: imgKey,
           label,
+          labelFr: label,
           shortDesc: desc || 'طبيعي 100%',
+          shortDescFr: desc || '100% Naturel',
           bgClass: 'bg-white',
           accent,
         });
@@ -3873,23 +4253,37 @@
           STORE_DB.heroSlides.push({
             id: newSlug,
             tabLabel: `${accent === 'rose' ? '🌸' : '✨'} ${label}`,
+            tabLabelFr: `${accent === 'rose' ? '🌸' : '✨'} ${label}`,
             mediaKey: imgKey,
             theme: accent === 'rose' ? 'rose' : 'emerald',
             isWhiteCard: true,
             weightText: '1 كيلوغرام صافي (1KG)',
+            weightTextFr: 'Poids Net 1 KG',
             promoChip: 'جديد NATUMASS',
+            promoChipFr: 'Nouveau NATUMASS',
             caption: label,
+            captionFr: label,
             badge: 'منتوج طبيعي 100% من NATUMASS',
+            badgeFr: 'Produit 100% Naturel NATUMASS',
             headline: `${escapeHTML(label)} — <span class="gold-text-gradient">قوة الطبيعة 100%</span>`,
+            headlineFr: `${escapeHTML(label)} — <span class="gold-text-gradient">Force de la Nature 100%</span>`,
             subheadline: escapeHTML(desc || 'تركيبة صحراوية طبيعية غنية بالمكسرات والعسل الحر.'),
+            subheadlineFr: escapeHTML(desc || 'Formule saharienne naturelle riche en fruits secs et miel pur.'),
             price,
             oldPrice: price + 50,
             unitBadge: 'توصيل مجاني 100%',
+            unitBadgeFr: 'Livraison Gratuite 100%',
             bullets: [
               'مكونات طبيعية 100% مختارة بعناية',
               'خالي تماماً من الكورتيزون والمواد الحافظة',
               'توصيل مجاني لجميع مدن المغرب',
               'الدفع عند الاستلام بكل أمان',
+            ],
+            bulletsFr: [
+              'Ingrédients 100% naturels sélectionnés avec soin',
+              'Garanti sans cortisone ni conservateurs',
+              'Livraison gratuite partout au Maroc',
+              'Paiement cash à la livraison en toute sécurité',
             ],
             targetPackId: STORE_DB.packs[0]?.id || 'PACK_1_BOTTLE',
             targetVariantId: newSlug,
@@ -4149,7 +4543,7 @@
       const name = document.getElementById('new-ing-name').value.trim();
       const desc = document.getElementById('new-ing-desc').value.trim();
       if (!name || !desc) return;
-      STORE_DB.ingredients.push({ id: `ing_${Date.now()}`, icon, name, desc });
+      STORE_DB.ingredients.push({ id: `ing_${Date.now()}`, icon, name, nameFr: name, desc, descFr: desc });
       saveDatabase();
       renderAdminIngredients();
       await syncStoreSettingsJsonToSupabase();
@@ -4189,7 +4583,7 @@
       const badge = document.getElementById('new-rev-badge').value.trim() || '✅ تجربة مؤكدة';
       const text = document.getElementById('new-rev-text').value.trim();
       if (!name || !city || !text) return;
-      STORE_DB.reviews.unshift({ id: `rev_${Date.now()}`, name, city, badge, text: `"${text}"` });
+      STORE_DB.reviews.unshift({ id: `rev_${Date.now()}`, name, city, cityFr: city, badge, badgeFr: badge, text: `"${text}"`, textFr: `"${text}"` });
       saveDatabase();
       renderAdminReviews();
       await syncStoreSettingsJsonToSupabase();
@@ -4237,7 +4631,7 @@
       const q = document.getElementById('new-faq-q').value.trim();
       const a = document.getElementById('new-faq-a').value.trim();
       if (!q || !a) return;
-      STORE_DB.faqs.push({ id: `faq_${Date.now()}`, q, a });
+      STORE_DB.faqs.push({ id: `faq_${Date.now()}`, q, qFr: q, a, aFr: a });
       saveDatabase();
       renderAdminFaqs();
       await syncStoreSettingsJsonToSupabase();
@@ -4397,7 +4791,7 @@ export async function onRequestPost(context) {
     }
 
     /* =========================================================================
-       6. LEGAL POLICY MODAL & DARIJA AI SALES ASSISTANT
+       6. LEGAL POLICY MODAL & BILINGUAL AI SALES ASSISTANT
        ========================================================================= */
     function openLegalModal(type) {
       const modal = document.getElementById('legal-policy-modal');
@@ -4474,15 +4868,31 @@ export async function onRequestPost(context) {
 
       setTimeout(() => {
         const q = text.toLowerCase();
-        const packsSummary = STORE_DB.packs.map((p) => `• <strong>${escapeHTML(p.title)}:</strong> بـ <strong>${Number(p.price)} درهم</strong>`).join('<br/>');
-        let reply = `مرحباً بك عند <strong>NATUMASS</strong>! 🌿<br/>الأثمنة الحالية:<br/>${packsSummary}<br/>🚚 التوصيل مجاني 100% لجميع مدن المغرب والدفع عند الاستلام!`;
+        const isFr = currentLang === 'fr';
+        const packsSummary = STORE_DB.packs
+          .map((p) =>
+            isFr
+              ? `• <strong>${escapeHTML(p.titleFr || p.title)} :</strong> à <strong>${Number(p.price)} DH</strong>`
+              : `• <strong>${escapeHTML(p.title)}:</strong> بـ <strong>${Number(p.price)} درهم</strong>`
+          )
+          .join('<br/>');
 
-        if (q.includes('دردك') || q.includes('كورتيزون') || q.includes('طبيعي')) {
-          reply = 'لا أبداً! ناتوماس <strong>طبيعية 100% وخالية تماماً من الكورتيزون (دردك)</strong> والمواد الحافظة. مكوناتها واضحة: عسل حر، زيت الزيتون، حبوب اللقاح، لوز، كركاع، فستق، كاجو، وأعشاب صحراوية.';
-        } else if (q.includes('نساء') || q.includes('رجال') || q.includes('فرق')) {
-          reply = 'النسختان بوزن <strong>1KG صافي</strong>:<br/>• <strong>نسخة الرجال:</strong> لبناء العضلات والطاقة القصوى.<br/>• <strong>نسخة النساء:</strong> لفتح الشهية والتناسق الأنثوي.<br/>وتقدر تختارهم بجوج في عرض الثنائي بـ <strong>299 درهم</strong> فقط!';
-        } else if (q.includes('ثمن') || q.includes('سعر') || q.includes('توصيل')) {
-          reply = `الأثمنة الرسمية:<br/>${packsSummary}<br/>🚚 والتوصيل <strong>مجاني 100%</strong> لجميع المدن المغربية! للتواصل المباشر: <strong dir="ltr">${escapeHTML(STORE_DB.settings.whatsappDisplay)}</strong>.`;
+        let reply = isFr
+          ? `Bienvenue chez <strong>NATUMASS</strong> ! 🌿<br/>Nos tarifs officiels :<br/>${packsSummary}<br/>🚚 Livraison gratuite 100% partout au Maroc et paiement à la livraison !`
+          : `مرحباً بك عند <strong>NATUMASS</strong>! 🌿<br/>الأثمنة الحالية:<br/>${packsSummary}<br/>🚚 التوصيل مجاني 100% لجميع مدن المغرب والدفع عند الاستلام!`;
+
+        if (q.includes('دردك') || q.includes('كورتيزون') || q.includes('طبيعي') || q.includes('cortisone') || q.includes('naturel')) {
+          reply = isFr
+            ? 'Jamais ! NATUMASS est <strong>100% naturelle et garantie sans cortisone</strong> ni conservateurs. Ingrédients : miel pur, huile d’olive vierge, pollen, amandes, noix, pistaches, cajou et plantes sahariennes.'
+            : 'لا أبداً! ناتوماس <strong>طبيعية 100% وخالية تماماً من الكورتيزون (دردك)</strong> والمواد الحافظة. مكوناتها واضحة: عسل حر، زيت الزيتون، حبوب اللقاح، لوز، كركاع، فستق، كاجو، وأعشاب صحراوية.';
+        } else if (q.includes('نساء') || q.includes('رجال') || q.includes('فرق') || q.includes('homme') || q.includes('femme')) {
+          reply = isFr
+            ? 'Les deux pots font <strong>1 KG net</strong> :<br/>• <strong>Formule Homme :</strong> masse musculaire et énergie.<br/>• <strong>Formule Femme :</strong> ouverture d’appétit et galbe harmonieux.<br/>Le Pack Duo (Homme + Femme) est à <strong>299 DH</strong> seulement !'
+            : 'النسختان بوزن <strong>1KG صافي</strong>:<br/>• <strong>نسخة الرجال:</strong> لبناء العضلات والطاقة القصوى.<br/>• <strong>نسخة النساء:</strong> لفتح الشهية والتناسق الأنثوي.<br/>وتقدر تختارهم بجوج في عرض الثنائي بـ <strong>299 درهم</strong> فقط!';
+        } else if (q.includes('ثمن') || q.includes('سعر') || q.includes('توصيل') || q.includes('prix') || q.includes('livraison')) {
+          reply = isFr
+            ? `Tarifs officiels :<br/>${packsSummary}<br/>🚚 Livraison <strong>100% gratuite</strong> partout au Maroc ! WhatsApp : <strong dir="ltr">${escapeHTML(STORE_DB.settings.whatsappDisplay)}</strong>.`
+            : `الأثمنة الرسمية:<br/>${packsSummary}<br/>🚚 والتوصيل <strong>مجاني 100%</strong> لجميع المدن المغربية! للتواصل المباشر: <strong dir="ltr">${escapeHTML(STORE_DB.settings.whatsappDisplay)}</strong>.`;
         }
 
         const bWrap = document.createElement('div');
