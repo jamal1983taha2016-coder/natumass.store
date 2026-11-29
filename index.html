@@ -141,9 +141,10 @@
       box-sizing: border-box;
     }
     html, body {
-      max-width: 100%;
+      max-width: 100vw;
       width: 100%;
       overflow-x: hidden;
+      overflow-x: clip;
       position: relative;
       margin: 0;
       padding: 0;
@@ -192,7 +193,7 @@
   <!-- ===================================================================== -->
   <!-- VIEW 1: CUSTOMER STOREFRONT (FRONTEND)                                -->
   <!-- ===================================================================== -->
-  <div id="storefront-view" class="w-full max-w-full overflow-x-hidden">
+  <div id="storefront-view" class="w-full max-w-full overflow-x-hidden relative">
 
     <!-- Top Announcement Bar -->
     <div id="top-announcement-bar" class="w-full bg-emeraldDeepest text-creamWarm border-b border-goldDesert/30 text-[11px] sm:text-sm py-2 px-3 text-center font-medium">
@@ -207,7 +208,7 @@
     <!-- Sticky Header (Strictly Constrained for All Mobile Screens >= 320px) -->
     <header class="sticky top-0 z-40 w-full bg-emeraldDeepest/95 backdrop-blur-md border-b border-goldDesert/25 text-creamWarm shadow-lg">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
-        <!-- Brand Logo (Flexible width so it never pushes buttons off-screen on mobile) -->
+        <!-- Brand Logo -->
         <a href="#" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 flex-1 lg:flex-initial">
           <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-goldLight via-goldDesert to-amber-700 p-[2px] shadow-goldGlow group-hover:scale-105 transition-transform shrink-0">
             <div class="w-full h-full bg-emeraldDeepest rounded-[10px] sm:rounded-[14px] flex items-center justify-center">
@@ -237,7 +238,7 @@
           <a id="nav-link-faq" href="#faq-section" class="hover:text-goldLight transition-colors">الأسئلة الشائعة</a>
         </nav>
 
-        <!-- Header Actions (Compact on Mobile) -->
+        <!-- Header Actions -->
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
@@ -303,11 +304,11 @@
     <!-- HERO SECTION: 3-MODE INTERACTIVE SHOWCASE (MEN / WOMEN / DUO)       -->
     <!-- =================================================================== -->
     <section id="hero-section" class="relative w-full bg-gradient-to-b from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest text-creamWarm desert-pattern pt-7 pb-14 sm:pt-12 sm:pb-24 overflow-hidden">
-      <div id="hero-orb-1" class="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
-      <div id="hero-orb-2" class="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
+      <div id="hero-orb-1" class="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
+      <div id="hero-orb-2" class="absolute bottom-0 left-0 w-64 sm:w-96 h-64 sm:h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <!-- Dynamic Variant Switcher Tabs (Mobile Responsive) -->
+        <!-- Dynamic Variant Switcher Tabs -->
         <div class="flex flex-col items-center mb-7 sm:mb-12 w-full">
           <span id="hero-tabs-prompt" class="text-xs sm:text-sm font-bold text-goldLight/90 mb-3 text-center">اختر النسخة أو العرض المناسب لهدفك:</span>
           <div id="hero-tabs-container" class="w-full sm:w-auto max-w-full flex flex-col sm:inline-flex sm:flex-row sm:flex-wrap justify-center p-1.5 rounded-2xl bg-black/35 border border-goldDesert/35 backdrop-blur-md shadow-xl gap-1.5"></div>
@@ -627,7 +628,7 @@
     <!-- =================================================================== -->
     <section id="order-section" class="relative w-full py-16 sm:py-24 bg-gradient-to-b from-emeraldDeepest via-[#082c24] to-emeraldDeepest desert-pattern overflow-hidden">
       <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-goldDesert to-transparent"></div>
-      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-full max-w-[620px] h-[300px] bg-goldDesert/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[620px] h-[300px] bg-goldDesert/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="text-center max-w-2xl mx-auto mb-10">
@@ -740,18 +741,18 @@
                         class="w-full rounded-2xl border-2 border-slate-200 bg-white pr-10 pl-4 py-3.5 text-sm font-bold text-charcoal focus:outline-none focus:border-emeraldRoyal focus:ring-4 focus:ring-emeraldRoyal/10 transition-all"
                       >
                         <option id="opt-region-default" value="">-- اختر الجهة (اختياري) --</option>
-                        <option value="الدار البيضاء - سطات">الدار البيضاء - سطات</option>
-                        <option value="الرباط - سلا - القنيطرة">الرباط - سلا - القنيطرة</option>
-                        <option value="طنجة - تطوان - الحسيمة">طنجة - تطوان - الحسيمة</option>
-                        <option value="مراكش - آسفي">مراكش - آسفي</option>
-                        <option value="فاس - مكناس">فاس - مكناس</option>
-                        <option value="سوس - ماسة">سوس - ماسة</option>
-                        <option value="الشرق">جهة الشرق</option>
-                        <option value="بني ملال - خنيفرة">بني ملال - خنيفرة</option>
-                        <option value="درعة - تافيلالت">درعة - تافيلالت</option>
-                        <option value="كلميم - واد نون">كلميم - واد نون</option>
-                        <option value="العيون - الساقية الحمراء">العيون - الساقية الحمراء</option>
-                        <option value="الداخلة - وادي الذهب">الداخلة - وادي الذهب</option>
+                        <option value="الدار البيضاء - سطات" data-ar="الدار البيضاء - سطات" data-fr="Casablanca - Settat">الدار البيضاء - سطات</option>
+                        <option value="الرباط - سلا - القنيطرة" data-ar="الرباط - سلا - القنيطرة" data-fr="Rabat - Salé - Kénitra">الرباط - سلا - القنيطرة</option>
+                        <option value="طنجة - تطوان - الحسيمة" data-ar="طنجة - تطوان - الحسيمة" data-fr="Tanger - Tétouan - Al Hoceïma">طنجة - تطوان - الحسيمة</option>
+                        <option value="مراكش - آسفي" data-ar="مراكش - آسفي" data-fr="Marrakech - Safi">مراكش - آسفي</option>
+                        <option value="فاس - مكناس" data-ar="فاس - مكناس" data-fr="Fès - Meknès">فاس - مكناس</option>
+                        <option value="سوس - ماسة" data-ar="سوس - ماسة" data-fr="Souss - Massa">سوس - ماسة</option>
+                        <option value="الشرق" data-ar="جهة الشرق" data-fr="L'Oriental">جهة الشرق</option>
+                        <option value="بني ملال - خنيفرة" data-ar="بني ملال - خنيفرة" data-fr="Béni Mellal - Khénifra">بني ملال - خنيفرة</option>
+                        <option value="درعة - تافيلالت" data-ar="درعة - تافيلالت" data-fr="Drâa - Tafilalet">درعة - تافيلالت</option>
+                        <option value="كلميم - واد نون" data-ar="كلميم - واد نون" data-fr="Guelmim - Oued Noun">كلميم - واد نون</option>
+                        <option value="العيون - الساقية الحمراء" data-ar="العيون - الساقية الحمراء" data-fr="Laâyoune - Sakia El Hamra">العيون - الساقية الحمراء</option>
+                        <option value="الداخلة - وادي الذهب" data-ar="الداخلة - وادي الذهب" data-fr="Dakhla - Oued Ed-Dahab">الداخلة - وادي الذهب</option>
                       </select>
                     </div>
                   </div>
@@ -766,32 +767,32 @@
                         class="w-full rounded-2xl border-2 border-slate-200 bg-white pr-10 pl-4 py-3.5 text-sm font-bold text-charcoal focus:outline-none focus:border-emeraldRoyal focus:ring-4 focus:ring-emeraldRoyal/10 transition-all"
                       >
                         <option id="opt-city-default" value="">-- اختر مدينتك --</option>
-                        <option value="الدار البيضاء">الدار البيضاء (Casablanca)</option>
-                        <option value="الرباط">الرباط (Rabat)</option>
-                        <option value="سلا">سلا (Salé)</option>
-                        <option value="مراكش">مراكش (Marrakech)</option>
-                        <option value="طنجة">طنجة (Tanger)</option>
-                        <option value="فاس">فاس (Fès)</option>
-                        <option value="أكادير">أكادير (Agadir)</option>
-                        <option value="مكناس">مكناس (Meknès)</option>
-                        <option value="وجدة">وجدة (Oujda)</option>
-                        <option value="القنيطرة">القنيطرة (Kénitra)</option>
-                        <option value="تطوان">تطوان (Tétouan)</option>
-                        <option value="تمارة">تمارة (Témara)</option>
-                        <option value="المحمدية">المحمدية (Mohammedia)</option>
-                        <option value="العيون">العيون (Laâyoune)</option>
-                        <option value="الداخلة">الداخلة (Dakhla)</option>
-                        <option value="بني ملال">بني ملال (Béni Mellal)</option>
-                        <option value="الجديدة">الجديدة (El Jadida)</option>
-                        <option value="آسفي">آسفي (Safi)</option>
-                        <option value="الناظور">الناظور (Nador)</option>
-                        <option value="خريبكة">خريبكة (Khouribga)</option>
-                        <option value="سطات">سطات (Settat)</option>
-                        <option value="تازة">تازة (Taza)</option>
-                        <option value="الحسيمة">الحسيمة (Al Hoceima)</option>
-                        <option value="الرشيدية">الرشيدية (Errachidia)</option>
-                        <option value="كلميم">كلميم (Guelmim)</option>
-                        <option id="opt-city-other" value="مدينة أخرى">مدينة أخرى (Autre ville)</option>
+                        <option value="الدار البيضاء" data-ar="الدار البيضاء" data-fr="Casablanca">الدار البيضاء</option>
+                        <option value="الرباط" data-ar="الرباط" data-fr="Rabat">الرباط</option>
+                        <option value="سلا" data-ar="سلا" data-fr="Salé">سلا</option>
+                        <option value="مراكش" data-ar="مراكش" data-fr="Marrakech">مراكش</option>
+                        <option value="طنجة" data-ar="طنجة" data-fr="Tanger">طنجة</option>
+                        <option value="فاس" data-ar="فاس" data-fr="Fès">فاس</option>
+                        <option value="أكادير" data-ar="أكادير" data-fr="Agadir">أكادير</option>
+                        <option value="مكناس" data-ar="مكناس" data-fr="Meknès">مكناس</option>
+                        <option value="وجدة" data-ar="وجدة" data-fr="Oujda">وجدة</option>
+                        <option value="القنيطرة" data-ar="القنيطرة" data-fr="Kénitra">القنيطرة</option>
+                        <option value="تطوان" data-ar="تطوان" data-fr="Tétouan">تطوان</option>
+                        <option value="تمارة" data-ar="تمارة" data-fr="Témara">تمارة</option>
+                        <option value="المحمدية" data-ar="المحمدية" data-fr="Mohammédia">المحمدية</option>
+                        <option value="العيون" data-ar="العيون" data-fr="Laâyoune">العيون</option>
+                        <option value="الداخلة" data-ar="الداخلة" data-fr="Dakhla">الداخلة</option>
+                        <option value="بني ملال" data-ar="بني ملال" data-fr="Béni Mellal">بني ملال</option>
+                        <option value="الجديدة" data-ar="الجديدة" data-fr="El Jadida">الجديدة</option>
+                        <option value="آسفي" data-ar="آسفي" data-fr="Safi">آسفي</option>
+                        <option value="الناظور" data-ar="الناظور" data-fr="Nador">الناظور</option>
+                        <option value="خريبكة" data-ar="خريبكة" data-fr="Khouribga">خريبكة</option>
+                        <option value="سطات" data-ar="سطات" data-fr="Settat">سطات</option>
+                        <option value="تازة" data-ar="تازة" data-fr="Taza">تازة</option>
+                        <option value="الحسيمة" data-ar="الحسيمة" data-fr="Al Hoceïma">الحسيمة</option>
+                        <option value="الرشيدية" data-ar="الرشيدية" data-fr="Errachidia">الرشيدية</option>
+                        <option value="كلميم" data-ar="كلميم" data-fr="Guelmim">كلميم</option>
+                        <option id="opt-city-other" value="مدينة أخرى" data-ar="مدينة أخرى" data-fr="Autre ville">مدينة أخرى</option>
                       </select>
                     </div>
                   </div>
@@ -824,7 +825,7 @@
 
                   <div class="flex items-center gap-3.5">
                     <div id="summary-media-slot" class="w-14 h-16 rounded-xl bg-white p-1 border border-goldDesert/45 shrink-0 flex items-center justify-center overflow-hidden"></div>
-                    <div class="flex-1 text-xs sm:text-sm space-y-1">
+                    <div class="flex-1 text-xs sm:text-sm space-y-1 min-w-0">
                       <div class="flex justify-between items-center gap-2">
                         <span id="summary-pack-label" class="text-creamWarm/75">الباقة المختارة:</span>
                         <strong id="summary-offer" class="font-cairo font-extrabold text-white text-end"></strong>
@@ -984,13 +985,13 @@
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-creamWarm/60 text-center sm:text-start">
-          <span id="footer-copyright">© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦</span>
+          <span id="footer-copyright">© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦 (v2.2)</span>
           <span id="footer-storage-note">منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.</span>
         </div>
       </div>
     </footer>
 
-    <!-- Official WhatsApp Floating Button (Crisp Official WhatsApp Vector Logo) -->
+    <!-- Official WhatsApp Floating Button -->
     <a
       id="floating-whatsapp-btn"
       href="https://wa.me/212715662347"
@@ -1649,7 +1650,7 @@
 
     let isSupabaseSchemaReady = false;
     let currentAdminUser = null;
-    const DB_STORAGE_KEY = 'natumass_cms_db_v5';
+    const DB_STORAGE_KEY = 'natumass_cms_db_v6';
 
     const WHATSAPP_SVG_ICON = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 28.9l6.678-1.752a12.74 12.74 0 0 0 6.226 1.616h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2Zm0 23.404h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.962 1.04 1.058-3.864-.252-.402a10.576 10.576 0 0 1-1.624-5.664c0-5.856 4.764-10.62 10.624-10.62 2.836 0 5.502 1.106 7.508 3.112a10.556 10.556 0 0 1 3.108 7.512c0 5.856-4.764 10.596-10.664 10.596Zm5.826-7.95c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.504-.16-.716.16-.212.32-.824 1.038-1.01 1.25-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.726-.982-2.364-.258-.62-.522-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398-.292.32-1.116 1.09-1.116 2.658 0 1.568 1.142 3.082 1.302 3.294.16.212 2.248 3.432 5.446 4.812.76.328 1.354.524 1.816.672.764.242 1.458.208 2.008.126.612-.092 1.89-.772 2.156-1.518.266-.746.266-1.384.186-1.518-.08-.134-.292-.214-.612-.374Z"/></svg>`;
 
@@ -2324,7 +2325,7 @@
         footerWaSub: 'تواصل معنا مباشرة للاستفسار أو تأكيد طلبيتك:',
         footerWaBtn: 'واتساب:',
         footerAdmin: '🔐 لوحة تحكم الإدارة',
-        footerCopyright: '© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦',
+        footerCopyright: '© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦 (v2.2)',
         footerStorage: 'منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.',
         stickySub: 'توصيل مجاني + الدفع عند الاستلام',
         stickyBtn: 'اطلب الآن 🛒',
@@ -2464,7 +2465,7 @@
         footerWaSub: 'Contactez-nous directement pour toute question ou confirmation :',
         footerWaBtn: 'WhatsApp :',
         footerAdmin: '🔐 Tableau de bord Admin',
-        footerCopyright: '© 2026 NATUMASS. Tous droits réservés — Fabriqué au Maroc 🇲🇦',
+        footerCopyright: '© 2026 NATUMASS. Tous droits réservés — Fabriqué au Maroc 🇲🇦 (v2.2)',
         footerStorage: 'Produit 100% naturel — À conserver dans un endroit frais et sec.',
         stickySub: 'Livraison Gratuite + Paiement à la livraison',
         stickyBtn: 'Commander 🛒',
@@ -2602,6 +2603,11 @@
       setPlaceholder('order-notes', t.placeholderNotes);
       setHtml('label-other-city', t.labelOtherCity);
       setPlaceholder('order-other-city', t.placeholderOtherCity);
+
+      // Translate Region and City <option> labels dynamically
+      document.querySelectorAll('#order-region option[data-ar], #order-city option[data-ar]').forEach((opt) => {
+        opt.textContent = currentLang === 'fr' ? (opt.dataset.fr || opt.dataset.ar) : opt.dataset.ar;
+      });
 
       setTxt('summary-heading', t.summaryHeading);
       setTxt('summary-ready-badge', t.summaryReady);
@@ -2859,13 +2865,13 @@
       const mediaSlot = document.getElementById('hero-media-slot');
 
       if (slide.theme === 'rose') {
-        orb1.className = 'absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-roseBrand/25 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
-        orb2.className = 'absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
+        orb1.className = 'absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-roseBrand/25 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
+        orb2.className = 'absolute bottom-0 left-0 w-64 sm:w-96 h-64 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
         glow.className = 'absolute inset-4 rounded-full bg-gradient-to-tr from-roseBrand/40 via-goldDesert/30 to-transparent blur-3xl transition-all duration-500';
         badgeWrap.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-roseBrand/15 border border-roseBrand/50 text-roseSoft text-xs sm:text-sm font-bold max-w-full';
       } else {
-        orb1.className = 'absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
-        orb2.className = 'absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
+        orb1.className = 'absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
+        orb2.className = 'absolute bottom-0 left-0 w-64 sm:w-96 h-64 sm:h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none';
         glow.className = 'absolute inset-4 rounded-full bg-gradient-to-tr from-goldDesert/35 via-emeraldNatural/25 to-transparent blur-3xl transition-all duration-500';
         badgeWrap.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldDesert/15 border border-goldDesert/45 text-goldLight text-xs sm:text-sm font-bold max-w-full';
       }
@@ -3425,6 +3431,11 @@
           errBox.classList.remove('hidden');
           return;
         }
+        if (cityVal === 'مدينة أخرى' && otherCity.length < 2) {
+          errMsg.textContent = currentLang === 'fr' ? 'Veuillez saisir le nom de votre ville.' : 'يرجى كتابة اسم مدينتك.';
+          errBox.classList.remove('hidden');
+          return;
+        }
 
         isSubmittingOrder = true;
         const submitBtn = document.getElementById('checkout-submit-btn');
@@ -3432,7 +3443,7 @@
 
         try {
           const isFr = currentLang === 'fr';
-          const baseCity = cityVal === 'مدينة أخرى' ? otherCity || (isFr ? 'Autre ville (Maroc)' : 'مدينة مغربية أخرى') : cityVal;
+          const baseCity = cityVal === 'مدينة أخرى' ? otherCity : cityVal;
           const finalCity = regionVal ? `${baseCity} (${regionVal})` : baseCity;
           const pack = STORE_DB.packs.find((p) => p.id === selectedPackId) || STORE_DB.packs[0];
           const variant = STORE_DB.variants.find((v) => v.id === selectedVariantId) || STORE_DB.variants[0];
@@ -3549,6 +3560,7 @@
           document.getElementById('modal-whatsapp-link').href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(waText)}`;
           document.getElementById('order-modal').classList.remove('hidden');
           codForm.reset();
+          document.getElementById('other-city-wrap')?.classList.add('hidden');
         } finally {
           isSubmittingOrder = false;
           if (submitBtn) submitBtn.disabled = false;
