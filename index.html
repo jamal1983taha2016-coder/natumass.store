@@ -253,6 +253,7 @@
             <span class="text-goldDesert">✦</span> <span id="nav-text-calculator">الحاسبة الذكية</span>
           </a>
           <a id="nav-link-ingredients" href="#ingredients-section" class="hover:text-goldLight transition-colors">المكونات</a>
+          <a id="nav-link-articles" href="#articles-section" class="hover:text-goldLight transition-colors">نصائح ومقالات</a>
           <a id="nav-link-reviews" href="#reviews-section" class="hover:text-goldLight transition-colors">آراء الزبائن</a>
           <a id="nav-link-faq" href="#faq-section" class="hover:text-goldLight transition-colors">الأسئلة الشائعة</a>
         </nav>
@@ -311,6 +312,7 @@
         <a id="mnav-link-products" href="#hero-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">المنتوجات والعروض</a>
         <a id="mnav-link-calculator" href="#calculator-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10 text-goldLight">✦ حاسبة NATUMASS الذكية</a>
         <a id="mnav-link-ingredients" href="#ingredients-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">المكونات الطبيعية 100%</a>
+        <a id="mnav-link-articles" href="#articles-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">📚 مقالات ونصائح زيادة الوزن</a>
         <a id="mnav-link-reviews" href="#reviews-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">آراء الزبائن</a>
         <a id="mnav-link-faq" href="#faq-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">الأسئلة الشائعة</a>
         <button id="mnav-link-admin" type="button" onclick="requestAdminAccess()" class="w-full text-start py-2 px-3 rounded-lg bg-white/10 text-goldLight">🔐 الدخول إلى لوحة الإدارة</button>
@@ -947,6 +949,21 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- NUTRITION & WEIGHT GAIN ARTICLES HUB (CONTENT SEO)                  -->
+    <!-- =================================================================== -->
+    <section id="articles-section" class="w-full py-14 sm:py-20 bg-white border-t border-emeraldDeepest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span id="art-badge-text" class="inline-block px-3.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-cairo font-extrabold text-xs mb-2">📚 دليل التغذية وزيادة الوزن الطبيعية</span>
+          <h2 id="art-heading" class="font-cairo font-black text-2xl sm:text-4xl text-charcoal">مقالات ونصائح <span class="text-emeraldRoyal">NATUMASS</span></h2>
+          <p id="art-subheading" class="text-slate-600 text-sm sm:text-base mt-1">معلومات علمية ووصفات مغربية أصيلة لزيادة الوزن الصحي وبناء العضلات بدون كورتيزون.</p>
+        </div>
+
+        <div id="store-articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- FOOTER                                                              -->
     <!-- =================================================================== -->
     <footer class="w-full bg-emeraldDeepest text-creamWarm/85 border-t border-goldDesert/30 pt-12 pb-24 lg:pb-12">
@@ -1153,6 +1170,9 @@
           </button>
           <button type="button" onclick="switchAdminTab('faqs')" data-admin-tab="faqs" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             ❓ الأسئلة الشائعة
+          </button>
+          <button type="button" onclick="switchAdminTab('articles')" data-admin-tab="articles" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            📝 المقالات SEO
           </button>
           <button type="button" onclick="switchAdminTab('settings')" data-admin-tab="settings" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             🎛️ الأقسام، GA4 و SEO
@@ -1480,6 +1500,54 @@
         </div>
       </section>
 
+      <!-- TAB 6B: CONTENT SEO ARTICLES MANAGER -->
+      <section id="admin-panel-articles" class="admin-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <h2 class="font-cairo font-black text-lg text-charcoal">📝 المقالات والنصائح المنشورة في المتجر (Content SEO)</h2>
+              <p class="text-xs text-slate-500">تساعد هذه المقالات متجرك على تصدر نتائج بحث جوجل في المغرب.</p>
+            </div>
+            <div id="admin-articles-list" class="space-y-3"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm h-fit space-y-4">
+            <h2 class="font-cairo font-black text-lg text-emeraldDeepest border-b border-slate-100 pb-3">➕ نشر مقال SEO جديد</h2>
+            <form id="admin-add-article-form" class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-charcoal mb-1">التصنيف</label>
+                  <input id="new-art-tag" type="text" value="🌿 تغذية طبيعية" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-charcoal mb-1">مدة القراءة</label>
+                  <input id="new-art-time" type="text" value="3 دقائق" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-charcoal mb-1">عنوان المقال (بالعربية)</label>
+                <input id="new-art-title-ar" type="text" required placeholder="مثال: أفضل برنامج لزيادة 5 كيلوغرامات في شهر باللحسة الصحراوية" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-charcoal mb-1">عنوان المقال (بالفرنسية - اختياري)</label>
+                <input id="new-art-title-fr" type="text" dir="ltr" placeholder="Ex: Programme naturel pour prendre 5 kg en 1 mois" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-charcoal mb-1">محتوى المقال الكامل (بالعربية)</label>
+                <textarea id="new-art-body-ar" rows="4" required placeholder="اكتب النصائح الغذائية والفوائد بالتفصيل..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-charcoal mb-1">محتوى المقال (بالفرنسية - اختياري)</label>
+                <textarea id="new-art-body-fr" rows="3" dir="ltr" placeholder="Contenu détaillé de l'article en français..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-emeraldDeepest hover:bg-emeraldRoyal text-goldLight font-cairo font-black text-sm py-3 rounded-xl">
+                ➕ نشر المقال في المتجر
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <!-- TAB 7: SECTIONS VISIBILITY, GA4, SEO & SUPABASE CONFIG -->
       <section id="admin-panel-settings" class="admin-panel hidden space-y-6">
         <!-- Section Toggles -->
@@ -1512,6 +1580,10 @@
             <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 bg-slate-50 cursor-pointer">
               <span>قسم الأسئلة الشائعة</span>
               <input type="checkbox" id="toggle-sec-faq" onchange="toggleStoreSection('showFaq', this.checked)" class="w-5 h-5 accent-emeraldRoyal" />
+            </label>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <span>قسم المقالات SEO</span>
+              <input type="checkbox" id="toggle-sec-articles" onchange="toggleStoreSection('showArticles', this.checked)" class="w-5 h-5 accent-emeraldRoyal" />
             </label>
             <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 bg-slate-50 cursor-pointer">
               <span>مساعد الدارجة العائم</span>
@@ -1630,6 +1702,27 @@
       <button type="button" onclick="closeLegalModal()" class="w-full bg-emeraldDeepest text-goldLight font-cairo font-bold text-sm py-3 rounded-2xl">
         فهمت، إغلاق
       </button>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal (Full SEO Content Reader) -->
+  <div id="article-reader-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-2 border-goldDesert space-y-5 animate-fadeUp relative max-h-[88vh] overflow-y-auto">
+      <button type="button" onclick="closeArticleModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <span id="art-modal-tag" class="bg-emeraldRoyal/10 text-emeraldRoyal px-3 py-1 rounded-full"></span>
+        <span id="art-modal-time" class="text-slate-500"></span>
+      </div>
+      <h3 id="art-modal-title" class="font-cairo font-black text-xl sm:text-2xl text-charcoal leading-snug"></h3>
+      <div id="art-modal-body" class="text-sm text-slate-700 leading-relaxed space-y-3 whitespace-pre-line"></div>
+      <div class="border-t border-slate-100 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <a href="#order-section" onclick="closeArticleModal()" class="w-full sm:w-auto text-center bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-goldGlow">
+          <span id="art-modal-cta">اطلب NATUMASS الآن — توصيل مجاني 🚚</span>
+        </a>
+        <button type="button" onclick="closeArticleModal()" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-charcoal font-cairo font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl">
+          <span id="art-modal-close">إغلاق المقال</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1755,6 +1848,7 @@
           showIngredients: true,
           showReviews: true,
           showFaq: true,
+          showArticles: true,
           showAiChat: true,
         },
         images: {
@@ -1944,6 +2038,47 @@
             a: 'ملعقتان كبيرتان يومياً (ملعقة بعد الفطور وملعقة بعد العشاء مع حليب دافئ أو ياغورت). وللرياضيين، يُنصح بإضافة ملعقة ثالثة قبل التمرين بـ 45 دقيقة للطاقة القصوى أو بعده للاستشفاء العضلي.',
           },
         ],
+        articles: [
+          {
+            id: 'art_1',
+            tagAr: '🛡️ صحة وأمان',
+            tagFr: '🛡️ Santé & Sécurité',
+            readTimeAr: '3 دقائق قراءة',
+            readTimeFr: '3 min de lecture',
+            titleAr: 'كيف تزيد وزنك في المغرب بطريقة طبيعية 100% بدون كورتيزون (دردك)؟',
+            titleFr: 'Comment prendre du poids au Maroc 100% naturellement sans cortisone (Dardak) ?',
+            excerptAr: 'تعرف على مخاطر الخلطات الكيميائية التي تسبب احتباس الماء، وكيف تمنحك المكسرات الكاملة والعسل الحر زيادة وزن ثابتة وصحية.',
+            excerptFr: 'Découvrez les risques des mélanges chimiques et comment les fruits secs entiers et le miel pur assurent une prise de poids durable.',
+            bodyAr: 'يعاني الكثير من الشباب والنساء في المغرب من النحافة المفرطة وفقدان الشهية، فيلجأ البعض عن طريق الخطأ إلى خلطات مجهولة المصدر تحتوي على الكورتيكويدات (دردك)، والتي تسبب انتفاخاً مؤقتاً بالماء وتعود بالضرر على الكلى والمناعة.\n\nالحل الصحي والمستدام يكمن في التغذية المركزة عالية القيمة الغذائية:\n1. دمج العسل الحر الطبيعي مع حبوب اللقاح لفتح الشهية وتنشيط الامتصاص الهضمي.\n2. تناول المكسرات الكاملة (اللوز، الكركاع، الفستق، والكاجو) الغنية بالبروتين النباتي والدهون الصحية أوميغا 3.\n3. الانتظام على جرعة يومية ثابتة (ملعقتين كبيرتين مع الحليب الدافئ) لمدة 30 إلى 60 يوماً للحصول على زيادة وزن حقيقية وثابتة لا تزول بعد التوقف.',
+            bodyFr: 'De nombreux hommes et femmes au Maroc souffrent de maigreur et de manque d’appétit. Les mélanges chimiques contenant de la cortisone (Dardak) ne provoquent qu’une rétention d’eau temporaire dangereuse.\n\nLa solution saine et durable repose sur une nutrition concentrée :\n1. Associer le miel pur naturel au pollen d’abeille pour stimuler naturellement l’appétit.\n2. Consommer des fruits secs complets (amandes, noix, pistaches, cajou) riches en protéines et Oméga-3.\n3. Suivre une cure régulière de 2 cuillères par jour pendant 30 à 60 jours avec NATUMASS.',
+          },
+          {
+            id: 'art_2',
+            tagAr: '💪 كمال الأجسام',
+            tagFr: '💪 Musculation',
+            readTimeAr: '4 دقائق قراءة',
+            readTimeFr: '4 min de lecture',
+            titleAr: 'اللحسة الصحراوية للرياضيين: بديل مغربي طبيعي لمكملات التضخيم الصناعية',
+            titleFr: 'La Lahsa Sahraouia pour sportifs : alternative naturelle aux gainers industriels',
+            excerptAr: 'لماذا يفضل لاعبو الجيم وكمال الأجسام قنينة NATUMASS بحجم 1KG لتزويد العضلات بالسعرات النظيفة والطاقة قبل التمرين؟',
+            excerptFr: 'Pourquoi les pratiquants de musculation choisissent NATUMASS 1KG pour un apport calorique propre et une énergie explosive ?',
+            bodyAr: 'يحتاج الرياضي لبناء الكتلة العضلية إلى فائض من السعرات الحرارية النظيفة، الدهون غير المشبعة، ومضادات الأكسدة لتسريع الاستشفاء العضلي بعد الحصص التدريبية المكثفة.\n\nتتميز تركيبة NATUMASS الخاصة بالرجال والرياضيين (1KG) بكونها توفر:\n• طاقة سريعة ومستدامة قبل التمرين بـ 45 دقيقة بفضل العسل الحر والكاجو.\n• أحماض أمينية ومعادن طبيعية من اللوز والفستق والكركاع لدعم الألياف العضلية.\n• خلو تام من السكريات المكررة والمواد الحافظة الصناعية.',
+            bodyFr: 'Pour développer sa masse musculaire, le sportif a besoin d’un surplus calorique sain et d’antioxydants naturels pour la récupération.\n\nLa formule Homme & Sportifs NATUMASS (1KG) apporte :\n• Une énergie explosive 45 min avant l’entraînement grâce au miel pur et aux noix de cajou.\n• Des acides aminés et minéraux essentiels issus des amandes, pistaches et noix.\n• Zéro sucre raffiné et zéro conservateur.',
+          },
+          {
+            id: 'art_3',
+            tagAr: '📋 برنامج غذائي',
+            tagFr: '📋 Programme Nutrition',
+            readTimeAr: '3 دقائق قراءة',
+            readTimeFr: '3 min de lecture',
+            titleAr: 'برنامج عملي لزيادة 4 إلى 6 كيلوغرامات في شهر واحد بطريقة صحية',
+            titleFr: 'Programme pratique pour gagner 4 à 6 kg en un mois sainement',
+            excerptAr: 'خطوات بسيطة لتنظيم وجباتك اليومية مع استخدام الحاسبة الذكية لمعرفة الجرعة المناسبة لوزنك.',
+            excerptFr: 'Étapes simples pour organiser vos repas quotidiens et utiliser le calculateur IA pour adapter votre dosage.',
+            bodyAr: 'لتحقيق أفضل نتيجة مع كورس NATUMASS (قنينتان 2KG لمدة شهرين):\n• صباحاً: وجبة فطور غنية بالبروتين + ملعقة كبيرة من NATUMASS مع كأس حليب دافئ أو ياغورت كامل الدسم.\n• بعد الظهيرة: وجبة غذاء متوازنة مع إضافة وجبة خفيفة (موزة + حفنة مكسرات).\n• مساءً: وجبة عشاء + ملعقة كبيرة من NATUMASS قبل النوم بساعة لدعم البناء العضلي وتثبيت الوزن أثناء الراحة.',
+            bodyFr: 'Pour optimiser vos résultats avec la cure NATUMASS (Pack Duo 2KG) :\n• Matin : Petit-déjeuner complet + 1 grande cuillère de NATUMASS avec un verre de lait tiède.\n• Après-midi : Déjeuner équilibré + collation énergétique.\n• Soir : Dîner + 1 grande cuillère de NATUMASS 1h avant le coucher pour fixer le poids.',
+          },
+        ],
         orders: [],
         visitorSessions: [],
         errorLogs: [],
@@ -1965,6 +2100,7 @@
             ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : def.ingredients,
             reviews: Array.isArray(parsed.reviews) ? parsed.reviews : def.reviews,
             faqs: Array.isArray(parsed.faqs) ? parsed.faqs : def.faqs,
+            articles: Array.isArray(parsed.articles) && parsed.articles.length ? parsed.articles : def.articles,
             orders: Array.isArray(parsed.orders) ? parsed.orders : [],
             visitorSessions: Array.isArray(parsed.visitorSessions) ? parsed.visitorSessions : [],
             errorLogs: Array.isArray(parsed.errorLogs) ? parsed.errorLogs : [],
@@ -2037,11 +2173,23 @@
             const defDb = createDefaultDatabase();
             STORE_DB.faqs = st.faqs_json.map((item, idx) => ({ ...(defDb.faqs[idx] || {}), ...item }));
           }
+          if (Array.isArray(st.sections_visibility?.articles) && st.sections_visibility.articles.length) {
+            STORE_DB.articles = st.sections_visibility.articles;
+          }
+          if (Array.isArray(st.sections_visibility?.visitorSessions)) {
+            const merged = new Map();
+            [...STORE_DB.visitorSessions, ...st.sections_visibility.visitorSessions].forEach((v) => {
+              if (v && v.sessionId) merged.set(v.sessionId, v);
+            });
+            STORE_DB.visitorSessions = Array.from(merged.values()).slice(0, 250);
+          }
         }
 
         if (Array.isArray(productsRes.data) && productsRes.data.length > 0) {
           STORE_DB.variants = productsRes.data.map((p) => {
-            if (p.image_url) STORE_DB.images[p.slug] = p.image_url;
+            if (p.image_url) {
+              STORE_DB.images[p.slug] = p.image_url;
+            }
             return {
               id: p.slug,
               dbId: p.id,
@@ -2085,6 +2233,7 @@
       }
     }
 
+    // Active Storefront UI & Security State
     let currentLang = 'ar';
     let currentHeroSlideId = STORE_DB.heroSlides[0]?.id || 'men';
     let selectedPackId = STORE_DB.packs.find((p) => p.isPopular)?.id || STORE_DB.packs[0]?.id || 'PACK_1_BOTTLE';
@@ -2094,6 +2243,9 @@
     let lastOrderTimestamp = 0;
     let currentVisitorFilter = 'all';
 
+    /* =========================================================================
+       VISITOR CITY & CHECKOUT FUNNEL ANALYTICS TRACKER
+       ========================================================================= */
     function getOrCreateVisitorSessionId() {
       try {
         let sid = sessionStorage.getItem(VISITOR_SESSION_KEY);
@@ -2146,9 +2298,11 @@
         entry.lastActive = nowStr;
         entry.lang = currentLang;
 
-        if (patch.stage && entry.stage !== 'completed') {
-          if (patch.stage === 'completed' || (patch.stage === 'started' && entry.stage === 'visited')) {
-            entry.stage = patch.stage;
+        if (patch.stage) {
+          if (entry.stage !== 'completed') {
+            if (patch.stage === 'completed' || (patch.stage === 'started' && entry.stage === 'visited')) {
+              entry.stage = patch.stage;
+            }
           }
         }
 
@@ -2667,6 +2821,7 @@
       renderAdminIngredients();
       renderAdminReviews();
       renderAdminFaqs();
+      renderAdminArticles();
       loadAdminSettings();
     }
 
@@ -3194,7 +3349,9 @@
           showIngredients: s.showIngredients,
           showReviews: s.showReviews,
           showFaq: s.showFaq,
+          showArticles: s.showArticles,
           showAiChat: s.showAiChat,
+          articles: STORE_DB.articles || [],
         },
         ingredients_json: STORE_DB.ingredients,
         reviews_json: STORE_DB.reviews,
@@ -3278,6 +3435,69 @@
       showToast('تم حذف السؤال');
     }
 
+    function renderAdminArticles() {
+      const list = document.getElementById('admin-articles-list');
+      if (!list) return;
+      const articles = STORE_DB.articles || [];
+      if (articles.length === 0) {
+        list.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">لا توجد مقالات منشورة بعد.</p>';
+        return;
+      }
+      list.innerHTML = articles
+        .map(
+          (art) => `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold bg-emeraldRoyal/10 text-emeraldRoyal px-2.5 py-0.5 rounded-full">${escapeHTML(art.tagAr)} • ${escapeHTML(art.readTimeAr)}</span>
+              <button type="button" onclick="deleteAdminArticle('${escapeHTML(art.id)}')" class="text-xs font-bold text-red-600 hover:underline shrink-0">🗑️ حذف</button>
+            </div>
+            <strong class="font-cairo font-black text-sm text-charcoal block">${escapeHTML(art.titleAr)}</strong>
+            <p class="text-xs text-slate-600 line-clamp-2">${escapeHTML(art.excerptAr || art.bodyAr)}</p>
+          </div>`
+        )
+        .join('');
+    }
+
+    async function deleteAdminArticle(artId) {
+      STORE_DB.articles = (STORE_DB.articles || []).filter((a) => a.id !== artId);
+      saveDatabase();
+      renderAdminArticles();
+      await syncStoreSettingsJsonToSupabase();
+      showToast('تم حذف المقال بنجاح');
+    }
+
+    document.getElementById('admin-add-article-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tag = document.getElementById('new-art-tag').value.trim() || '🌿 تغذية طبيعية';
+      const time = document.getElementById('new-art-time').value.trim() || '3 دقائق';
+      const titleAr = document.getElementById('new-art-title-ar').value.trim();
+      const titleFr = document.getElementById('new-art-title-fr').value.trim() || titleAr;
+      const bodyAr = document.getElementById('new-art-body-ar').value.trim();
+      const bodyFr = document.getElementById('new-art-body-fr').value.trim() || bodyAr;
+      if (!titleAr || !bodyAr) return;
+
+      if (!Array.isArray(STORE_DB.articles)) STORE_DB.articles = [];
+      STORE_DB.articles.unshift({
+        id: `art_${Date.now()}`,
+        tagAr: tag,
+        tagFr: tag,
+        readTimeAr: time,
+        readTimeFr: time,
+        titleAr,
+        titleFr,
+        excerptAr: bodyAr.slice(0, 140) + (bodyAr.length > 140 ? '...' : ''),
+        excerptFr: bodyFr.slice(0, 140) + (bodyFr.length > 140 ? '...' : ''),
+        bodyAr,
+        bodyFr,
+      });
+
+      saveDatabase();
+      renderAdminArticles();
+      await syncStoreSettingsJsonToSupabase();
+      e.target.reset();
+      showToast('✅ تم نشر المقال في المتجر وحفظه في Supabase!');
+    });
+
     function loadAdminSettings() {
       const s = STORE_DB.settings;
       document.getElementById('toggle-sec-topbar').checked = s.showTopBar !== false;
@@ -3286,6 +3506,8 @@
       document.getElementById('toggle-sec-ing').checked = s.showIngredients !== false;
       document.getElementById('toggle-sec-rev').checked = s.showReviews !== false;
       document.getElementById('toggle-sec-faq').checked = s.showFaq !== false;
+      const artToggle = document.getElementById('toggle-sec-articles');
+      if (artToggle) artToggle.checked = s.showArticles !== false;
       document.getElementById('toggle-sec-chat').checked = s.showAiChat !== false;
 
       document.getElementById('set-brand-title').value = s.brandTitle;
@@ -3851,6 +4073,7 @@
       setText('nav-link-products', 'المنتوجات', 'Produits');
       setText('nav-text-calculator', 'الحاسبة الذكية', 'Calculateur IA');
       setText('nav-link-ingredients', 'المكونات', 'Ingrédients');
+      setText('nav-link-articles', 'نصائح ومقالات', 'Conseils & Blog');
       setText('nav-link-reviews', 'آراء الزبائن', 'Avis Clients');
       setText('nav-link-faq', 'الأسئلة الشائعة', 'FAQ');
       setText('header-order-label', 'اطلب الآن', 'Commander');
@@ -3859,6 +4082,7 @@
       setText('mnav-link-products', 'المنتوجات والعروض', 'Produits & Offres');
       setText('mnav-link-calculator', '✦ حاسبة NATUMASS الذكية', '✦ Calculateur IA NATUMASS');
       setText('mnav-link-ingredients', 'المكونات الطبيعية 100%', 'Ingrédients 100% Naturels');
+      setText('mnav-link-articles', '📚 مقالات ونصائح زيادة الوزن', '📚 Conseils & Articles Nutrition');
       setText('mnav-link-reviews', 'آراء الزبائن', 'Avis Clients');
       setText('mnav-link-faq', 'الأسئلة الشائعة', 'Questions Fréquentes');
       setText('mnav-link-admin', '🔐 الدخول إلى لوحة الإدارة', '🔐 Espace Administrateur');
@@ -3942,11 +4166,11 @@
       setText('faq-heading', 'الأسئلة الشائعة حول NATUMASS', 'Questions Fréquentes (FAQ)');
       setText('faq-subheading', 'كل ما تحتاج معرفته قبل تأكيد طلبك.', 'Tout ce que vous devez savoir avant de confirmer votre commande.');
 
-      setText('footer-about-desc', 'العلامة المغربية الرائدة في اللحسة الصحراوية الطبيعية 100% لزيادة الوزن الصحي، فتح الشهية، وبناء العضلات للرجال والنساء بحجم 1 كيلوغرام صافي.', 'La marque marocaine de référence de la Lahsa Sahraouia 100% naturelle pour la prise de poids saine et la masse musculaire (format 1KG net).');
-      setText('footer-shipping-btn', '🚚 سياسة التوصيل والاسترجاع', '🚚 Livraison & Retours');
-      setText('footer-privacy-btn', '🔒 حماية المعطيات (قانون 09-08)', '🔒 Confidentialité (Loi 09-08)');
-      setText('footer-offers-heading', 'العروض الرسمية', 'Offres Officielles');
-      setHtml('footer-offer-1', '• قنينة واحدة (1KG): <strong class="text-white">199 درهم</strong> بدل 249 درهم', '• 1 Pot (1KG) : <strong class="text-white">199 DH</strong> au lieu de 249 DH');
+      setText('art-badge-text', '📚 دليل التغذية وزيادة الوزن الطبيعية', '📚 Guide Nutrition & Prise de Poids Naturelle');
+      setHtml('art-heading', 'مقالات ونصائح <span class="text-emeraldRoyal">NATUMASS</span>', 'Articles & Conseils <span class="text-emeraldRoyal">NATUMASS</span>');
+      setText('art-subheading', 'معلومات علمية ووصفات مغربية أصيلة لزيادة الوزن الصحي وبناء العضلات بدون كورتيزون.', 'Conseils nutritionnels et recettes marocaines authentiques pour prendre du poids sainement sans cortisone.');
+      setText('art-modal-cta', 'اطلب NATUMASS الآن — توصيل مجاني 🚚', 'Commander NATUMASS — Livraison Gratuite 🚚');
+      setText('art-modal-close', 'إغلاق المقال', 'Fermer l’article');
       setHtml('footer-offer-2', '• قنينتان (2KG): <strong class="text-white">299 درهم</strong> بدل 498 درهم', '• 2 Pots (2KG) : <strong class="text-white">299 DH</strong> au lieu de 498 DH');
       setText('footer-offer-3', '✓ توصيل مجاني 100% + الدفع عند الاستلام', '✓ Livraison 100% Gratuite + Paiement à la livraison');
       setText('footer-contact-heading', 'خدمة الزبائن واتساب', 'Service Client WhatsApp');
@@ -3984,7 +4208,59 @@
       document.getElementById('ingredients-section')?.classList.toggle('hidden', s.showIngredients === false);
       document.getElementById('reviews-section')?.classList.toggle('hidden', s.showReviews === false);
       document.getElementById('faq-section')?.classList.toggle('hidden', s.showFaq === false);
+      document.getElementById('articles-section')?.classList.toggle('hidden', s.showArticles === false);
       document.getElementById('ai-assistant-wrapper')?.classList.toggle('hidden', s.showAiChat === false);
+    }
+
+    function renderStoreArticles() {
+      const grid = document.getElementById('store-articles-grid');
+      if (!grid) return;
+      const isFr = currentLang === 'fr';
+      const articles = STORE_DB.articles || [];
+      grid.innerHTML = articles
+        .map((art) => {
+          const tag = isFr ? (art.tagFr || art.tagAr) : art.tagAr;
+          const time = isFr ? (art.readTimeFr || art.readTimeAr) : art.readTimeAr;
+          const title = isFr ? (art.titleFr || art.titleAr) : art.titleAr;
+          const excerpt = isFr ? (art.excerptFr || art.excerptAr) : art.excerptAr;
+          return `
+            <article class="rounded-3xl bg-creamWarm border border-emeraldDeepest/10 p-6 flex flex-col justify-between space-y-4 hover:border-goldDesert transition-all shadow-sm">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 text-xs font-bold">
+                  <span class="bg-emeraldRoyal/10 text-emeraldRoyal px-3 py-1 rounded-full">${escapeHTML(tag)}</span>
+                  <span class="text-slate-500">⏱️ ${escapeHTML(time)}</span>
+                </div>
+                <h3 class="font-cairo font-black text-base sm:text-lg text-charcoal leading-snug">${escapeHTML(title)}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHTML(excerpt)}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-200/70">
+                <button
+                  type="button"
+                  onclick="openArticleModal('${escapeHTML(art.id)}')"
+                  class="inline-flex items-center gap-1.5 font-cairo font-extrabold text-xs sm:text-sm text-emeraldRoyal hover:text-emeraldDeepest transition-colors cursor-pointer"
+                >
+                  <span>${isFr ? 'Lire l’article complet' : 'اقرأ المقال كاملاً'}</span>
+                  <span>${isFr ? '→' : '←'}</span>
+                </button>
+              </div>
+            </article>`;
+        })
+        .join('');
+    }
+
+    function openArticleModal(artId) {
+      const art = (STORE_DB.articles || []).find((a) => a.id === artId);
+      if (!art) return;
+      const isFr = currentLang === 'fr';
+      document.getElementById('art-modal-tag').textContent = isFr ? (art.tagFr || art.tagAr) : art.tagAr;
+      document.getElementById('art-modal-time').textContent = `⏱️ ${isFr ? (art.readTimeFr || art.readTimeAr) : art.readTimeAr}`;
+      document.getElementById('art-modal-title').textContent = isFr ? (art.titleFr || art.titleAr) : art.titleAr;
+      document.getElementById('art-modal-body').textContent = isFr ? (art.bodyFr || art.bodyAr) : art.bodyAr;
+      document.getElementById('article-reader-modal')?.classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('article-reader-modal')?.classList.add('hidden');
     }
 
     function renderEntireStorefront() {
@@ -3996,6 +4272,7 @@
       renderStoreIngredients();
       renderStoreReviews();
       renderStoreFaqs();
+      renderStoreArticles();
       updateAdminBadgeCount();
     }
 
