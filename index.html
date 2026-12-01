@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>NATUMASS | ناتوماس — اللحسة الصحراوية الطبيعية 100% (1KG) للرجال والنساء</title>
   <meta name="description" content="ناتوماس NATUMASS: لحسة صحراوية طبيعية 100% بوزن 1 كيلوغرام صافي لزيادة الوزن، فتح الشهية وبناء العضلات للرجال والنساء. 1KG بـ 199 درهم و 2KG بـ 299 درهم مع توصيل مجاني والدفع عند الاستلام بكل المغرب." />
   <meta name="keywords" content="ناتوماس, NATUMASS, لحسة صحراوية, زيادة الوزن في المغرب, فتح الشهية, لحسة طبيعية بدون كورتيزون, مكمل طبيعي لزيادة الوزن, لحسة للرجال والنساء 1KG" />
@@ -79,19 +79,7 @@
             "url": "https://natumass.com/#order-section",
             "priceCurrency": "MAD",
             "price": "199",
-            "availability": "https://schema.org/InStock",
-            "shippingDetails": {
-              "@type": "OfferShippingDetails",
-              "shippingRate": {
-                "@type": "MonetaryAmount",
-                "value": "0",
-                "currency": "MAD"
-              },
-              "shippingDestination": {
-                "@type": "DefinedRegion",
-                "addressCountry": "MA"
-              }
-            }
+            "availability": "https://schema.org/InStock"
           },
           {
             "@type": "Offer",
@@ -99,49 +87,7 @@
             "url": "https://natumass.com/#order-section",
             "priceCurrency": "MAD",
             "price": "299",
-            "availability": "https://schema.org/InStock",
-            "shippingDetails": {
-              "@type": "OfferShippingDetails",
-              "shippingRate": {
-                "@type": "MonetaryAmount",
-                "value": "0",
-                "currency": "MAD"
-              },
-              "shippingDestination": {
-                "@type": "DefinedRegion",
-                "addressCountry": "MA"
-              }
-            }
-          }
-        ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "شنو الفرق بين نسخة الرجال ونسخة النساء في NATUMASS؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "النسختان طبيعيتان 100% وبوزن 1 كيلوغرام صافي: نسخة الرجال والرياضيين مُركّزة لبناء العضلات والطاقة القصوى، ونسخة النساء مُصمّمة لفتح الشهية وزيادة الوزن بتناسق أنثوي."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "هل لحسة NATUMASS خالية من الكورتيزون (دردك)؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "نعم، ناتوماس طبيعية 100% وخالية كلياً من الكورتيزون والمواد الحافظة، ومحضرة من العسل الحر وزيت الزيتون وحبوب اللقاح واللوز والكركاع والفستق والكاجو."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "ما هو ثمن NATUMASS وهل التوصيل مجاني في المغرب؟",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "قنينة واحدة (1KG) بـ 199 درهم وقنينتان (2KG) بـ 299 درهم فقط، والتوصيل مجاني 100% لجميع مدن المغرب مع الدفع نقداً عند الاستلام."
-            }
+            "availability": "https://schema.org/InStock"
           }
         ]
       }
@@ -156,7 +102,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Official Supabase JS Client v2 (Public Publishable Key Only - Protected by RLS) -->
+  <!-- Official Supabase JS Client v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
@@ -204,9 +150,15 @@
   </script>
 
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     html, body {
-      max-width: 100%;
-      overflow-x: clip;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
     }
     body {
       font-family: 'Tajawal', sans-serif;
@@ -246,7 +198,6 @@
       background-color: #d4af37;
       color: #06231d;
     }
-    /* Custom scrollbar for admin tabs */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -256,28 +207,28 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-goldDesert selection:text-emeraldDeepest">
+<body class="antialiased selection:bg-goldDesert selection:text-emeraldDeepest overflow-x-hidden">
 
   <!-- ===================================================================== -->
   <!-- VIEW 1: CUSTOMER STOREFRONT (FRONTEND)                                -->
   <!-- ===================================================================== -->
-  <div id="storefront-view">
+  <div id="storefront-view" class="w-full max-w-full overflow-x-hidden">
 
     <!-- Top Announcement Bar -->
-    <div id="top-announcement-bar" class="bg-emeraldDeepest text-creamWarm border-b border-goldDesert/30 text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-        <span class="inline-block w-2 h-2 rounded-full bg-goldDesert animate-ping"></span>
-        <span id="top-announcement-text" class="font-cairo font-bold">
+    <div id="top-announcement-bar" class="w-full bg-emeraldDeepest text-creamWarm border-b border-goldDesert/30 text-xs sm:text-sm py-2.5 px-3 text-center font-medium">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+        <span class="inline-block w-2 h-2 rounded-full bg-goldDesert animate-ping shrink-0"></span>
+        <span id="top-announcement-text" class="font-cairo font-bold leading-snug">
           🔥 عرض رسمي: قنينة <span class="text-goldLight">1KG بـ 199 درهم</span> | قنينتان <span class="text-goldLight">2KG بـ 299 درهم فقط</span> (توفير 199 د.م) | توصيل مجاني 100% لجميع مدن المغرب 🇲🇦
         </span>
       </div>
     </div>
 
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 bg-emeraldDeepest/95 backdrop-blur-md border-b border-goldDesert/25 text-creamWarm shadow-lg w-full">
+    <header class="sticky top-0 z-40 w-full bg-emeraldDeepest/95 backdrop-blur-md border-b border-goldDesert/25 text-creamWarm shadow-lg">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
         <!-- Brand Logo -->
-        <a href="#" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink">
+        <a href="#" class="flex items-center gap-2 group min-w-0 shrink">
           <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-goldLight via-goldDesert to-amber-700 p-[2px] shadow-goldGlow group-hover:scale-105 transition-transform shrink-0">
             <div class="w-full h-full bg-emeraldDeepest rounded-[14px] flex items-center justify-center">
               <svg class="w-5 h-5 sm:w-6 sm:h-6 text-goldLight" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -288,7 +239,7 @@
             </div>
           </div>
           <div class="min-w-0">
-            <span id="header-brand-title" class="font-cairo font-black text-base sm:text-xl tracking-wide text-white block leading-none truncate">
+            <span id="header-brand-title" class="font-cairo font-black text-sm sm:text-xl tracking-wide text-white block leading-none truncate">
               NATU<span class="text-emerald-400">MASS</span> <span class="text-goldLight text-xs sm:text-sm font-extrabold">| ناتوماس</span>
             </span>
             <span id="header-brand-subtitle" class="text-[10px] sm:text-[11px] text-goldLight/85 font-medium block mt-0.5 truncate">لحسة صحراوية طبيعية 100% — حجم 1KG</span>
@@ -307,12 +258,12 @@
         </nav>
 
         <!-- Header Actions -->
-        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onclick="toggleStoreLanguage()"
             aria-label="تبديل اللغة العربية / الفرنسية"
-            class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-goldLight border border-goldDesert/40 text-xs font-cairo font-extrabold px-2 sm:px-2.5 py-2 rounded-xl transition-all"
+            class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-goldLight border border-goldDesert/40 text-xs font-cairo font-extrabold px-2 sm:px-2.5 py-2 rounded-xl transition-all shrink-0"
           >
             <span>🌐</span>
             <span id="lang-toggle-label">FR</span>
@@ -323,7 +274,7 @@
             href="https://wa.me/212715662347"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden md:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-goldDesert/40 text-goldLight text-xs font-bold px-3 py-2 rounded-xl transition-all"
+            class="hidden md:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-goldDesert/40 text-goldLight text-xs font-bold px-3 py-2 rounded-xl transition-all shrink-0"
           >
             <svg class="w-4 h-4 text-[#25D366] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
             <span id="header-whatsapp-text" dir="ltr">07.15.66.23.47</span>
@@ -331,10 +282,10 @@
 
           <a
             href="#order-section"
-            class="inline-flex items-center gap-1 bg-gradient-to-l from-goldDesert to-goldLight hover:brightness-105 text-emeraldDeepest font-cairo font-extrabold text-[11px] sm:text-sm px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-goldGlow transition-all shrink-0"
+            class="inline-flex items-center gap-1 bg-gradient-to-l from-goldDesert to-goldLight hover:brightness-105 text-emeraldDeepest font-cairo font-extrabold text-[11px] sm:text-sm px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-goldGlow transition-all shrink-0"
           >
             <span id="header-order-label">اطلب الآن</span>
-            <span id="header-min-price" class="hidden xs:inline bg-emeraldDeepest/15 px-1.5 py-0.5 rounded text-[11px]">199 د.م</span>
+            <span id="header-min-price" class="hidden sm:inline bg-emeraldDeepest/15 px-1.5 py-0.5 rounded text-[11px]">199 د.م</span>
           </a>
 
           <button
@@ -347,8 +298,8 @@
             <span id="header-admin-label" class="hidden sm:inline">لوحة الإدارة</span>
           </button>
 
-          <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-1.5 sm:p-2 rounded-xl border border-goldDesert/30 text-goldLight hover:bg-white/10 shrink-0">
-            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-1.5 rounded-xl border border-goldDesert/30 text-goldLight hover:bg-white/10 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -357,34 +308,34 @@
 
       <!-- Mobile Dropdown -->
       <div id="mobile-menu" class="hidden lg:hidden bg-emeraldRoyal border-t border-goldDesert/20 px-4 pt-3 pb-5 space-y-2 text-sm font-bold">
-        <a href="#hero-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">المنتوجات والعروض</a>
+        <a id="mnav-link-products" href="#hero-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">المنتوجات والعروض</a>
         <a id="mnav-link-calculator" href="#calculator-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10 text-goldLight">✦ حاسبة NATUMASS الذكية</a>
         <a id="mnav-link-ingredients" href="#ingredients-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">المكونات الطبيعية 100%</a>
         <a id="mnav-link-reviews" href="#reviews-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">آراء الزبائن</a>
         <a id="mnav-link-faq" href="#faq-section" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-white/10">الأسئلة الشائعة</a>
-        <button type="button" onclick="requestAdminAccess()" class="w-full text-start py-2 px-3 rounded-lg bg-white/10 text-goldLight">🔐 الدخول إلى لوحة الإدارة</button>
+        <button id="mnav-link-admin" type="button" onclick="requestAdminAccess()" class="w-full text-start py-2 px-3 rounded-lg bg-white/10 text-goldLight">🔐 الدخول إلى لوحة الإدارة</button>
       </div>
     </header>
 
     <!-- =================================================================== -->
     <!-- HERO SECTION: 3-MODE INTERACTIVE SHOWCASE (MEN / WOMEN / DUO)       -->
     <!-- =================================================================== -->
-    <section id="hero-section" class="relative bg-gradient-to-b from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest text-creamWarm desert-pattern pt-8 pb-16 sm:pt-12 sm:pb-24 overflow-hidden">
-      <div id="hero-orb-1" class="absolute -top-24 -right-24 w-96 h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
-      <div id="hero-orb-2" class="absolute -bottom-24 -left-24 w-96 h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
+    <section id="hero-section" class="relative w-full bg-gradient-to-b from-emeraldDeepest via-emeraldRoyal to-emeraldDeepest text-creamWarm desert-pattern pt-8 pb-16 sm:pt-12 sm:pb-24 overflow-hidden">
+      <div id="hero-orb-1" class="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-goldDesert/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
+      <div id="hero-orb-2" class="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-emeraldNatural/20 rounded-full blur-3xl transition-colors duration-500 pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Dynamic Variant Switcher Tabs -->
         <div class="flex flex-col items-center mb-8 sm:mb-12">
-          <span id="hero-tabs-prompt" class="text-xs sm:text-sm font-bold text-goldLight/90 mb-3">اختر النسخة أو العرض المناسب لهدفك:</span>
-          <div id="hero-tabs-container" class="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-black/35 border border-goldDesert/35 backdrop-blur-md shadow-xl gap-1.5"></div>
+          <span id="hero-tabs-prompt" class="text-xs sm:text-sm font-bold text-goldLight/90 mb-3 text-center">اختر النسخة أو العرض المناسب لهدفك:</span>
+          <div id="hero-tabs-container" class="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-black/35 border border-goldDesert/35 backdrop-blur-md shadow-xl gap-1.5 max-w-full"></div>
         </div>
 
         <!-- Hero Main Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Copy & Pricing Column -->
           <div id="hero-copy-block" class="lg:col-span-7 space-y-5 text-center lg:text-start transition-opacity duration-200">
-            <div id="hero-badge-wrap" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldDesert/15 border border-goldDesert/45 text-goldLight text-xs sm:text-sm font-bold">
+            <div id="hero-badge-wrap" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldDesert/15 border border-goldDesert/45 text-goldLight text-xs sm:text-sm font-bold max-w-full">
               <span>🌿</span>
               <span id="hero-badge-text">اللحسة الصحراوية الطبيعية 100% — حجم عائلي 1 كيلوغرام صافي</span>
             </div>
@@ -398,7 +349,7 @@
             </p>
 
             <!-- Hero Price Box -->
-            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-4 bg-black/30 border border-goldDesert/35 rounded-2xl px-5 py-3.5">
+            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-4 bg-black/30 border border-goldDesert/35 rounded-2xl px-5 py-3.5 max-w-full">
               <div>
                 <span id="hero-price-label" class="text-xs text-creamWarm/70 block">الثمن الرسمي المخفّض:</span>
                 <div class="flex items-baseline gap-2.5">
@@ -438,7 +389,7 @@
 
           <!-- Product Visual Showcase Column -->
           <div class="lg:col-span-5 flex flex-col items-center">
-            <div class="relative w-full max-w-[390px] mx-auto animate-floatSlow">
+            <div class="relative w-full max-w-[380px] mx-auto animate-floatSlow">
               <div id="hero-pedestal-glow" class="absolute inset-4 rounded-full bg-gradient-to-tr from-goldDesert/35 via-emeraldNatural/25 to-transparent blur-3xl transition-all duration-500"></div>
 
               <div id="hero-image-frame" class="relative z-10 rounded-[2rem] bg-white border-2 border-goldDesert/75 shadow-[0_25px_70px_-15px_rgba(212,175,55,0.38)] overflow-hidden aspect-[4/4.4] flex items-center justify-center p-4 sm:p-6 transition-all duration-500">
@@ -461,7 +412,7 @@
               id="hero-best-offer-btn"
               type="button"
               onclick="jumpToBestOffer()"
-              class="mt-4 inline-flex items-center gap-2 bg-goldDesert/20 hover:bg-goldDesert/30 border border-goldDesert/60 text-goldLight text-xs font-cairo font-extrabold px-4 py-2 rounded-full transition-all"
+              class="mt-4 inline-flex items-center gap-2 bg-goldDesert/20 hover:bg-goldDesert/30 border border-goldDesert/60 text-goldLight text-xs font-cairo font-extrabold px-4 py-2 rounded-full transition-all text-center"
             >
               🔥 عرض الثنائي: قنينتان (2KG) بـ 299 درهم فقط + توصيل مجاني
             </button>
@@ -473,7 +424,7 @@
     <!-- =================================================================== -->
     <!-- TRUST & GUARANTEES STRIP                                            -->
     <!-- =================================================================== -->
-    <section id="trust-strip" class="bg-white border-y border-emeraldDeepest/10 py-6">
+    <section id="trust-strip" class="w-full bg-white border-y border-emeraldDeepest/10 py-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <div class="flex items-center gap-3 p-3 rounded-2xl bg-creamWarm border border-emeraldDeepest/5">
@@ -511,7 +462,7 @@
     <!-- =================================================================== -->
     <!-- SMART AI BODY & DOSE CALCULATOR                                     -->
     <!-- =================================================================== -->
-    <section id="calculator-section" class="py-14 sm:py-20 bg-creamWarm">
+    <section id="calculator-section" class="w-full py-14 sm:py-20 bg-creamWarm">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-cairo font-extrabold text-xs mb-3">
@@ -602,7 +553,7 @@
             </div>
 
             <div id="calc-result" class="hidden space-y-4 animate-fadeUp">
-                <div class="flex items-center gap-3 bg-white/10 border border-goldDesert/35 rounded-2xl p-3">
+              <div class="flex items-center gap-3 bg-white/10 border border-goldDesert/35 rounded-2xl p-3">
                 <div id="calc-res-media" class="w-14 h-16 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden"></div>
                 <div>
                   <span id="calc-res-vlabel" class="text-[11px] font-bold text-goldLight block">النسخة المقترحة لك:</span>
@@ -657,7 +608,7 @@
     <!-- =================================================================== -->
     <!-- INGREDIENTS TRANSPARENCY SECTION                                    -->
     <!-- =================================================================== -->
-    <section id="ingredients-section" class="py-14 sm:py-20 bg-white border-y border-emeraldDeepest/10">
+    <section id="ingredients-section" class="w-full py-14 sm:py-20 bg-white border-y border-emeraldDeepest/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <span id="ing-badge-text" class="inline-block px-3.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-cairo font-extrabold text-xs mb-3">🔍 بطاقة الشفافية الكاملة للمكونات</span>
@@ -682,7 +633,7 @@
               ناتوماس تعتمد على التغذية الطبيعية الخالصة لمنحك زيادة وزن حقيقية وصحية تبقى ثابتة حتى بعد التوقف عن الاستعمال، بدون أي احتباس سوائل أو أضرار جانبية.
             </p>
           </div>
-          <a href="#order-section" class="shrink-0 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-sm px-6 py-3.5 rounded-2xl shadow-goldGlow hover:brightness-105 transition-all">
+          <a id="cortisone-cta-btn" href="#order-section" class="shrink-0 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-sm px-6 py-3.5 rounded-2xl shadow-goldGlow hover:brightness-105 transition-all">
             اطلب نسختك الأصلية الآن
           </a>
         </div>
@@ -692,9 +643,9 @@
     <!-- =================================================================== -->
     <!-- ROYAL HIGH-CONTRAST CHECKOUT SECTION                                -->
     <!-- =================================================================== -->
-    <section id="order-section" class="relative py-16 sm:py-24 bg-gradient-to-b from-emeraldDeepest via-[#082c24] to-emeraldDeepest desert-pattern overflow-hidden">
+    <section id="order-section" class="relative w-full py-16 sm:py-24 bg-gradient-to-b from-emeraldDeepest via-[#082c24] to-emeraldDeepest desert-pattern overflow-hidden">
       <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-goldDesert to-transparent"></div>
-      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[620px] h-[300px] bg-goldDesert/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[260px] bg-goldDesert/15 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="text-center max-w-2xl mx-auto mb-10">
@@ -748,7 +699,6 @@
 
               <!-- STEP 3: CUSTOMER DETAILS FORM -->
               <form id="cod-order-form" class="border-t border-slate-200/80 pt-7 space-y-5" novalidate>
-                <!-- Anti-bot Honeypot Field (Invisible to real humans) -->
                 <div class="hidden" aria-hidden="true">
                   <label for="order-website-hp">Website</label>
                   <input id="order-website-hp" type="text" name="website" tabindex="-1" autocomplete="off" />
@@ -931,7 +881,7 @@
                 <button
                   id="checkout-submit-btn"
                   type="submit"
-                  class="w-full bg-gradient-to-l from-goldDesert via-goldLight to-goldDesert hover:brightness-105 text-emeraldDeepest font-cairo font-black text-base sm:text-xl py-4.5 py-4 px-6 rounded-2xl shadow-goldGlow transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  class="w-full bg-gradient-to-l from-goldDesert via-goldLight to-goldDesert hover:brightness-105 text-emeraldDeepest font-cairo font-black text-base sm:text-xl py-4 px-6 rounded-2xl shadow-goldGlow transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <span id="checkout-btn-label">تأكيد الطلب الآن</span>
                   <span>✅</span>
@@ -944,7 +894,7 @@
                     <span class="flex items-center gap-1">🚚 <span id="summary-pill-2">توصيل 24-48 ساعة</span></span>
                     <span class="flex items-center gap-1">🌿 <span id="summary-pill-3">طبيعي 100%</span></span>
                   </div>
-                  <p class="text-center text-[11px] text-slate-500">
+                  <p id="privacy-consent-text" class="text-center text-[11px] text-slate-500">
                     بتأكيدك للطلب، أنت توافق على معالجة معطياتك حصرياً لغرض التوصيل وفق
                     <button type="button" onclick="openLegalModal('privacy')" class="underline text-emeraldRoyal font-bold">القانون المغربي 09-08</button>
                     و<button type="button" onclick="openLegalModal('shipping')" class="underline text-emeraldRoyal font-bold">سياسة التوصيل والاسترجاع</button>.
@@ -960,7 +910,7 @@
     <!-- =================================================================== -->
     <!-- SOCIAL PROOF & REVIEWS                                              -->
     <!-- =================================================================== -->
-    <section id="reviews-section" class="py-14 sm:py-20 bg-white border-t border-emeraldDeepest/10">
+    <section id="reviews-section" class="w-full py-14 sm:py-20 bg-white border-t border-emeraldDeepest/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
@@ -972,7 +922,7 @@
             <span class="font-cairo font-black text-2xl text-emeraldRoyal">4.9</span>
             <div>
               <div class="text-goldDesert text-sm">★★★★★</div>
-              <span class="text-xs font-bold text-slate-600">تقييم الزبائن عبر مدن المغرب</span>
+              <span id="rev-rating-sub" class="text-xs font-bold text-slate-600">تقييم الزبائن عبر مدن المغرب</span>
             </div>
           </div>
         </div>
@@ -984,7 +934,7 @@
     <!-- =================================================================== -->
     <!-- FAQ ACCORDION                                                       -->
     <!-- =================================================================== -->
-    <section id="faq-section" class="py-14 sm:py-20 bg-creamWarm border-t border-emeraldDeepest/10">
+    <section id="faq-section" class="w-full py-14 sm:py-20 bg-creamWarm border-t border-emeraldDeepest/10">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
           <span id="faq-badge-text" class="inline-block px-3.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal font-cairo font-extrabold text-xs mb-2">❓ إجابات واضحة وصريحة</span>
@@ -999,31 +949,31 @@
     <!-- =================================================================== -->
     <!-- FOOTER                                                              -->
     <!-- =================================================================== -->
-    <footer class="bg-emeraldDeepest text-creamWarm/85 border-t border-goldDesert/30 pt-12 pb-24 lg:pb-12">
+    <footer class="w-full bg-emeraldDeepest text-creamWarm/85 border-t border-goldDesert/30 pt-12 pb-24 lg:pb-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
           <div class="space-y-3">
             <span id="footer-brand-title" class="font-cairo font-black text-2xl text-white block">NATU<span class="text-emerald-400">MASS</span> <span class="text-goldLight text-base">| ناتوماس</span></span>
-            <p class="text-xs sm:text-sm text-creamWarm/75 leading-relaxed">
+            <p id="footer-about-desc" class="text-xs sm:text-sm text-creamWarm/75 leading-relaxed">
               العلامة المغربية الرائدة في اللحسة الصحراوية الطبيعية 100% لزيادة الوزن الصحي، فتح الشهية، وبناء العضلات للرجال والنساء بحجم 1 كيلوغرام صافي.
             </p>
             <div class="flex flex-wrap gap-3 pt-1 text-xs font-bold">
-              <button type="button" onclick="openLegalModal('shipping')" class="text-goldLight hover:underline">🚚 سياسة التوصيل والاسترجاع</button>
+              <button id="footer-shipping-btn" type="button" onclick="openLegalModal('shipping')" class="text-goldLight hover:underline">🚚 سياسة التوصيل والاسترجاع</button>
               <span class="text-white/25">|</span>
-              <button type="button" onclick="openLegalModal('privacy')" class="text-goldLight hover:underline">🔒 حماية المعطيات (قانون 09-08)</button>
+              <button id="footer-privacy-btn" type="button" onclick="openLegalModal('privacy')" class="text-goldLight hover:underline">🔒 حماية المعطيات (قانون 09-08)</button>
             </div>
           </div>
 
           <div class="space-y-2 text-sm">
-            <h4 class="font-cairo font-extrabold text-goldLight text-base mb-2">العروض الرسمية</h4>
-            <p class="text-xs text-creamWarm/80">• قنينة واحدة (1KG): <strong class="text-white">199 درهم</strong> بدل 249 درهم</p>
-            <p class="text-xs text-creamWarm/80">• قنينتان (2KG): <strong class="text-white">299 درهم</strong> بدل 498 درهم</p>
-            <p class="text-xs text-emerald-300 font-bold">✓ توصيل مجاني 100% + الدفع عند الاستلام</p>
+            <h4 id="footer-offers-heading" class="font-cairo font-extrabold text-goldLight text-base mb-2">العروض الرسمية</h4>
+            <p id="footer-offer-1" class="text-xs text-creamWarm/80">• قنينة واحدة (1KG): <strong class="text-white">199 درهم</strong> بدل 249 درهم</p>
+            <p id="footer-offer-2" class="text-xs text-creamWarm/80">• قنينتان (2KG): <strong class="text-white">299 درهم</strong> بدل 498 درهم</p>
+            <p id="footer-offer-3" class="text-xs text-emerald-300 font-bold">✓ توصيل مجاني 100% + الدفع عند الاستلام</p>
           </div>
 
           <div class="space-y-3">
-            <h4 class="font-cairo font-extrabold text-goldLight text-base">خدمة الزبائن واتساب</h4>
-            <p class="text-xs text-creamWarm/75">تواصل معنا مباشرة للاستفسار أو تأكيد طلبيتك:</p>
+            <h4 id="footer-contact-heading" class="font-cairo font-extrabold text-goldLight text-base">خدمة الزبائن واتساب</h4>
+            <p id="footer-contact-sub" class="text-xs text-creamWarm/75">تواصل معنا مباشرة للاستفسار أو تأكيد طلبيتك:</p>
             <div class="flex flex-wrap items-center gap-2.5">
               <a
                 id="footer-whatsapp-link"
@@ -1038,6 +988,7 @@
               </a>
 
               <button
+                id="footer-admin-btn"
                 type="button"
                 onclick="requestAdminAccess()"
                 class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-goldDesert hover:text-emeraldDeepest text-goldLight border border-goldDesert/40 font-cairo font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all"
@@ -1049,8 +1000,8 @@
         </div>
 
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-creamWarm/60">
-          <span>© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦</span>
-          <span>منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.</span>
+          <span id="footer-copy">© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦</span>
+          <span id="footer-storage-note">منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.</span>
         </div>
       </div>
     </footer>
@@ -1070,13 +1021,13 @@
 
     <!-- Floating Darija AI Sales Assistant -->
     <div id="ai-assistant-wrapper" class="fixed bottom-20 lg:bottom-6 left-4 sm:left-6 z-40">
-      <div id="ai-chat-window" class="hidden mb-3 w-[320px] sm:w-[350px] bg-white rounded-3xl shadow-2xl border border-goldDesert/40 overflow-hidden animate-fadeUp">
+      <div id="ai-chat-window" class="hidden mb-3 w-[310px] sm:w-[350px] bg-white rounded-3xl shadow-2xl border border-goldDesert/40 overflow-hidden animate-fadeUp">
         <div class="bg-emeraldDeepest text-creamWarm p-4 flex items-center justify-between border-b border-goldDesert/30">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-full bg-goldDesert text-emeraldDeepest font-cairo font-black flex items-center justify-center">N</div>
             <div>
-              <h4 class="font-cairo font-bold text-sm text-white leading-none">مساعد NATUMASS الذكي</h4>
-              <span class="text-[11px] text-emerald-300 flex items-center gap-1 mt-1">
+              <h4 id="chat-header-title" class="font-cairo font-bold text-sm text-white leading-none">مساعد NATUMASS الذكي</h4>
+              <span id="chat-header-sub" class="text-[11px] text-emerald-300 flex items-center gap-1 mt-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> يجاوبك بالدارجة المغربية
               </span>
             </div>
@@ -1118,17 +1069,17 @@
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
         </span>
-        <span>💬 سولنا بالدارجة</span>
+        <span id="floating-chat-label">💬 سولنا بالدارجة</span>
       </button>
     </div>
 
     <!-- Mobile Sticky Bottom CTA -->
     <div id="mobile-sticky-cta" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-emeraldDeepest/95 backdrop-blur-md border-t border-goldDesert/40 px-4 py-2.5 flex items-center justify-between gap-3 translate-y-full transition-transform duration-300">
-      <div>
-        <span class="text-[10px] text-goldLight font-bold block">توصيل مجاني + الدفع عند الاستلام</span>
-        <strong id="sticky-main" class="font-cairo text-white text-sm font-black">قنينتان (2KG) بـ 299 درهم فقط</strong>
+      <div class="min-w-0">
+        <span id="sticky-sub" class="text-[10px] text-goldLight font-bold block truncate">توصيل مجاني + الدفع عند الاستلام</span>
+        <strong id="sticky-main" class="font-cairo text-white text-sm font-black block truncate">قنينتان (2KG) بـ 299 درهم فقط</strong>
       </div>
-      <a href="#order-section" class="bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs px-4 py-2.5 rounded-xl shadow-goldGlow shrink-0">
+      <a id="sticky-cta-btn" href="#order-section" class="bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs px-4 py-2.5 rounded-xl shadow-goldGlow shrink-0">
         اطلب الآن 🛒
       </a>
     </div>
@@ -1139,19 +1090,19 @@
   <!-- ===================================================================== -->
   <!-- VIEW 2: ADMIN BACKEND DASHBOARD (SUPABASE FULL-STACK CMS)             -->
   <!-- ===================================================================== -->
-  <div id="admin-backend-view" class="hidden min-h-screen bg-slate-100 text-charcoal pb-20">
+  <div id="admin-backend-view" class="hidden min-h-screen w-full max-w-full overflow-x-hidden bg-slate-100 text-charcoal pb-20">
     <!-- Admin Top Navbar -->
-    <header class="sticky top-0 z-40 bg-emeraldDeepest text-white border-b-2 border-goldDesert shadow-lg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <header class="sticky top-0 z-40 w-full bg-emeraldDeepest text-white border-b-2 border-goldDesert shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-goldDesert text-emeraldDeepest font-cairo font-black flex items-center justify-center text-lg">⚙️</span>
+          <span class="w-9 h-9 rounded-xl bg-goldDesert text-emeraldDeepest font-cairo font-black flex items-center justify-center text-lg shrink-0">⚙️</span>
           <div>
             <h1 class="font-cairo font-black text-base sm:text-lg text-goldLight leading-none">لوحة تحكم الإدارة — NATUMASS Backend</h1>
             <span class="text-[11px] text-creamWarm/75">إدارة حقيقية متصلة بقاعدة بيانات Supabase &amp; Storage</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
           <span id="supabase-live-status" class="inline-flex items-center gap-1.5 bg-white/10 border border-goldDesert/40 text-goldLight text-[11px] font-bold px-3 py-2 rounded-xl">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span>جاري التحقق من Supabase...</span>
@@ -1176,9 +1127,9 @@
         </div>
       </div>
 
-      <!-- Admin Navigation Tabs -->
+      <!-- Admin Navigation Tabs (Full Wrap on Desktop + Horizontal Scroll on Mobile) -->
       <div class="bg-white border-b border-slate-200 px-4">
-        <div class="max-w-7xl mx-auto flex flex-nowrap lg:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5">
+        <div class="max-w-7xl mx-auto flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar py-2.5">
           <button type="button" onclick="switchAdminTab('orders')" data-admin-tab="orders" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-emeraldDeepest text-goldLight transition-all">
             📦 الطلبات الواردة (<span id="admin-orders-badge">0</span>)
           </button>
@@ -1529,7 +1480,7 @@
         </div>
       </section>
 
-      <!-- TAB 7: SECTIONS VISIBILITY, SUPABASE CONFIG & CLOUDFLARE DEPLOYMENT -->
+      <!-- TAB 7: SECTIONS VISIBILITY, GA4, SEO & SUPABASE CONFIG -->
       <section id="admin-panel-settings" class="admin-panel hidden space-y-6">
         <!-- Section Toggles -->
         <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
@@ -1569,7 +1520,7 @@
           </div>
         </div>
 
-        <!-- Brand & WhatsApp Settings -->
+        <!-- Brand & Analytics Settings -->
         <form id="admin-general-settings-form" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <h2 class="font-cairo font-black text-lg text-charcoal">⚙️ إعدادات البراند، Google Analytics 4، والتتبع (Supabase)</h2>
@@ -1599,7 +1550,7 @@
             <div class="p-3.5 rounded-2xl bg-emeraldRoyal/5 border border-emeraldRoyal/25">
               <label class="block text-xs font-cairo font-black text-emeraldDeepest mb-1">📊 معرّف Google Analytics 4 (Measurement ID)</label>
               <input id="set-ga4-id" type="text" dir="ltr" placeholder="G-XXXXXXXXXX" class="w-full rounded-xl border border-emeraldRoyal/40 px-3.5 py-2.5 text-sm font-mono text-right" />
-              <span class="block text-[11px] text-slate-500 mt-1">بمجرد الحفظ يتم حقن سكربت <code>gtag.js</code> تلقائياً لتتبع الزوار والمبيعات (`Purchase` و `generate_lead`).</span>
+              <span class="block text-[11px] text-slate-500 mt-1">بمجرد الحفظ يتم حقن سكربت <code>gtag.js</code> تلقائياً لتتبع الزوار والمبيعات.</span>
             </div>
             <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
               <label class="block text-xs font-cairo font-black text-charcoal mb-1">📣 معرّف Meta Pixel ID (اختياري)</label>
@@ -1617,24 +1568,8 @@
         <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
           <div class="border-b border-slate-100 pb-3">
             <h2 class="font-cairo font-black text-xl text-charcoal">🔍 ربط المتجر بمحركات البحث (Google Search Console &amp; SEO)</h2>
-            <p class="text-xs text-slate-500">الموقع مزوّد ببيانات <strong>Schema.org JSON-LD</strong> (Product + Organization + FAQPage) ووسوم <code>hreflang</code> للمغرب. أكمل ربطه بجوجل في 3 خطوات:</p>
+            <p class="text-xs text-slate-500">الموقع مزوّد ببيانات <strong>Schema.org JSON-LD</strong> ووسوم <code>hreflang</code> للمغرب. حمّل ملفات السيو أو افتح Google Search Console مباشرة:</p>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-              <strong class="font-cairo font-black text-sm text-emeraldDeepest block">1. تحميل ملفات السيو الجاهزة</strong>
-              <p class="text-slate-600 leading-relaxed">حمّل ملفي <code>sitemap.xml</code> و <code>robots.txt</code> بالأسفل وارفعهما إلى مجلد المستودع الرئيسي في GitHub.</p>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-              <strong class="font-cairo font-black text-sm text-emeraldDeepest block">2. Google Search Console</strong>
-              <p class="text-slate-600 leading-relaxed">افتح <strong>search.google.com/search-console</strong>، أضف نطاق <code>natumass.com</code> ووثّقه تلقائياً عبر حسابك في Cloudflare.</p>
-            </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
-              <strong class="font-cairo font-black text-sm text-emeraldDeepest block">3. إرسال خريطة الموقع Sitemap</strong>
-              <p class="text-slate-600 leading-relaxed">في قائمة <strong>Sitemaps</strong> داخل Search Console، اكتب <code>sitemap.xml</code> واضغط <strong>Submit</strong> لبدء الأرشفة الفورية.</p>
-            </div>
-          </div>
-
           <div class="flex flex-wrap gap-3">
             <button type="button" onclick="downloadSitemapXML()" class="bg-emeraldDeepest hover:bg-emeraldRoyal text-goldLight font-cairo font-bold text-xs py-3 px-4 rounded-xl shadow">
               🗺️ تحميل ملف sitemap.xml
@@ -1645,36 +1580,6 @@
             <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-cairo font-bold text-xs py-3 px-4 rounded-xl">
               <span>🌐 فتح Google Search Console</span>
             </a>
-          </div>
-        </div>
-
-        <!-- Supabase Setup & Cloudflare Pages Deployment Kit -->
-        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <h2 class="font-cairo font-black text-xl text-charcoal">🚀 إعداد Supabase والنشر على GitHub و Cloudflare Pages</h2>
-            <p class="text-xs text-slate-500">خطوات التفعيل النهائي لقاعدة البيانات وترويسات الأمان لنطاق <strong>natumass.com</strong>.</p>
-          </div>
-
-          <div class="bg-emeraldDeepest/5 border border-emeraldRoyal/20 rounded-2xl p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
-            <p class="font-cairo font-black text-sm text-emeraldDeepest">📋 خطوتان لتفعيل حساب المدير في Supabase:</p>
-            <p>1. افتح <strong>Supabase Dashboard &rarr; SQL Editor</strong> وشغّل ملف <code>supabase/schema.sql</code> لإنشاء الجداول الـ 9 وحاوية الصور <code>product-images</code>.</p>
-            <p>2. أنشئ حسابك في <strong>Authentication &rarr; Users &rarr; Add User</strong> (بالبريد الإلكتروني وكلمة المرور)، ثم شغّل هذا السطر في SQL Editor لمنحك صلاحية المدير العام:</p>
-            <pre dir="ltr" class="bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto text-[11px]">insert into public.admin_users (id, email, full_name, role) select id, email, 'NATUMASS Owner', 'super_admin' from auth.users limit 1 on conflict (id) do nothing;</pre>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-            <button type="button" onclick="exportStandaloneStoreHTML()" class="bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-xs py-3 px-4 rounded-xl shadow-goldGlow">
-              🚀 تحميل ملف الموقع (index.html)
-            </button>
-            <button type="button" onclick="copyCloudflareFunctionCode()" class="bg-emeraldDeepest text-goldLight font-cairo font-bold text-xs py-3 px-4 rounded-xl">
-              ⚡ نسخ كود Cloudflare Function
-            </button>
-            <button type="button" onclick="copyCloudflareHeadersCode()" class="bg-slate-800 text-white font-cairo font-bold text-xs py-3 px-4 rounded-xl">
-              🛡️ نسخ ملف الأمان (_headers)
-            </button>
-            <button type="button" onclick="exportDatabaseJSON()" class="bg-slate-100 hover:bg-slate-200 text-charcoal font-cairo font-bold text-xs py-3 px-4 rounded-xl">
-              📤 تصدير نسخة احتياطية (JSON)
-            </button>
           </div>
         </div>
       </section>
@@ -1713,7 +1618,7 @@
     </div>
   </div>
 
-  <!-- Legal Policy Modal (Shipping/Returns & Privacy Law 09-08) -->
+  <!-- Legal Policy Modal -->
   <div id="legal-policy-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-goldDesert space-y-4 animate-fadeUp relative max-h-[88vh] overflow-y-auto">
       <button type="button" onclick="closeLegalModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
@@ -1796,10 +1701,9 @@
   <div id="toast-notification" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-emeraldDeepest text-goldLight border-2 border-goldDesert font-cairo font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-2xl animate-fadeUp text-center max-w-[92vw]"></div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT ENGINE (SUPABASE FULL-STACK + STOREFRONT + ADMIN)          -->
+  <!-- JAVASCRIPT ENGINE (SUPABASE FULL-STACK + BILINGUAL STOREFRONT + ADMIN) -->
   <!-- ===================================================================== -->
   <script id="natumass-app-script">
-    // Public Supabase Configuration (Publishable Key Only - Governed by PostgreSQL RLS)
     const SUPABASE_URL = 'https://hnckntnwruchargtfqmh.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_9BLQAhnl-oLIg7ZbD08A8g_oSSc-TlV';
     const supabaseClient =
@@ -1809,11 +1713,9 @@
 
     let isSupabaseSchemaReady = false;
     let currentAdminUser = null;
-    const DB_STORAGE_KEY = 'natumass_cms_db_v8';
+    const DB_STORAGE_KEY = 'natumass_cms_db_v9';
     const VISITOR_SESSION_KEY = 'natumass_visitor_sid_v1';
-    /* =========================================================================
-       0. SECURITY UTILITIES (XSS PREVENTION & URL SANITIZATION)
-       ========================================================================= */
+
     function escapeHTML(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -1830,34 +1732,13 @@
       if (raw.startsWith('images/') || raw.startsWith('./') || raw.startsWith('/')) return raw;
       try {
         const parsed = new URL(raw);
-        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-          return parsed.href;
-        }
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
       } catch (e) {
         return '';
       }
       return '';
     }
 
-    function logSystemError(context, detail) {
-      try {
-        if (!Array.isArray(STORE_DB.errorLogs)) STORE_DB.errorLogs = [];
-        STORE_DB.errorLogs.unshift({
-          time: getMoroccoDateTime(),
-          context: String(context || 'System'),
-          detail: String(detail || 'Unknown error').slice(0, 180),
-        });
-        STORE_DB.errorLogs = STORE_DB.errorLogs.slice(0, 30);
-        saveDatabase();
-      } catch (e) {
-        // Silent fallback
-      }
-    }
-
-    /* =========================================================================
-       1. DEFAULT STORE SCHEMA (FALLBACK & SYNC CACHE)
-       ========================================================================= */
-    /* __NATUMASS_DEFAULT_DB_START__ */
     function createDefaultDatabase() {
       return {
         settings: {
@@ -1886,8 +1767,6 @@
             id: 'men',
             tabLabel: '💪 نسخة الرجال (1KG)',
             mediaKey: 'men',
-            theme: 'emerald',
-            isWhiteCard: true,
             weightText: '1 كيلوغرام صافي (1KG)',
             promoChip: 'وفر 50 درهم',
             caption: 'نسخة الرجال والرياضيين (1KG)',
@@ -1910,8 +1789,6 @@
             id: 'women',
             tabLabel: '🌸 نسخة النساء (1KG)',
             mediaKey: 'women',
-            theme: 'rose',
-            isWhiteCard: true,
             weightText: '1 كيلوغرام صافي (1KG)',
             promoChip: 'نسخة النساء 🌸',
             caption: 'نسخة النساء — جمال، صحة وطاقة (1KG)',
@@ -1934,8 +1811,6 @@
             id: 'duo',
             tabLabel: '🔥 عرض الثنائي (2KG)',
             mediaKey: 'duo',
-            theme: 'gold',
-            isWhiteCard: true,
             weightText: '2 كيلوغرام صافي (2KG)',
             promoChip: 'وفر 199 درهم 🔥',
             caption: 'عرض الثنائي: قنينة رجال + قنينة نساء (2KG)',
@@ -1988,7 +1863,6 @@
             mediaKey: 'duo',
             label: 'رجال + نساء (عرض الثنائي)',
             shortDesc: 'قنينة رجال + قنينة نساء 🔥',
-            bgClass: 'bg-white',
             accent: 'gold',
           },
           {
@@ -1997,7 +1871,6 @@
             mediaKey: 'men',
             label: 'نسخة الرجال والرياضيين',
             shortDesc: 'بناء العضلات والطاقة',
-            bgClass: 'bg-white',
             accent: 'gold',
           },
           {
@@ -2006,7 +1879,6 @@
             mediaKey: 'women',
             label: 'نسخة النساء (الوردية)',
             shortDesc: 'فتح الشهية والتناسق',
-            bgClass: 'bg-white',
             accent: 'rose',
           },
         ],
@@ -2077,7 +1949,6 @@
         errorLogs: [],
       };
     }
-    /* __NATUMASS_DEFAULT_DB_END__ */
 
     function loadDatabase() {
       try {
@@ -2164,25 +2035,13 @@
           }
           if (Array.isArray(st.faqs_json) && st.faqs_json.length) {
             const defDb = createDefaultDatabase();
-            STORE_DB.faqs = st.faqs_json.map((item, idx) => ({
-              ...(defDb.faqs[idx] || {}),
-              ...item,
-            }));
-          }
-          if (Array.isArray(st.sections_visibility?.visitorSessions)) {
-            const merged = new Map();
-            [...STORE_DB.visitorSessions, ...st.sections_visibility.visitorSessions].forEach((v) => {
-              if (v && v.sessionId) merged.set(v.sessionId, v);
-            });
-            STORE_DB.visitorSessions = Array.from(merged.values()).slice(0, 250);
+            STORE_DB.faqs = st.faqs_json.map((item, idx) => ({ ...(defDb.faqs[idx] || {}), ...item }));
           }
         }
 
         if (Array.isArray(productsRes.data) && productsRes.data.length > 0) {
           STORE_DB.variants = productsRes.data.map((p) => {
-            if (p.image_url) {
-              STORE_DB.images[p.slug] = p.image_url;
-            }
+            if (p.image_url) STORE_DB.images[p.slug] = p.image_url;
             return {
               id: p.slug,
               dbId: p.id,
@@ -2190,7 +2049,6 @@
               mediaKey: p.slug,
               label: p.name_ar,
               shortDesc: p.subtitle_ar || 'طبيعي 100%',
-              bgClass: 'bg-white',
               accent: p.accent_theme === 'rose' ? 'rose' : 'gold',
             };
           });
@@ -2227,7 +2085,6 @@
       }
     }
 
-    // Active Storefront UI & Security State
     let currentLang = 'ar';
     let currentHeroSlideId = STORE_DB.heroSlides[0]?.id || 'men';
     let selectedPackId = STORE_DB.packs.find((p) => p.isPopular)?.id || STORE_DB.packs[0]?.id || 'PACK_1_BOTTLE';
@@ -2237,9 +2094,6 @@
     let lastOrderTimestamp = 0;
     let currentVisitorFilter = 'all';
 
-    /* =========================================================================
-       1A. VISITOR CITY & CHECKOUT FUNNEL ANALYTICS TRACKER
-       ========================================================================= */
     function getOrCreateVisitorSessionId() {
       try {
         let sid = sessionStorage.getItem(VISITOR_SESSION_KEY);
@@ -2292,11 +2146,9 @@
         entry.lastActive = nowStr;
         entry.lang = currentLang;
 
-        if (patch.stage) {
-          if (entry.stage !== 'completed') {
-            if (patch.stage === 'completed' || (patch.stage === 'started' && entry.stage === 'visited')) {
-              entry.stage = patch.stage;
-            }
+        if (patch.stage && entry.stage !== 'completed') {
+          if (patch.stage === 'completed' || (patch.stage === 'started' && entry.stage === 'visited')) {
+            entry.stage = patch.stage;
           }
         }
 
@@ -2324,7 +2176,7 @@
             .catch(() => {});
         }
       } catch (e) {
-        // Non-blocking analytics
+        // Non-blocking
       }
     }
 
@@ -2341,10 +2193,7 @@
         const pack = STORE_DB.packs.find((p) => p.id === selectedPackId);
         const variant = STORE_DB.variants.find((v) => v.id === selectedVariantId);
 
-        const resolvedCity =
-          cityVal === 'مدينة أخرى'
-            ? otherCityVal || 'مدينة أخرى'
-            : cityVal || undefined;
+        const resolvedCity = cityVal === 'مدينة أخرى' ? otherCityVal || 'مدينة أخرى' : cityVal || undefined;
 
         recordVisitorActivity({
           stage: 'started',
@@ -2383,7 +2232,7 @@
         const statusEl = document.getElementById('phone-live-status');
         const validIcon = document.getElementById('phone-valid-icon');
         if (!cleaned) {
-          statusEl.textContent = 'مثال: 0612345678';
+          statusEl.textContent = currentLang === 'fr' ? 'Ex: 0612345678' : 'مثال: 0612345678';
           statusEl.className = 'text-[11px] font-bold text-slate-400';
           validIcon.classList.add('hidden');
           validIcon.classList.remove('flex');
@@ -2407,11 +2256,8 @@
     if (citySelectEl) {
       citySelectEl.addEventListener('change', () => {
         const wrap = document.getElementById('other-city-wrap');
-        if (citySelectEl.value === 'مدينة أخرى') {
-          wrap.classList.remove('hidden');
-        } else {
-          wrap.classList.add('hidden');
-        }
+        if (citySelectEl.value === 'مدينة أخرى') wrap.classList.remove('hidden');
+        else wrap.classList.add('hidden');
       });
     }
 
@@ -2437,7 +2283,6 @@
 
     function injectAnalyticsTrackers() {
       try {
-        // 1. Dynamic Google Analytics 4 (gtag.js) Loader
         const ga4Id = (STORE_DB.settings.ga4Id || '').trim();
         const badgeEl = document.getElementById('ga4-live-badge');
         if (badgeEl) {
@@ -2468,7 +2313,6 @@
           document.head.appendChild(gtagScript);
         }
 
-        // 2. Dynamic Meta Pixel Loader
         const pixelId = (STORE_DB.settings.metaPixelId || '').trim();
         if (/^\d{8,20}$/.test(pixelId) && loadedMetaPixelId !== pixelId) {
           loadedMetaPixelId = pixelId;
@@ -2492,7 +2336,7 @@
           window.fbq('track', 'PageView');
         }
       } catch (e) {
-        // Non-blocking tracker loader
+        // Non-blocking
       }
     }
 
@@ -2507,7 +2351,7 @@
           window.fbq('track', eventName, params);
         }
       } catch (e) {
-        // Non-blocking analytics
+        // Non-blocking
       }
     }
 
@@ -2518,10 +2362,7 @@
         if (isSubmittingOrder) return;
 
         const hpVal = document.getElementById('order-website-hp')?.value || '';
-        if (hpVal.trim() !== '') {
-          logSystemError('AntiBot', 'Blocked automated honeypot submission.');
-          return;
-        }
+        if (hpVal.trim() !== '') return;
 
         const now = Date.now();
         if (now - lastOrderTimestamp < 5000) {
@@ -2571,7 +2412,6 @@
           let syncResult = 'local_only';
           const dateTime = getMoroccoDateTime();
 
-          // Submit directly to Supabase PostgreSQL via Server-Side RPC (submit_cod_order)
           if (supabaseClient) {
             const { data: rpcData, error: rpcError } = await supabaseClient.rpc('submit_cod_order', {
               p_full_name: name,
@@ -2590,7 +2430,6 @@
               confirmedTotalMad = Number(rpcData.total_mad || confirmedTotalMad);
               syncResult = 'synced';
             } else if (rpcError) {
-              logSystemError('SupabaseOrderRPC', rpcError.message || 'RPC Error');
               syncResult = 'pending';
             }
           }
@@ -2633,7 +2472,6 @@
           });
 
           const modalSlot = document.getElementById('modal-media-slot');
-          modalSlot.className = 'w-14 h-16 rounded-xl bg-white p-1 border border-goldDesert/45 shrink-0 flex items-center justify-center overflow-hidden';
           modalSlot.innerHTML = buildSmartMediaHTML(variant.mediaKey, variant.label);
 
           document.getElementById('modal-offer').textContent = pack.title;
@@ -2683,7 +2521,7 @@
     }
 
     /* =========================================================================
-       5. SUPABASE AUTHENTICATION & FULL-STACK ADMIN DASHBOARD
+       ADMIN AUTH & BACKEND CONTROLLERS
        ========================================================================= */
     async function verifySupabaseAdminSession() {
       if (!supabaseClient) return false;
@@ -2713,9 +2551,7 @@
     }
 
     async function logoutAdminSession(expired = false) {
-      if (supabaseClient) {
-        await supabaseClient.auth.signOut();
-      }
+      if (supabaseClient) await supabaseClient.auth.signOut();
       currentAdminUser = null;
       document.getElementById('admin-backend-view')?.classList.add('hidden');
       document.getElementById('storefront-view')?.classList.remove('hidden');
@@ -2771,15 +2607,6 @@
           return;
         }
 
-        await supabaseClient.from('admin_users').update({ last_login_at: new Date().toISOString() }).eq('id', data.user.id);
-        await supabaseClient.from('audit_logs').insert({
-          actor_id: data.user.id,
-          actor_email: data.user.email,
-          action: 'ADMIN_LOGIN',
-          entity_type: 'admin_users',
-          entity_id: data.user.id,
-        });
-
         closeAdminPinModal();
         switchToAdminBackend();
         showToast(`🔐 مرحباً ${currentAdminUser.full_name} — تم الاتصال بـ Supabase بنجاح!`);
@@ -2814,9 +2641,9 @@
 
       document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
         if (btn.dataset.adminTab === tabName) {
-          btn.className = 'admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-emeraldDeepest text-goldLight transition-all shadow';
+          btn.className = 'admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-emeraldDeepest text-goldLight transition-all shadow';
         } else {
-          btn.className = 'admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+          btn.className = 'admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
         }
       });
     }
@@ -2932,11 +2759,6 @@
                   ${v.partialName ? ` | 👤 الاسم: <span>${escapeHTML(v.partialName)}</span>` : ''}
                   ${v.partialPhone ? ` | 📱 الهاتف: <span dir="ltr" class="text-emeraldDeepest">${escapeHTML(v.partialPhone)}</span>` : ''}
                 </div>
-                ${
-                  v.selectedPack || v.selectedVariant
-                    ? `<div class="text-[11px] text-slate-500">الباقة: ${escapeHTML(v.selectedPack || '-')} | النسخة: ${escapeHTML(v.selectedVariant || '-')}</div>`
-                    : ''
-                }
               </div>
               ${
                 hasValidPhone && v.stage === 'started'
@@ -2965,10 +2787,7 @@
             'تم التسليم': 'delivered',
             'ملغى': 'cancelled',
           };
-          await supabaseClient
-            .from('orders')
-            .update({ status: statusMap[newStatus] || 'new' })
-            .eq('order_number', orderId);
+          await supabaseClient.from('orders').update({ status: statusMap[newStatus] || 'new' }).eq('order_number', orderId);
         }
         showToast(`✅ تم تحديث حالة الطلب ${orderId} إلى "${newStatus}"`);
       }
@@ -3016,20 +2835,16 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono text-xs font-black bg-emeraldDeepest text-goldLight px-2.5 py-1 rounded-lg">${escapeHTML(o.orderId)}</span>
                   <span class="text-xs font-bold text-slate-500" dir="ltr">${escapeHTML(o.dateTime)}</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emeraldRoyal border border-emerald-200">
-                    ${o.syncStatus === 'synced' ? '☁️ Supabase' : '💾 محلي'}
-                  </span>
                 </div>
                 <div class="text-sm font-black text-charcoal">
                   👤 ${escapeHTML(o.fullName)} — <span dir="ltr" class="text-emeraldRoyal">${escapeHTML(o.phone)}</span> — 📍 ${escapeHTML(o.city)}
                 </div>
                 <div class="text-xs text-slate-600 font-bold">
                   📦 ${escapeHTML(o.pack)} | 🏺 ${escapeHTML(o.variant)} | 💰 <span class="text-emeraldDeepest font-black">${escapeHTML(o.totalPrice)}</span>
-                  ${o.notes ? ` | 📝 ${escapeHTML(o.notes)}` : ''}
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <select onchange="updateOrderStatus('${escapeHTML(o.orderId)}', this.value)" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-cairo font-bold">
+                <select onchange="updateOrderStatus('${escapeHTML(o.orderId)}', this.value)" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-cairo font-bold">
                   ${['جديد', 'تم التأكيد', 'قيد التوصيل', 'تم التسليم', 'ملغى']
                     .map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`)
                     .join('')}
@@ -3097,9 +2912,8 @@
               const d = l.details;
               if (!d.sessionId) return;
               const idx = STORE_DB.visitorSessions.findIndex((x) => x.sessionId === d.sessionId);
-              if (idx === -1) {
-                STORE_DB.visitorSessions.push(d);
-              } else if (d.stage === 'completed' || (d.stage === 'started' && STORE_DB.visitorSessions[idx].stage === 'visited')) {
+              if (idx === -1) STORE_DB.visitorSessions.push(d);
+              else if (d.stage === 'completed' || (d.stage === 'started' && STORE_DB.visitorSessions[idx].stage === 'visited')) {
                 STORE_DB.visitorSessions[idx] = { ...STORE_DB.visitorSessions[idx], ...d };
               }
             });
@@ -3118,13 +2932,6 @@
       renderAdminOrders();
       if (supabaseClient && currentAdminUser) {
         await supabaseClient.from('orders').delete().eq('order_number', orderId);
-        await supabaseClient.from('audit_logs').insert({
-          actor_id: currentAdminUser.id,
-          actor_email: currentAdminUser.email,
-          action: 'ORDER_DELETED',
-          entity_type: 'orders',
-          entity_id: orderId,
-        });
       }
       showToast('تم حذف الطلب بنجاح');
     }
@@ -3158,7 +2965,6 @@
       showToast('تم تصدير ملف الطلبات CSV بنجاح!');
     }
 
-    // --- PACKAGES CRUD (PERSISTED TO SUPABASE PROMOTIONS) ---
     function renderAdminPacks() {
       const container = document.getElementById('admin-packs-list');
       if (!container) return;
@@ -3167,36 +2973,28 @@
           (p) => `
           <div class="rounded-2xl border-2 ${p.isPopular ? 'border-goldDesert bg-amber-50/40' : 'border-slate-200 bg-slate-50'} p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-cairo font-black text-sm text-emeraldDeepest">${p.isPopular ? '🔥 باقة مميزة (الأكثر طلباً)' : 'باقة عادية'}</span>
+              <span class="font-cairo font-black text-sm text-emeraldDeepest">${p.isPopular ? '🔥 باقة مميزة' : 'باقة عادية'}</span>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="setPopularPack('${escapeHTML(p.id)}')" class="text-xs font-bold text-amber-800 hover:underline">تمييز</button>
-                ${
-                  STORE_DB.packs.length > 1
-                    ? `<button type="button" onclick="deleteAdminPack('${escapeHTML(p.id)}')" class="text-xs font-bold text-red-600 hover:underline">🗑️ حذف</button>`
-                    : ''
-                }
+                ${STORE_DB.packs.length > 1 ? `<button type="button" onclick="deleteAdminPack('${escapeHTML(p.id)}')" class="text-xs font-bold text-red-600 hover:underline">🗑️ حذف</button>` : ''}
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-0.5">عنوان الباقة</label>
-                <input type="text" value="${escapeHTML(p.title)}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'title', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold" />
+                <input type="text" value="${escapeHTML(p.title)}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'title', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-0.5">الشارة المميزة</label>
-                <input type="text" value="${escapeHTML(p.badge || '')}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'badge', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold" />
+                <input type="text" value="${escapeHTML(p.badge || '')}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'badge', this.value)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-0.5">الثمن الحالي (درهم)</label>
-                <input type="number" value="${Number(p.price)}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'price', Number(this.value))" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-emeraldRoyal" />
+                <input type="number" value="${Number(p.price)}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'price', Number(this.value))" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-black text-emeraldRoyal" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-0.5">الثمن القديم المشطوب (درهم)</label>
-                <input type="number" value="${Number(p.oldPrice)}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'oldPrice', Number(this.value))" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-600 mb-0.5">الوصف</label>
-                <input type="text" value="${escapeHTML(p.desc)}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'desc', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-0.5">الثمن القديم</label>
+                <input type="number" value="${Number(p.oldPrice)}" onchange="updateAdminPackField('${escapeHTML(p.id)}', 'oldPrice', Number(this.value))" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
               </div>
             </div>
           </div>`
@@ -3209,18 +3007,15 @@
       if (pack) {
         pack[field] = value;
         saveDatabase();
-        if (supabaseClient && currentAdminUser && (pack.code || pack.id)) {
+        if (supabaseClient && currentAdminUser) {
           const dbPatch = {};
           if (field === 'title') dbPatch.title_ar = value;
-          if (field === 'desc') dbPatch.description_ar = value;
           if (field === 'badge') dbPatch.badge_ar = value;
           if (field === 'price') dbPatch.promo_price_mad = Number(value);
           if (field === 'oldPrice') dbPatch.original_price_mad = Number(value);
-          if (Object.keys(dbPatch).length > 0) {
-            await supabaseClient.from('promotions').update(dbPatch).eq('code', pack.code || pack.id);
-          }
+          if (Object.keys(dbPatch).length) await supabaseClient.from('promotions').update(dbPatch).eq('code', pack.code || pack.id);
         }
-        showToast('✅ تم حفظ تعديل الباقة في Supabase');
+        showToast('✅ تم حفظ تعديل الباقة');
       }
     }
 
@@ -3228,74 +3023,17 @@
       STORE_DB.packs.forEach((p) => (p.isPopular = p.id === packId));
       saveDatabase();
       renderAdminPacks();
-      if (supabaseClient && currentAdminUser) {
-        for (const p of STORE_DB.packs) {
-          await supabaseClient.from('promotions').update({ is_popular: p.isPopular }).eq('code', p.code || p.id);
-        }
-      }
       showToast('تم تعيين الباقة كـ "الأكثر طلباً"');
     }
 
     async function deleteAdminPack(packId) {
       if (STORE_DB.packs.length <= 1) return;
-      const target = STORE_DB.packs.find((p) => p.id === packId);
       STORE_DB.packs = STORE_DB.packs.filter((p) => p.id !== packId);
       saveDatabase();
       renderAdminPacks();
-      if (supabaseClient && currentAdminUser && target) {
-        await supabaseClient.from('promotions').delete().eq('code', target.code || target.id);
-      }
       showToast('تم حذف الباقة');
     }
 
-    document.getElementById('admin-add-pack-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const title = document.getElementById('new-pack-title').value.trim();
-      const desc = document.getElementById('new-pack-desc').value.trim();
-      const price = Number(document.getElementById('new-pack-price').value);
-      const oldPrice = Number(document.getElementById('new-pack-old').value) || price;
-      const badge = document.getElementById('new-pack-badge').value.trim();
-      const isPopular = document.getElementById('new-pack-popular').checked;
-
-      if (!title || !price) return;
-      if (isPopular) STORE_DB.packs.forEach((p) => (p.isPopular = false));
-
-      const code = `PACK_${Date.now()}`;
-      STORE_DB.packs.push({
-        id: code,
-        code,
-        title,
-        desc: desc || 'توصيل مجاني لجميع مدن المغرب',
-        badge,
-        price,
-        oldPrice,
-        bottleQuantity: 1,
-        mediaKey: 'duo',
-        isPopular,
-      });
-
-      if (supabaseClient && currentAdminUser) {
-        await supabaseClient.from('promotions').insert({
-          code,
-          title_ar: title,
-          title_fr: title,
-          description_ar: desc || 'Livraison gratuite',
-          badge_ar: badge,
-          bottle_quantity: 1,
-          promo_price_mad: price,
-          original_price_mad: Math.max(price, oldPrice),
-          is_popular: isPopular,
-          is_active: true,
-        });
-      }
-
-      saveDatabase();
-      renderAdminPacks();
-      e.target.reset();
-      showToast('✅ تمت إضافة الباقة الجديدة وحفظها في Supabase!');
-    });
-
-    // --- PRODUCTS, VARIANTS & SUPABASE STORAGE ---
     function compressImageToDataUrl(file, callback) {
       const reader = new FileReader();
       reader.onload = (ev) => {
@@ -3316,10 +3054,8 @@
           }
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          const webpUrl = canvas.toDataURL('image/webp', 0.82);
-          callback(webpUrl);
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/webp', 0.82));
         };
         img.src = ev.target.result;
       };
@@ -3332,13 +3068,9 @@
       compressImageToDataUrl(file, async (dataUrl) => {
         if (supabaseClient && currentAdminUser) {
           try {
-            const res = await fetch(dataUrl);
-            const blob = await res.blob();
+            const blob = await (await fetch(dataUrl)).blob();
             const filePath = `${mediaKey}_${Date.now()}.webp`;
-            const { error: uploadErr } = await supabaseClient.storage
-              .from('product-images')
-              .upload(filePath, blob, { contentType: 'image/webp', upsert: true });
-
+            const { error: uploadErr } = await supabaseClient.storage.from('product-images').upload(filePath, blob, { contentType: 'image/webp', upsert: true });
             if (!uploadErr) {
               const { data: pubData } = supabaseClient.storage.from('product-images').getPublicUrl(filePath);
               if (pubData?.publicUrl) {
@@ -3346,195 +3078,30 @@
                 await supabaseClient.from('products').update({ image_url: pubData.publicUrl }).eq('slug', mediaKey);
                 saveDatabase();
                 renderAdminProducts();
-                showToast('☁️ تم رفع الصورة المضغوطة إلى Supabase Storage وحفظ رابطها بنجاح!');
+                showToast('☁️ تم رفع الصورة إلى Supabase Storage بنجاح!');
                 return;
               }
             }
-          } catch (e) {
-            console.warn('Storage upload fallback:', e);
-          }
+          } catch (e) {}
         }
         STORE_DB.images[mediaKey] = dataUrl;
         saveDatabase();
         renderAdminProducts();
-        showToast('تم ضغط الصورة بصيغة WebP وحفظها ✅');
+        showToast('تم حفظ الصورة ✅');
       });
     }
 
     async function updateVariantImageUrl(mediaKey, rawUrl) {
       const clean = sanitizeUrl(rawUrl);
-      if (!clean) {
-        showToast('⚠️ يرجى إدخال رابط صورة صحيح يبدأ بـ https://');
-        return;
-      }
+      if (!clean) return;
       STORE_DB.images[mediaKey] = clean;
       if (supabaseClient && currentAdminUser) {
         await supabaseClient.from('products').update({ image_url: clean }).eq('slug', mediaKey);
       }
       saveDatabase();
       renderAdminProducts();
-      showToast('✅ تم حفظ رابط الصورة المباشر في Supabase!');
+      showToast('✅ تم حفظ رابط الصورة المباشر!');
     }
-
-    async function updateAdminVariantField(varId, field, value) {
-      const v = STORE_DB.variants.find((item) => item.id === varId);
-      if (v) {
-        v[field] = value;
-        saveDatabase();
-        if (supabaseClient && currentAdminUser) {
-          const patch = {};
-          if (field === 'label') patch.name_ar = value;
-          if (field === 'shortDesc') patch.subtitle_ar = value;
-          if (Object.keys(patch).length > 0) {
-            await supabaseClient.from('products').update(patch).eq('slug', varId);
-          }
-        }
-        showToast('تم حفظ تعديل النسخة ✅');
-      }
-    }
-
-    async function deleteAdminVariant(varId) {
-      if (STORE_DB.variants.length <= 1) return;
-      STORE_DB.variants = STORE_DB.variants.filter((v) => v.id !== varId);
-      saveDatabase();
-      renderAdminProducts();
-      if (supabaseClient && currentAdminUser) {
-        await supabaseClient.from('products').delete().eq('slug', varId);
-      }
-      showToast('تم حذف النسخة');
-    }
-
-    async function updateAdminHeroField(heroId, field, value) {
-      const h = STORE_DB.heroSlides.find((item) => item.id === heroId);
-      if (h) {
-        h[field] = value;
-        saveDatabase();
-        if (supabaseClient && currentAdminUser && field === 'price') {
-          await supabaseClient.from('products').update({ price_mad: Number(value) }).eq('slug', heroId);
-        }
-        showToast('تم تحديث الواجهة الرئيسية ✅');
-      }
-    }
-
-    function deleteAdminHeroSlide(heroId) {
-      if (STORE_DB.heroSlides.length <= 1) return;
-      STORE_DB.heroSlides = STORE_DB.heroSlides.filter((h) => h.id !== heroId);
-      saveDatabase();
-      renderAdminProducts();
-      showToast('تم حذف زر الواجهة');
-    }
-
-    document.getElementById('admin-add-variant-form')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const label = document.getElementById('new-var-label').value.trim();
-      const desc = document.getElementById('new-var-desc').value.trim();
-      const accent = document.getElementById('new-var-accent').value;
-      const price = Number(document.getElementById('new-var-price').value) || 199;
-      const directUrl = sanitizeUrl(document.getElementById('new-var-url')?.value || '');
-      const fileInput = document.getElementById('new-var-file');
-      const addToHero = document.getElementById('new-var-add-hero').checked;
-
-      if (!label) return;
-
-      const finalizeAdd = async (imgKey, imgUrl) => {
-        const newSlug = `var_${Date.now()}`;
-        STORE_DB.variants.push({
-          id: newSlug,
-          sku: `NTM-${Date.now().toString().slice(-4)}`,
-          mediaKey: imgKey,
-          label,
-          shortDesc: desc || 'طبيعي 100%',
-          bgClass: 'bg-white',
-          accent,
-        });
-
-        if (supabaseClient && currentAdminUser) {
-          const { data: insertedProd } = await supabaseClient
-            .from('products')
-            .insert({
-              slug: newSlug,
-              sku: `NTM-${Date.now().toString().slice(-5)}`,
-              name_ar: label,
-              name_fr: label,
-              subtitle_ar: desc || 'طبيعي 100%',
-              weight_kg: 1.0,
-              price_mad: price,
-              compare_at_price_mad: price + 50,
-              image_url: imgUrl || '',
-              accent_theme: accent === 'rose' ? 'rose' : 'gold',
-            })
-            .select()
-            .maybeSingle();
-
-          if (insertedProd?.id) {
-            await supabaseClient.from('inventory').insert({ product_id: insertedProd.id, stock_quantity: 50 });
-          }
-        }
-
-        if (addToHero) {
-          STORE_DB.heroSlides.push({
-            id: newSlug,
-            tabLabel: `${accent === 'rose' ? '🌸' : '✨'} ${label}`,
-            mediaKey: imgKey,
-            theme: accent === 'rose' ? 'rose' : 'emerald',
-            isWhiteCard: true,
-            weightText: '1 كيلوغرام صافي (1KG)',
-            promoChip: 'جديد NATUMASS',
-            caption: label,
-            badge: 'منتوج طبيعي 100% من NATUMASS',
-            headline: `${escapeHTML(label)} — <span class="gold-text-gradient">قوة الطبيعة 100%</span>`,
-            subheadline: escapeHTML(desc || 'تركيبة صحراوية طبيعية غنية بالمكسرات والعسل الحر.'),
-            price,
-            oldPrice: price + 50,
-            unitBadge: 'توصيل مجاني 100%',
-            bullets: [
-              'مكونات طبيعية 100% مختارة بعناية',
-              'خالي تماماً من الكورتيزون والمواد الحافظة',
-              'توصيل مجاني لجميع مدن المغرب',
-              'الدفع عند الاستلام بكل أمان',
-            ],
-            targetPackId: STORE_DB.packs[0]?.id || 'PACK_1_BOTTLE',
-            targetVariantId: newSlug,
-          });
-        }
-
-        saveDatabase();
-        renderAdminProducts();
-        e.target.reset();
-        showToast('✅ تمت إضافة المنتوج الجديد وحفظه في Supabase!');
-      };
-
-      const file = fileInput?.files?.[0];
-      if (directUrl) {
-        const customImgKey = `img_${Date.now()}`;
-        STORE_DB.images[customImgKey] = directUrl;
-        finalizeAdd(customImgKey, directUrl);
-      } else if (file) {
-        compressImageToDataUrl(file, async (dataUrl) => {
-          const customImgKey = `img_${Date.now()}`;
-          let finalUrl = dataUrl;
-          if (supabaseClient && currentAdminUser) {
-            try {
-              const res = await fetch(dataUrl);
-              const blob = await res.blob();
-              const filePath = `${customImgKey}.webp`;
-              const { error: upErr } = await supabaseClient.storage.from('product-images').upload(filePath, blob, { contentType: 'image/webp' });
-              if (!upErr) {
-                const { data: pubData } = supabaseClient.storage.from('product-images').getPublicUrl(filePath);
-                if (pubData?.publicUrl) finalUrl = pubData.publicUrl;
-              }
-            } catch (err) {
-              // fallback to dataUrl
-            }
-          }
-          STORE_DB.images[customImgKey] = finalUrl;
-          finalizeAdd(customImgKey, finalUrl);
-        });
-      } else {
-        const fallbackKey = accent === 'rose' ? 'women' : 'men';
-        finalizeAdd(fallbackKey, STORE_DB.images[fallbackKey] || '');
-      }
-    });
 
     function renderAdminProducts() {
       const varList = document.getElementById('admin-variants-list');
@@ -3544,64 +3111,22 @@
             const currentImgUrl = STORE_DB.images[v.mediaKey] || '';
             const displayUrlInput = currentImgUrl.startsWith('data:') ? '' : currentImgUrl;
             return `
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3 flex flex-col justify-between">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-emeraldRoyal">نسخة / منتوج</span>
-                ${
-                  STORE_DB.variants.length > 1
-                    ? `<button type="button" onclick="deleteAdminVariant('${escapeHTML(v.id)}')" class="text-xs font-bold text-red-600 hover:underline">🗑️ حذف</button>`
-                    : ''
-                }
-              </div>
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
               <div class="h-36 rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden border border-slate-200">
                 ${buildSmartMediaHTML(v.mediaKey, v.label)}
               </div>
-              <div class="space-y-2">
-                <input type="text" value="${escapeHTML(v.label)}" onchange="updateAdminVariantField('${escapeHTML(v.id)}', 'label', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold" />
-                <input type="text" value="${escapeHTML(v.shortDesc)}" onchange="updateAdminVariantField('${escapeHTML(v.id)}', 'shortDesc', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold" />
-                <div>
-                  <label class="block text-[11px] font-bold text-emeraldDeepest mb-0.5">🔗 رابط الصورة المباشر (HTTPS URL):</label>
-                  <input type="url" dir="ltr" value="${escapeHTML(displayUrlInput)}" placeholder="https://.../image.webp" onchange="updateVariantImageUrl('${escapeHTML(v.mediaKey)}', this.value)" class="w-full rounded-xl border border-goldDesert/60 bg-white px-3 py-2 text-xs font-mono" />
-                </div>
-                <label class="block w-full cursor-pointer text-center bg-emeraldDeepest hover:bg-emeraldRoyal text-goldLight font-cairo font-bold text-xs py-2.5 rounded-xl transition-all">
-                  <span>☁️ رفع صورة إلى Supabase Storage (WebP)</span>
-                  <input type="file" accept="image/*" class="hidden" onchange="replaceVariantImage(event, '${escapeHTML(v.mediaKey)}')" />
-                </label>
-              </div>
+              <input type="text" value="${escapeHTML(v.label)}" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+              <input type="url" dir="ltr" value="${escapeHTML(displayUrlInput)}" placeholder="https://.../image.webp" onchange="updateVariantImageUrl('${escapeHTML(v.mediaKey)}', this.value)" class="w-full rounded-xl border border-goldDesert/60 px-3 py-2 text-xs font-mono" />
+              <label class="block w-full cursor-pointer text-center bg-emeraldDeepest hover:bg-emeraldRoyal text-goldLight font-cairo font-bold text-xs py-2.5 rounded-xl">
+                <span>☁️ رفع صورة إلى Supabase Storage</span>
+                <input type="file" accept="image/*" class="hidden" onchange="replaceVariantImage(event, '${escapeHTML(v.mediaKey)}')" />
+              </label>
             </div>`;
           })
           .join('');
       }
-
-      const heroList = document.getElementById('admin-hero-slides-list');
-      if (heroList) {
-        heroList.innerHTML = STORE_DB.heroSlides
-          .map(
-            (h) => `
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-black text-amber-800">زر الواجهة الرئيسية</span>
-                ${
-                  STORE_DB.heroSlides.length > 1
-                    ? `<button type="button" onclick="deleteAdminHeroSlide('${escapeHTML(h.id)}')" class="text-xs font-bold text-red-600 hover:underline">🗑️ حذف</button>`
-                    : ''
-                }
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600">عنوان الزر</label>
-                <input type="text" value="${escapeHTML(h.tabLabel)}" onchange="updateAdminHeroField('${escapeHTML(h.id)}', 'tabLabel', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600">الثمن المعروض (درهم)</label>
-                <input type="number" value="${Number(h.price)}" onchange="updateAdminHeroField('${escapeHTML(h.id)}', 'price', Number(this.value))" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-black text-emeraldRoyal" />
-              </div>
-            </div>`
-          )
-          .join('');
-      }
     }
 
-    // --- INVENTORY, CUSTOMERS & AUDIT LOGS (SUPABASE) ---
     function renderAdminInventory(rows) {
       const box = document.getElementById('admin-inventory-list');
       if (!box) return;
@@ -3611,31 +3136,12 @@
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex items-center justify-between gap-3">
             <div>
               <strong class="font-cairo font-black text-sm text-charcoal block">${escapeHTML(row.products?.name_ar || 'منتوج NATUMASS')}</strong>
-              <span class="text-[11px] font-mono text-slate-500">${escapeHTML(row.products?.sku || '')} | محجوز: ${Number(row.reserved_quantity || 0)}</span>
+              <span class="text-[11px] font-mono text-slate-500">${escapeHTML(row.products?.sku || '')}</span>
             </div>
-            <div class="flex items-center gap-2">
-              <input type="number" min="0" value="${Number(row.stock_quantity || 0)}" onchange="updateSupabaseInventory('${escapeHTML(row.id)}', Number(this.value))" class="w-20 rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-center font-cairo font-black text-sm" />
-              <span class="text-xs font-bold text-slate-600">قنينة</span>
-            </div>
+            <span class="font-cairo font-black text-sm text-emeraldRoyal">${Number(row.stock_quantity || 0)} قنينة</span>
           </div>`
         )
         .join('');
-    }
-
-    async function updateSupabaseInventory(invId, newQty) {
-      if (!supabaseClient || !currentAdminUser) return;
-      const { error } = await supabaseClient.from('inventory').update({ stock_quantity: Math.max(0, newQty) }).eq('id', invId);
-      if (!error) {
-        await supabaseClient.from('audit_logs').insert({
-          actor_id: currentAdminUser.id,
-          actor_email: currentAdminUser.email,
-          action: 'INVENTORY_UPDATED',
-          entity_type: 'inventory',
-          entity_id: invId,
-          details: { stock_quantity: newQty },
-        });
-        showToast('✅ تم تحديث المخزون في قاعدة بيانات Supabase');
-      }
     }
 
     function renderAdminCustomers(customers) {
@@ -3643,25 +3149,12 @@
       if (countEl) countEl.textContent = customers.length;
       const box = document.getElementById('admin-customers-list');
       if (!box) return;
-      if (customers.length === 0) {
-        box.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">لا يوجد زبائن مسجلون بعد.</p>';
-        return;
-      }
       box.innerHTML = customers
         .map(
           (c) => `
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex items-center justify-between gap-2 text-xs">
-            <div>
-              <strong class="font-cairo font-black text-charcoal">${escapeHTML(c.full_name)}</strong>
-              <span class="text-slate-500 mx-1">•</span>
-              <span class="font-bold text-emeraldRoyal" dir="ltr">${escapeHTML(c.phone_display)}</span>
-              <span class="text-slate-500 mx-1">•</span>
-              <span>${escapeHTML(c.city)}</span>
-            </div>
-            <div class="text-end shrink-0">
-              <strong class="text-emeraldDeepest font-cairo">${Number(c.total_spent_mad)} درهم</strong>
-              <span class="block text-[10px] text-slate-500">${Number(c.total_orders)} طلبات</span>
-            </div>
+            <div><strong class="font-cairo font-black text-charcoal">${escapeHTML(c.full_name)}</strong> • <span dir="ltr">${escapeHTML(c.phone_display)}</span> • ${escapeHTML(c.city)}</div>
+            <strong class="text-emeraldDeepest font-cairo">${Number(c.total_spent_mad)} درهم</strong>
           </div>`
         )
         .join('');
@@ -3671,17 +3164,17 @@
       const box = document.getElementById('admin-audit-logs-list');
       if (!box) return;
       box.innerHTML = logs
+        .slice(0, 40)
         .map(
           (l) => `
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <span><strong>[${escapeHTML(l.action)}]</strong> ${escapeHTML(l.entity_type)} (${escapeHTML(l.entity_id)}) — بواسطة ${escapeHTML(l.actor_email)}</span>
+            <span><strong>[${escapeHTML(l.action)}]</strong> ${escapeHTML(l.entity_type)} (${escapeHTML(l.entity_id)})</span>
             <span class="text-slate-400" dir="ltr">${new Date(l.created_at).toLocaleString('en-GB')}</span>
           </div>`
         )
         .join('');
     }
 
-    // --- INGREDIENTS, REVIEWS & FAQS (PERSISTED IN store_settings) ---
     async function syncStoreSettingsJsonToSupabase() {
       if (!supabaseClient || !currentAdminUser) return;
       const s = STORE_DB.settings;
@@ -3718,23 +3211,13 @@
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xl">${escapeHTML(ing.icon)}</span>
-              <button type="button" onclick="deleteAdminIngredient('${escapeHTML(ing.id)}')" class="text-xs font-bold text-red-600 hover:underline">🗑️ حذف</button>
+              <button type="button" onclick="deleteAdminIngredient('${escapeHTML(ing.id)}')" class="text-xs font-bold text-red-600">🗑️ حذف</button>
             </div>
-            <input type="text" value="${escapeHTML(ing.name)}" onchange="updateAdminIngField('${escapeHTML(ing.id)}', 'name', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-black" />
-            <textarea rows="2" onchange="updateAdminIngField('${escapeHTML(ing.id)}', 'desc', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs">${escapeHTML(ing.desc)}</textarea>
+            <strong class="font-cairo font-black text-xs block">${escapeHTML(ing.name)}</strong>
+            <p class="text-xs text-slate-600">${escapeHTML(ing.desc)}</p>
           </div>`
         )
         .join('');
-    }
-
-    async function updateAdminIngField(ingId, field, value) {
-      const item = STORE_DB.ingredients.find((i) => i.id === ingId);
-      if (item) {
-        item[field] = value;
-        saveDatabase();
-        await syncStoreSettingsJsonToSupabase();
-        showToast('تم حفظ المكون في Supabase ✅');
-      }
     }
 
     async function deleteAdminIngredient(ingId) {
@@ -3745,20 +3228,6 @@
       showToast('تم حذف المكون');
     }
 
-    document.getElementById('admin-add-ing-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const icon = document.getElementById('new-ing-icon').value.trim() || '🌿';
-      const name = document.getElementById('new-ing-name').value.trim();
-      const desc = document.getElementById('new-ing-desc').value.trim();
-      if (!name || !desc) return;
-      STORE_DB.ingredients.push({ id: `ing_${Date.now()}`, icon, name, desc });
-      saveDatabase();
-      renderAdminIngredients();
-      await syncStoreSettingsJsonToSupabase();
-      e.target.reset();
-      showToast('تمت إضافة المكون الجديد في Supabase ✅');
-    });
-
     function renderAdminReviews() {
       const list = document.getElementById('admin-reviews-list');
       if (!list) return;
@@ -3768,9 +3237,9 @@
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
             <div class="flex items-center justify-between">
               <strong class="font-cairo font-black text-sm text-charcoal">${escapeHTML(rev.name)} — ${escapeHTML(rev.city)}</strong>
-              <button type="button" onclick="deleteAdminReview('${escapeHTML(rev.id)}')" class="text-xs font-bold text-red-600 hover:underline">🗑️ حذف</button>
+              <button type="button" onclick="deleteAdminReview('${escapeHTML(rev.id)}')" class="text-xs font-bold text-red-600">🗑️ حذف</button>
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(rev.text)}</p>
+            <p class="text-xs text-slate-600">${escapeHTML(rev.text)}</p>
           </div>`
         )
         .join('');
@@ -3784,21 +3253,6 @@
       showToast('تم حذف التقييم');
     }
 
-    document.getElementById('admin-add-rev-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('new-rev-name').value.trim();
-      const city = document.getElementById('new-rev-city').value.trim();
-      const badge = document.getElementById('new-rev-badge').value.trim() || '✅ تجربة مؤكدة';
-      const text = document.getElementById('new-rev-text').value.trim();
-      if (!name || !city || !text) return;
-      STORE_DB.reviews.unshift({ id: `rev_${Date.now()}`, name, city, badge, text: `"${text}"` });
-      saveDatabase();
-      renderAdminReviews();
-      await syncStoreSettingsJsonToSupabase();
-      e.target.reset();
-      showToast('تمت إضافة رأي الزبون في Supabase ✅');
-    });
-
     function renderAdminFaqs() {
       const list = document.getElementById('admin-faqs-list');
       if (!list) return;
@@ -3807,23 +3261,13 @@
           (faq) => `
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <input type="text" value="${escapeHTML(faq.q)}" onchange="updateAdminFaqField('${escapeHTML(faq.id)}', 'q', this.value)" class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-black" />
-              <button type="button" onclick="deleteAdminFaq('${escapeHTML(faq.id)}')" class="text-xs font-bold text-red-600 hover:underline shrink-0">🗑️ حذف</button>
+              <strong class="text-xs font-black">${escapeHTML(faq.q)}</strong>
+              <button type="button" onclick="deleteAdminFaq('${escapeHTML(faq.id)}')" class="text-xs font-bold text-red-600 shrink-0">🗑️ حذف</button>
             </div>
-            <textarea rows="2" onchange="updateAdminFaqField('${escapeHTML(faq.id)}', 'a', this.value)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs">${escapeHTML(faq.a)}</textarea>
+            <p class="text-xs text-slate-600">${escapeHTML(faq.a)}</p>
           </div>`
         )
         .join('');
-    }
-
-    async function updateAdminFaqField(faqId, field, value) {
-      const f = STORE_DB.faqs.find((item) => item.id === faqId);
-      if (f) {
-        f[field] = value;
-        saveDatabase();
-        await syncStoreSettingsJsonToSupabase();
-        showToast('تم حفظ تعديل السؤال ✅');
-      }
     }
 
     async function deleteAdminFaq(faqId) {
@@ -3834,20 +3278,6 @@
       showToast('تم حذف السؤال');
     }
 
-    document.getElementById('admin-add-faq-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const q = document.getElementById('new-faq-q').value.trim();
-      const a = document.getElementById('new-faq-a').value.trim();
-      if (!q || !a) return;
-      STORE_DB.faqs.push({ id: `faq_${Date.now()}`, q, a });
-      saveDatabase();
-      renderAdminFaqs();
-      await syncStoreSettingsJsonToSupabase();
-      e.target.reset();
-      showToast('تمت إضافة السؤال الجديد ✅');
-    });
-
-    // --- SETTINGS & CLOUDFLARE DEPLOYMENT HELPERS ---
     function loadAdminSettings() {
       const s = STORE_DB.settings;
       document.getElementById('toggle-sec-topbar').checked = s.showTopBar !== false;
@@ -3872,7 +3302,7 @@
       STORE_DB.settings[settingKey] = checked;
       saveDatabase();
       await syncStoreSettingsJsonToSupabase();
-      showToast(checked ? 'تم إظهار القسم في المتجر 👁️' : 'تم إخفاء القسم من المتجر 🙈');
+      showToast(checked ? 'تم إظهار القسم 👁️' : 'تم إخفاء القسم 🙈');
     }
 
     document.getElementById('admin-general-settings-form')?.addEventListener('submit', async (e) => {
@@ -3889,23 +3319,12 @@
       saveDatabase();
       injectAnalyticsTrackers();
       await syncStoreSettingsJsonToSupabase();
-      showToast('☁️ تم حفظ الإعدادات وتفعيل التتبع في Supabase بنجاح!');
+      showToast('☁️ تم حفظ الإعدادات وتفعيل التتبع بنجاح!');
     });
 
     function downloadSitemapXML() {
       const today = new Date().toISOString().slice(0, 10);
-      const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>https://natumass.com/</loc>
-    <xhtml:link rel="alternate" hreflang="ar-MA" href="https://natumass.com/"/>
-    <xhtml:link rel="alternate" hreflang="fr-MA" href="https://natumass.com/"/>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>`;
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>https://natumass.com/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>`;
       const blob = new Blob([xml], { type: 'application/xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3913,15 +3332,11 @@
       a.download = 'sitemap.xml';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('🗺️ تم تحميل ملف sitemap.xml — ارفعه إلى GitHub ثم أرسله في Google Search Console!');
+      showToast('🗺️ تم تحميل ملف sitemap.xml');
     }
 
     function downloadRobotsTxt() {
-      const txt = `User-agent: *
-Allow: /
-Disallow: /#admin
-
-Sitemap: https://natumass.com/sitemap.xml`;
+      const txt = `User-agent: *\nAllow: /\nDisallow: /#admin\n\nSitemap: https://natumass.com/sitemap.xml`;
       const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3929,119 +3344,11 @@ Sitemap: https://natumass.com/sitemap.xml`;
       a.download = 'robots.txt';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('🤖 تم تحميل ملف robots.txt بنجاح!');
-    }
-
-    function copyTextToClipboard(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(successMsg);
-    }
-
-    function copyCloudflareFunctionCode() {
-      const cfCode = `// Save as: functions/api/create-order.js in GitHub repository for Cloudflare Pages
-export async function onRequestPost(context) {
-  const { request, env } = context;
-  try {
-    const body = await request.json();
-    const res = await fetch(\`\${env.SUPABASE_URL}/rest/v1/rpc/submit_cod_order\`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': env.SUPABASE_SERVICE_ROLE_KEY,
-        'Authorization': \`Bearer \${env.SUPABASE_SERVICE_ROLE_KEY}\`
-      },
-      body: JSON.stringify({
-        p_full_name: body.fullName,
-        p_phone: body.phone,
-        p_city: body.city,
-        p_region: body.region || '',
-        p_delivery_address: body.notes || '',
-        p_promotion_code: body.promotionCode || 'PACK_2_BOTTLES',
-        p_product_slug: body.productSlug || 'duo',
-        p_idempotency_key: body.idempotencyKey || null,
-        p_source_lang: body.lang || 'ar'
-      })
-    });
-    const data = await res.json();
-    return new Response(JSON.stringify(data), {
-      status: res.ok ? 200 : 400,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ success: false, error: 'SERVER_ERROR' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  }
-}`;
-      copyTextToClipboard(cfCode, '⚡ تم نسخ كود Cloudflare Pages Function (functions/api/create-order.js)!');
-    }
-
-    function copyCloudflareHeadersCode() {
-      const headersTxt = `/*
-  X-Frame-Options: DENY
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`;
-      copyTextToClipboard(headersTxt, '🛡️ تم نسخ ترويسات الأمان (_headers) لـ Cloudflare Pages!');
-    }
-
-    function exportDatabaseJSON() {
-      const blob = new Blob([JSON.stringify(STORE_DB, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `natumass_backup_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تصدير النسخة الاحتياطية JSON بنجاح!');
-    }
-
-    function exportStandaloneStoreHTML() {
-      try {
-        const exportDb = { ...STORE_DB, orders: [], errorLogs: [] };
-        const docClone = document.documentElement.cloneNode(true);
-        docClone.querySelector('#storefront-view')?.classList.remove('hidden');
-        docClone.querySelector('#admin-backend-view')?.classList.add('hidden');
-        docClone.querySelector('#admin-pin-modal')?.classList.add('hidden');
-        docClone.querySelector('#legal-policy-modal')?.classList.add('hidden');
-        docClone.querySelector('#order-modal')?.classList.add('hidden');
-        docClone.querySelector('#toast-notification')?.classList.add('hidden');
-
-        const safeJsonPayload = JSON.stringify(exportDb).replace(/</g, '\\u003c');
-        const scriptEl = docClone.querySelector('#natumass-app-script');
-        if (scriptEl) {
-          scriptEl.textContent = scriptEl.textContent.replace(
-            /\/\* __NATUMASS_DEFAULT_DB_START__ \*\/[\s\S]*?\/\* __NATUMASS_DEFAULT_DB_END__ \*\//,
-            `function createDefaultDatabase() { return ${safeJsonPayload}; }`
-          );
-        }
-
-        const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
-        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('🚀 تم تحميل ملف المتجر النهائي (index.html) جاهزاً للرفع على GitHub و Cloudflare Pages!');
-      } catch (err) {
-        logSystemError('ExportHTML', err?.message || 'Export error');
-        showToast('حدث خطأ أثناء تصدير الملف.');
-      }
+      showToast('🤖 تم تحميل ملف robots.txt');
     }
 
     /* =========================================================================
-       6. LEGAL POLICY MODAL & DARIJA AI SALES ASSISTANT
+       LEGAL MODAL & DARIJA ASSISTANT
        ========================================================================= */
     function openLegalModal(type) {
       const modal = document.getElementById('legal-policy-modal');
@@ -4056,22 +3363,16 @@ export async function onRequestPost(context) {
         bodyEl.innerHTML =
           currentLang === 'fr'
             ? `<p><strong>1. Livraison Gratuite :</strong> La livraison est 100% gratuite vers toutes les villes du Maroc sous 24h à 48h ouvrables.</p>
-               <p><strong>2. Paiement à la Livraison (COD) :</strong> Vous ne payez aucun montant en ligne. Le règlement s'effectue en espèces uniquement à la réception de votre colis.</p>
-               <p><strong>3. Garantie & Retour :</strong> En cas d'emballage endommagé lors du transport ou d'erreur de commande, le remplacement est garanti gratuitement sous 7 jours via notre support WhatsApp (${escapeHTML(STORE_DB.settings.whatsappDisplay)}).</p>`
+               <p><strong>2. Paiement à la Livraison (COD) :</strong> Vous ne payez aucun montant en ligne. Le règlement s'effectue en espèces uniquement à la réception de votre colis.</p>`
             : `<p><strong>1. التوصيل المجاني 100%:</strong> التوصيل مجاني بالكامل لجميع المدن المغربية خلال 24 إلى 48 ساعة عمل.</p>
-               <p><strong>2. الدفع نقداً عند الاستلام (COD):</strong> لا يُطلب منك أي دفع مسبق عبر الإنترنت؛ تدفع المبلغ الإجمالي فقط عند استلام طلبيتك وفحص سلامة التغليف.</p>
-               <p><strong>3. الضمان والاستبدال:</strong> في حالة وجود أي تلف ناتج عن النقل أو خطأ في النسخة المطلوبة، نضمن لك الاستبدال المجاني خلال 7 أيام عبر التواصل مع فريقنا على واتساب (${escapeHTML(STORE_DB.settings.whatsappDisplay)}).</p>`;
+               <p><strong>2. الدفع نقداً عند الاستلام (COD):</strong> لا يُطلب منك أي دفع مسبق عبر الإنترنت؛ تدفع المبلغ الإجمالي فقط عند استلام طلبيتك وفحص سلامة التغليف.</p>`;
       } else {
         iconEl.textContent = '🔒';
         titleEl.textContent = currentLang === 'fr' ? 'Protection des Données (Loi Marocaine 09-08)' : 'سياسة الخصوصية وحماية المعطيات (القانون 09-08)';
         bodyEl.innerHTML =
           currentLang === 'fr'
-            ? `<p>Conformément à la <strong>Loi n° 09-08</strong> relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel au Maroc :</p>
-               <p>• Les informations recueillies (Nom, Téléphone, Ville, Adresse) sont utilisées exclusivement pour le traitement, la confirmation téléphonique/WhatsApp et la livraison de votre commande NATUMASS.</p>
-               <p>• Vos données ne sont jamais vendues ni partagées à des tiers publicitaires. Vous pouvez demander la modification ou suppression de vos données à tout moment via WhatsApp (${escapeHTML(STORE_DB.settings.whatsappDisplay)}).</p>`
-            : `<p>طبقاً لمقتضيات <strong>القانون المغربي رقم 09-08</strong> المتعلق بحماية الأشخاص الذاتيين تجاه معالجة المعطيات ذات الطابع الشخصي:</p>
-               <p>• تُجمع معطياتك (الاسم الكامل، رقم الهاتف، المدينة، والعنوان) حصرياً لغرض تأكيد طلبيتك وتوصيلها إليك من طرف فريق NATUMASS وشركة الشحن المعتمدة.</p>
-               <p>• نلتزم بعدم بيع أو مشاركة معطياتك الشخصية مع أي جهة إعلانية خارجية، ويمكنك طلب تعديلها أو حذفها في أي وقت عبر واتساب الرسمي (${escapeHTML(STORE_DB.settings.whatsappDisplay)}).</p>`;
+            ? `<p>Conformément à la <strong>Loi n° 09-08</strong> au Maroc, vos informations (Nom, Téléphone, Ville) sont utilisées exclusivement pour la confirmation et la livraison de votre commande NATUMASS.</p>`
+            : `<p>طبقاً لمقتضيات <strong>القانون المغربي رقم 09-08</strong>، تُجمع معطياتك (الاسم الكامل، رقم الهاتف، المدينة، والعنوان) حصرياً لغرض تأكيد طلبيتك وتوصيلها إليك.</p>`;
       }
       modal.classList.remove('hidden');
     }
@@ -4083,9 +3384,7 @@ export async function onRequestPost(context) {
     function toggleAiChat() {
       const win = document.getElementById('ai-chat-window');
       win.classList.toggle('hidden');
-      if (!win.classList.contains('hidden')) {
-        document.getElementById('chat-input')?.focus();
-      }
+      if (!win.classList.contains('hidden')) document.getElementById('chat-input')?.focus();
     }
 
     function askQuickQuestion(question) {
@@ -4105,10 +3404,6 @@ export async function onRequestPost(context) {
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
-      processChatInput(text);
-    }
-
-    function processChatInput(text) {
       const feed = document.getElementById('chat-messages');
       const uWrap = document.createElement('div');
       uWrap.className = 'flex justify-end';
@@ -4125,8 +3420,6 @@ export async function onRequestPost(context) {
           reply = 'لا أبداً! ناتوماس <strong>طبيعية 100% وخالية تماماً من الكورتيزون (دردك)</strong> والمواد الحافظة. مكوناتها واضحة: عسل حر، زيت الزيتون، حبوب اللقاح، لوز، كركاع، فستق، كاجو، وأعشاب صحراوية.';
         } else if (q.includes('نساء') || q.includes('رجال') || q.includes('فرق')) {
           reply = 'النسختان بوزن <strong>1KG صافي</strong>:<br/>• <strong>نسخة الرجال:</strong> لبناء العضلات والطاقة القصوى.<br/>• <strong>نسخة النساء:</strong> لفتح الشهية والتناسق الأنثوي.<br/>وتقدر تختارهم بجوج في عرض الثنائي بـ <strong>299 درهم</strong> فقط!';
-        } else if (q.includes('ثمن') || q.includes('سعر') || q.includes('توصيل')) {
-          reply = `الأثمنة الرسمية:<br/>${packsSummary}<br/>🚚 والتوصيل <strong>مجاني 100%</strong> لجميع المدن المغربية! للتواصل المباشر: <strong dir="ltr">${escapeHTML(STORE_DB.settings.whatsappDisplay)}</strong>.`;
         }
 
         const bWrap = document.createElement('div');
@@ -4134,11 +3427,11 @@ export async function onRequestPost(context) {
         bWrap.innerHTML = `<div class="w-7 h-7 rounded-full bg-emeraldRoyal text-goldLight flex items-center justify-center text-xs shrink-0 font-bold">N</div><div class="bg-white border border-slate-200 rounded-2xl rounded-tr-sm p-3 text-charcoal shadow-sm max-w-[88%] leading-relaxed">${reply}</div>`;
         feed.appendChild(bWrap);
         feed.scrollTop = feed.scrollHeight;
-      }, 300);
+      }, 280);
     }
 
     /* =========================================================================
-       7. STOREFRONT RENDERERS, CALCULATOR, BILINGUAL TOGGLE & INIT
+       STOREFRONT RENDERERS & COMPLETE FRENCH TRANSLATION ENGINE
        ========================================================================= */
     function buildSmartMediaHTML(mediaKey, altText = 'NATUMASS') {
       const rawUrl = STORE_DB.images[mediaKey] || STORE_DB.images.duo || '';
@@ -4170,7 +3463,7 @@ export async function onRequestPost(context) {
               <button
                 type="button"
                 onclick="selectHeroSlide('${escapeHTML(s.id)}')"
-                class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-cairo font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
+                class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-cairo font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest shadow-goldGlow'
                     : 'text-creamWarm/85 hover:bg-white/10'
@@ -4209,7 +3502,7 @@ export async function onRequestPost(context) {
         },
         women: {
           badge: 'La Lahsa Sahraouia 100% Naturelle Femme — 1 KG Net',
-          headline: 'Ouverture d’Appétit, <span class="rose-gold-gradient">Silhouette Harmonieuze & Beauté</span> 100% Naturelle',
+          headline: 'Ouverture d’Appétit, <span class="rose-gold-gradient">Silhouette Harmonieuse & Beauté</span> 100% Naturelle',
           subheadline: 'Recette sahraouie authentique conçue pour la femme marocaine ! Pot de <strong class="text-roseSoft">1 KG net</strong> au miel pur, fruits secs et pollen pour un gain de poids harmonieux sans cortisone.',
           weightText: '1 Kilogramme Net (1KG)',
           promoChip: 'Formule Femme 🌸',
@@ -4244,10 +3537,7 @@ export async function onRequestPost(context) {
       setText('hero-badge-text', copy.badge || '');
       setHtml('hero-headline', copy.headline || '');
       setHtml('hero-subheadline', copy.subheadline || '');
-      setHtml(
-        'hero-price-current',
-        `${Number(activeSlide.price)} <span class="text-base font-bold">${currentLang === 'fr' ? 'DH' : 'درهم'}</span>`
-      );
+      setHtml('hero-price-current', `${Number(activeSlide.price)} <span class="text-base font-bold">${currentLang === 'fr' ? 'DH' : 'درهم'}</span>`);
       setText('hero-price-old', `${Number(activeSlide.oldPrice)} ${currentLang === 'fr' ? 'DH' : 'درهم'}`);
       setText('hero-price-unit', copy.unitBadge || '');
       setText('hero-weight-chip', `⚖️ ${copy.weightText || '1KG'}`);
@@ -4268,9 +3558,7 @@ export async function onRequestPost(context) {
       }
 
       const mediaSlot = document.getElementById('hero-media-slot');
-      if (mediaSlot) {
-        mediaSlot.innerHTML = buildSmartMediaHTML(activeSlide.mediaKey, copy.caption);
-      }
+      if (mediaSlot) mediaSlot.innerHTML = buildSmartMediaHTML(activeSlide.mediaKey, copy.caption);
     }
 
     function selectHeroSlide(slideId) {
@@ -4312,9 +3600,7 @@ export async function onRequestPost(context) {
       const grid = document.getElementById('order-packs-grid');
       if (!grid) return;
       const packs = STORE_DB.packs || [];
-      if (!packs.some((p) => p.id === selectedPackId) && packs[0]) {
-        selectedPackId = packs[0].id;
-      }
+      if (!packs.some((p) => p.id === selectedPackId) && packs[0]) selectedPackId = packs[0].id;
 
       const unitLabel = currentLang === 'fr' ? 'DH' : 'درهم';
       const frPacks = {
@@ -4337,20 +3623,12 @@ export async function onRequestPost(context) {
                   : 'border-slate-200 bg-white hover:border-goldDesert'
               }"
             >
-              ${
-                localized.badge
-                  ? `<span class="inline-block mb-2 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-[11px] px-3 py-0.5 rounded-full">${escapeHTML(localized.badge)}</span>`
-                  : ''
-              }
+              ${localized.badge ? `<span class="inline-block mb-2 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-[11px] px-3 py-0.5 rounded-full">${escapeHTML(localized.badge)}</span>` : ''}
               <div class="flex items-start justify-between gap-3">
                 <div>
                   <h4 class="font-cairo font-black text-base sm:text-lg text-charcoal">${escapeHTML(localized.title)}</h4>
                   <p class="text-xs text-slate-600 mt-0.5">${escapeHTML(localized.desc)}</p>
-                  ${
-                    savings > 0
-                      ? `<span class="inline-block mt-2 text-[11px] font-extrabold text-emeraldNatural bg-emerald-50 px-2.5 py-0.5 rounded-lg">${currentLang === 'fr' ? `Économie ${savings} DH` : `توفير ${savings} درهم`}</span>`
-                      : ''
-                  }
+                  ${savings > 0 ? `<span class="inline-block mt-2 text-[11px] font-extrabold text-emeraldNatural bg-emerald-50 px-2.5 py-0.5 rounded-lg">${currentLang === 'fr' ? `Économie ${savings} DH` : `توفير ${savings} درهم`}</span>` : ''}
                 </div>
                 <div class="text-end shrink-0">
                   <span class="block text-xs text-slate-400 line-through font-bold">${Number(p.oldPrice)} ${unitLabel}</span>
@@ -4372,9 +3650,7 @@ export async function onRequestPost(context) {
       const box = document.getElementById('variant-cards-container');
       if (!box) return;
       const variants = STORE_DB.variants || [];
-      if (!variants.some((v) => v.id === selectedVariantId) && variants[0]) {
-        selectedVariantId = variants[0].id;
-      }
+      if (!variants.some((v) => v.id === selectedVariantId) && variants[0]) selectedVariantId = variants[0].id;
 
       const frVariants = {
         duo: { label: 'Homme + Femme (Offre Duo)', shortDesc: '1 pot Homme + 1 pot Femme 🔥' },
@@ -4422,19 +3698,25 @@ export async function onRequestPost(context) {
       const savings = Math.max(0, Number(pack.oldPrice) - Number(pack.price));
       const unitLabel = currentLang === 'fr' ? 'DH' : 'درهم';
 
+      const frPacksTitle = { PACK_1_BOTTLE: '1 Pot (1KG Net)', PACK_2_BOTTLES: '2 Pots (2KG Net)' };
+      const frVarTitle = { duo: 'Homme + Femme (Offre Duo)', men: 'Formule Homme & Sportifs', women: 'Formule Femme (Rose)' };
+
+      const displayPackTitle = currentLang === 'fr' && frPacksTitle[pack.id] ? frPacksTitle[pack.id] : pack.title;
+      const displayVarTitle = currentLang === 'fr' && frVarTitle[variant.id] ? frVarTitle[variant.id] : variant.label;
+
       const slot = document.getElementById('summary-media-slot');
-      if (slot) slot.innerHTML = buildSmartMediaHTML(variant.mediaKey, variant.label);
+      if (slot) slot.innerHTML = buildSmartMediaHTML(variant.mediaKey, displayVarTitle);
 
       const setText = (id, val) => {
         const el = document.getElementById(id);
         if (el) el.textContent = val;
       };
-      setText('summary-offer', pack.title);
-      setText('summary-variant', variant.label);
+      setText('summary-offer', displayPackTitle);
+      setText('summary-variant', displayVarTitle);
       setText('summary-old-price', `${Number(pack.oldPrice)} ${unitLabel}`);
       setText('summary-savings', `${savings} ${unitLabel}`);
       setText('summary-total', `${Number(pack.price)} ${unitLabel}`);
-      setText('sticky-main', `${pack.title} — ${Number(pack.price)} ${unitLabel}`);
+      setText('sticky-main', `${displayPackTitle} — ${Number(pack.price)} ${unitLabel}`);
     }
 
     function renderStoreIngredients() {
@@ -4489,19 +3771,39 @@ export async function onRequestPost(context) {
     function renderStoreFaqs() {
       const list = document.getElementById('store-faq-list');
       if (!list) return;
+      const frFaqs = [
+        {
+          q: 'Quelle est la différence entre la formule Homme et la formule Femme ?',
+          a: 'Les deux formules sont 100% naturelles en format 1 KG net : la formule Homme & Sportifs est axée sur la prise de masse musculaire et l’énergie intense, tandis que la formule Femme favorise une ouverture d’appétit naturelle et une prise de poids harmonieuse.',
+        },
+        {
+          q: 'Est-ce que NATUMASS contient de la cortisone (Dardak) ?',
+          a: 'Jamais ! NATUMASS est 100% naturel et garanti sans cortisone ni conservateurs : miel pur, huile d’olive vierge, pollen, amandes, noix, pistaches, cajou et plantes sahraouies.',
+        },
+        {
+          q: 'Quels sont les tarifs et la livraison est-elle vraiment gratuite ?',
+          a: '1 Pot (1KG) est à 199 DH au lieu de 249 DH, et l’Offre Duo 2 Pots (2KG) est à 299 DH seulement au lieu de 498 DH. La livraison est 100% gratuite partout au Maroc avec paiement en espèces à la livraison.',
+        },
+        {
+          q: 'Comment consommer NATUMASS au quotidien ?',
+          a: 'Prenez 2 grandes cuillères par jour (une après le petit-déjeuner et une après le dîner avec un verre de lait tiède ou un yaourt). Pour les sportifs, ajoutez une cuillère 45 minutes avant l’entraînement.',
+        },
+      ];
+
       list.innerHTML = (STORE_DB.faqs || [])
-        .map(
-          (faq, idx) => `
+        .map((faq, idx) => {
+          const loc = currentLang === 'fr' && frFaqs[idx] ? frFaqs[idx] : faq;
+          return `
           <div class="faq-item rounded-2xl bg-white border border-emeraldDeepest/10 overflow-hidden shadow-sm">
             <button type="button" onclick="toggleFaqItem(this)" class="w-full p-4 sm:p-5 text-start flex items-center justify-between gap-3 font-cairo font-extrabold text-sm sm:text-base text-charcoal cursor-pointer">
-              <span>${escapeHTML(faq.q)}</span>
+              <span>${escapeHTML(loc.q)}</span>
               <span class="faq-icon w-7 h-7 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal flex items-center justify-center font-black transition-transform shrink-0">+</span>
             </button>
             <div class="faq-body ${idx === 0 ? 'max-h-60 opacity-100 px-5 pb-5' : 'max-h-0 opacity-0 px-5'} overflow-hidden text-xs sm:text-sm text-slate-600 leading-relaxed">
-              ${escapeHTML(faq.a)}
+              ${escapeHTML(loc.a)}
             </div>
-          </div>`
-        )
+          </div>`;
+        })
         .join('');
     }
 
@@ -4526,6 +3828,7 @@ export async function onRequestPost(context) {
       const isFr = currentLang === 'fr';
       const topBar = document.getElementById('top-announcement-bar');
       if (topBar) topBar.classList.toggle('hidden', s.showTopBar === false);
+
       const topText = document.getElementById('top-announcement-text');
       if (topText) {
         topText.innerHTML = isFr
@@ -4552,6 +3855,13 @@ export async function onRequestPost(context) {
       setText('nav-link-faq', 'الأسئلة الشائعة', 'FAQ');
       setText('header-order-label', 'اطلب الآن', 'Commander');
       setText('header-admin-label', 'لوحة الإدارة', 'Admin');
+
+      setText('mnav-link-products', 'المنتوجات والعروض', 'Produits & Offres');
+      setText('mnav-link-calculator', '✦ حاسبة NATUMASS الذكية', '✦ Calculateur IA NATUMASS');
+      setText('mnav-link-ingredients', 'المكونات الطبيعية 100%', 'Ingrédients 100% Naturels');
+      setText('mnav-link-reviews', 'آراء الزبائن', 'Avis Clients');
+      setText('mnav-link-faq', 'الأسئلة الشائعة', 'Questions Fréquentes');
+      setText('mnav-link-admin', '🔐 الدخول إلى لوحة الإدارة', '🔐 Espace Administrateur');
 
       setText('hero-tabs-prompt', 'اختر النسخة أو العرض المناسب لهدفك:', 'Choisissez la formule adaptée à votre objectif :');
       setText('hero-price-label', 'الثمن الرسمي المخفّض:', 'Prix officiel remisé :');
@@ -4584,12 +3894,16 @@ export async function onRequestPost(context) {
       setText('calc-act-gym', 'كمال الأجسام والجيم (تمرين مكثف)', 'Musculation & Salle de sport');
       setText('calc-submit-text', 'احسب برنامجي المثالي الآن', 'Calculer mon programme idéal');
       setText('calc-idle-title', 'برنامجك الشخصي جاهز للحساب', 'Votre programme personnalisé est prêt');
+      setHtml('calc-idle-desc', 'أدخل العمر والوزن ومستوى النشاط واضغط على <strong>"احسب برنامجي المثالي الآن"</strong> للحصول على توصية مخصصة من NATUMASS.', 'Entrez votre âge, votre poids et cliquez sur <strong>"Calculer mon programme idéal"</strong> pour obtenir votre recommandation.');
       setText('calc-apply-btn-text', 'اعتماد هذه التوصية في استمارة الطلب', 'Appliquer cette recommandation à ma commande');
 
       setText('ing-badge-text', '🔍 بطاقة الشفافية الكاملة للمكونات', '🔍 Transparence Totale des Ingrédients');
       setHtml('ing-heading', 'مكونات <span class="text-emeraldRoyal">طبيعية 100%</span> واضحة ومضمونة', 'Ingrédients <span class="text-emeraldRoyal">100% Naturels</span> et Garantis');
+      setText('ing-subheading', 'كل قنينة من NATUMASS مُحضّرة من أجود الخيرات المغربية الطبيعية لزيادة وزن صحية وبناء عضلي ثابت بدون أي مواد كيميائية.', 'Chaque pot NATUMASS est préparé à partir des meilleurs ingrédients naturels marocains sans aucun produit chimique.');
       setText('cortisone-badge-text', 'شهادة الشفافية والأمان 100%', 'Garantie Pureté & Sécurité 100%');
       setText('cortisone-banner-title', 'خالي تماماً من الكورتيزون (دردك) والمواد الحافظة', '100% Sans Cortisone (Dardak) ni Conservateurs');
+      setText('cortisone-banner-desc', 'ناتوماس تعتمد على التغذية الطبيعية الخالصة لمنحك زيادة وزن حقيقية وصحية تبقى ثابتة حتى بعد التوقف عن الاستعمال، بدون أي احتباس سوائل أو أضرار جانبية.', 'NATUMASS repose sur une nutrition 100% naturelle pour un gain de poids durable et sain, sans rétention d’eau ni effets secondaires.');
+      setText('cortisone-cta-btn', 'اطلب نسختك الأصلية الآن', 'Commander votre pot original');
 
       setText('order-top-badge', 'استمارة الطلب السريعة — الدفع عند الاستلام والتوصيل مجاني 100%', 'Formulaire Rapide — Paiement à la Livraison & Livraison Gratuite');
       setHtml('order-main-heading', 'اطلب الآن من <span class="gold-text-gradient">NATUMASS</span>', 'Commandez sur <span class="gold-text-gradient">NATUMASS</span>');
@@ -4622,9 +3936,28 @@ export async function onRequestPost(context) {
       setText('summary-pill-3', 'طبيعي 100%', '100% Naturel');
       setText('rev-badge-text', '⭐ تجارب حقيقية من مدن المغرب', '⭐ Avis vérifiés partout au Maroc');
       setHtml('rev-heading', 'آراء زبائن <span class="text-emeraldRoyal">NATUMASS</span>', 'Avis des clients <span class="text-emeraldRoyal">NATUMASS</span>');
+      setText('rev-subheading', 'نتائج ملموسة لرجال ونساء اعتمدوا على ناتوماس لزيادة الوزن والطاقة بطريقة طبيعية 100%.', 'Des résultats concrets pour hommes et femmes ayant choisi NATUMASS pour une prise de poids 100% naturelle.');
+      setText('rev-rating-sub', 'تقييم الزبائن عبر مدن المغرب', 'Note moyenne des clients au Maroc');
       setText('faq-badge-text', '❓ إجابات واضحة وصريحة', '❓ Réponses claires');
       setText('faq-heading', 'الأسئلة الشائعة حول NATUMASS', 'Questions Fréquentes (FAQ)');
+      setText('faq-subheading', 'كل ما تحتاج معرفته قبل تأكيد طلبك.', 'Tout ce que vous devez savoir avant de confirmer votre commande.');
+
+      setText('footer-about-desc', 'العلامة المغربية الرائدة في اللحسة الصحراوية الطبيعية 100% لزيادة الوزن الصحي، فتح الشهية، وبناء العضلات للرجال والنساء بحجم 1 كيلوغرام صافي.', 'La marque marocaine de référence de la Lahsa Sahraouia 100% naturelle pour la prise de poids saine et la masse musculaire (format 1KG net).');
+      setText('footer-shipping-btn', '🚚 سياسة التوصيل والاسترجاع', '🚚 Livraison & Retours');
+      setText('footer-privacy-btn', '🔒 حماية المعطيات (قانون 09-08)', '🔒 Confidentialité (Loi 09-08)');
+      setText('footer-offers-heading', 'العروض الرسمية', 'Offres Officielles');
+      setHtml('footer-offer-1', '• قنينة واحدة (1KG): <strong class="text-white">199 درهم</strong> بدل 249 درهم', '• 1 Pot (1KG) : <strong class="text-white">199 DH</strong> au lieu de 249 DH');
+      setHtml('footer-offer-2', '• قنينتان (2KG): <strong class="text-white">299 درهم</strong> بدل 498 درهم', '• 2 Pots (2KG) : <strong class="text-white">299 DH</strong> au lieu de 498 DH');
+      setText('footer-offer-3', '✓ توصيل مجاني 100% + الدفع عند الاستلام', '✓ Livraison 100% Gratuite + Paiement à la livraison');
+      setText('footer-contact-heading', 'خدمة الزبائن واتساب', 'Service Client WhatsApp');
+      setText('footer-contact-sub', 'تواصل معنا مباشرة للاستفسار أو تأكيد طلبيتك:', 'Contactez-nous directement sur WhatsApp :');
       setText('footer-whatsapp-label', 'واتساب:', 'WhatsApp :');
+      setText('footer-admin-btn', '🔐 لوحة تحكم الإدارة', '🔐 Espace Admin');
+      setText('footer-copy', '© 2026 NATUMASS (ناتوماس). جميع الحقوق محفوظة — صنع في المغرب 🇲🇦', '© 2026 NATUMASS. Tous droits réservés — Fabriqué au Maroc 🇲🇦');
+      setText('footer-storage-note', 'منتوج طبيعي 100% — يُحفظ في مكان بارد وجاف.', 'Produit 100% naturel — À conserver dans un endroit frais et sec.');
+      setText('floating-chat-label', '💬 سولنا بالدارجة', '💬 Besoin d’aide ?');
+      setText('sticky-sub', 'توصيل مجاني + الدفع عند الاستلام', 'Livraison gratuite + Paiement à la livraison');
+      setText('sticky-cta-btn', 'اطلب الآن 🛒', 'Commander 🛒');
 
       const nameInp = document.getElementById('order-name');
       if (nameInp) nameInp.placeholder = isFr ? 'Ex: Mohamed Alami / Salma Bennani' : 'مثال: محمد العلمي / سلمى بناني';
@@ -4686,7 +4019,7 @@ export async function onRequestPost(context) {
       const errText = document.getElementById('calc-error-text');
 
       if (!currentW || !targetW || targetW <= currentW) {
-        errText.textContent = 'يرجى إدخال وزن مطلوب أكبر من الوزن الحالي لحساب البرنامج المناسب.';
+        errText.textContent = currentLang === 'fr' ? 'Le poids souhaité doit être supérieur au poids actuel.' : 'يرجى إدخال وزن مطلوب أكبر من الوزن الحالي لحساب البرنامج المناسب.';
         errBox.classList.remove('hidden');
         return;
       }
@@ -4717,20 +4050,27 @@ export async function onRequestPost(context) {
         document.getElementById('calc-res-media').innerHTML = buildSmartMediaHTML(recVariant.mediaKey, recVariant.label);
         document.getElementById('res-variant-name').textContent = recVariant.label;
         document.getElementById('res-variant-tag').textContent = recVariant.shortDesc;
-        document.getElementById('res-diff').textContent = `+${diff} كغ`;
-        document.getElementById('res-weeks').textContent = `${weeksMin} - ${weeksMax} أسابيع`;
+        document.getElementById('res-diff').textContent = `+${diff} ${currentLang === 'fr' ? 'kg' : 'كغ'}`;
+        document.getElementById('res-weeks').textContent = `${weeksMin} - ${weeksMax} ${currentLang === 'fr' ? 'semaines' : 'أسابيع'}`;
         document.getElementById('res-dosage').textContent =
-          activity === 'gym'
-            ? '3 ملاعق كبيرة يومياً: ملعقة بعد الفطور، ملعقة قبل التمرين بـ 45 دقيقة، وملعقة بعد العشاء مع الحليب الدافئ.'
-            : 'ملعقتان كبيرتان يومياً: ملعقة بعد الفطور وملعقة بعد العشاء مع كوب حليب دافئ أو ياغورت.';
+          currentLang === 'fr'
+            ? activity === 'gym'
+              ? '3 grandes cuillères par jour : après le petit-déjeuner, 45 min avant le sport, et après le dîner.'
+              : '2 grandes cuillères par jour : une après le petit-déjeuner et une après le dîner avec du lait tiède.'
+            : activity === 'gym'
+              ? '3 ملاعق كبيرة يومياً: ملعقة بعد الفطور، ملعقة قبل التمرين بـ 45 دقيقة، وملعقة بعد العشاء مع الحليب الدافئ.'
+              : 'ملعقتان كبيرتان يومياً: ملعقة بعد الفطور وملعقة بعد العشاء مع كوب حليب دافئ أو ياغورت.';
         document.getElementById('res-pack-title').textContent = recPack.title;
-        document.getElementById('res-pack-save').textContent = `توفير ${Math.max(0, recPack.oldPrice - recPack.price)} درهم + توصيل مجاني 100%`;
-        document.getElementById('res-pack-old').textContent = `${recPack.oldPrice} درهم`;
-        document.getElementById('res-pack-price').textContent = `${recPack.price} درهم`;
+        document.getElementById('res-pack-save').textContent =
+          currentLang === 'fr'
+            ? `Économie ${Math.max(0, recPack.oldPrice - recPack.price)} DH + Livraison 100% Gratuite`
+            : `توفير ${Math.max(0, recPack.oldPrice - recPack.price)} درهم + توصيل مجاني 100%`;
+        document.getElementById('res-pack-old').textContent = `${recPack.oldPrice} ${currentLang === 'fr' ? 'DH' : 'درهم'}`;
+        document.getElementById('res-pack-price').textContent = `${recPack.price} ${currentLang === 'fr' ? 'DH' : 'درهم'}`;
 
         document.getElementById('calc-loading')?.classList.add('hidden');
         document.getElementById('calc-result')?.classList.remove('hidden');
-      }, 450);
+      }, 420);
     });
 
     function showToast(msg) {
@@ -4739,9 +4079,7 @@ export async function onRequestPost(context) {
       toast.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3600);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 3600);
     }
 
     const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -4756,11 +4094,8 @@ export async function onRequestPost(context) {
     window.addEventListener('scroll', () => {
       const bar = document.getElementById('mobile-sticky-cta');
       if (!bar) return;
-      if (window.scrollY > 460) {
-        bar.classList.remove('translate-y-full');
-      } else {
-        bar.classList.add('translate-y-full');
-      }
+      if (window.scrollY > 460) bar.classList.remove('translate-y-full');
+      else bar.classList.add('translate-y-full');
     });
 
     window.addEventListener('DOMContentLoaded', async () => {
