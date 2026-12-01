@@ -136,14 +136,25 @@
   </script>
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
     body {
       font-family: 'Tajawal', sans-serif;
       background-color: #fdfbf7;
       color: #17201d;
-      overflow-x: hidden;
     }
     h1, h2, h3, h4, .font-cairo {
       font-family: 'Cairo', sans-serif;
+    }
+    /* Force crisp white backgrounds and dark text on all form controls across browsers */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    select,
+    textarea {
+      background-color: #ffffff !important;
+      color: #17201d !important;
+      color-scheme: light;
     }
     .gold-text-gradient {
       background: linear-gradient(135deg, #f3d066 0%, #d4af37 55%, #b88a1e 100%);
@@ -195,24 +206,24 @@
     </div>
 
     <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 bg-emeraldDeepest/95 backdrop-blur-md border-b border-goldDesert/25 text-creamWarm shadow-lg">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+    <header class="sticky top-0 z-40 bg-emeraldDeepest/95 backdrop-blur-md border-b border-goldDesert/25 text-creamWarm shadow-lg w-full">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-2">
         <!-- Brand Logo -->
-        <a href="#" class="flex items-center gap-2.5 group shrink-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-goldLight via-goldDesert to-amber-700 p-[2px] shadow-goldGlow group-hover:scale-105 transition-transform">
+        <a href="#" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-goldLight via-goldDesert to-amber-700 p-[2px] shadow-goldGlow group-hover:scale-105 transition-transform shrink-0">
             <div class="w-full h-full bg-emeraldDeepest rounded-[14px] flex items-center justify-center">
-              <svg class="w-6 h-6 text-goldLight" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-goldLight" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M8 24V8L17 20V8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M21 15C21 11.5 23.8 9 27 9C27 12.5 24.5 15 21 15Z" fill="#22C55E" />
                 <circle cx="24" cy="21" r="2.2" fill="currentColor" />
               </svg>
             </div>
           </div>
-          <div>
-            <span id="header-brand-title" class="font-cairo font-black text-lg sm:text-xl tracking-wide text-white block leading-none">
-              NATU<span class="text-emerald-400">MASS</span> <span class="text-goldLight text-sm font-extrabold">| ناتوماس</span>
+          <div class="min-w-0">
+            <span id="header-brand-title" class="font-cairo font-black text-base sm:text-xl tracking-wide text-white block leading-none truncate">
+              NATU<span class="text-emerald-400">MASS</span> <span class="text-goldLight text-xs sm:text-sm font-extrabold">| ناتوماس</span>
             </span>
-            <span id="header-brand-subtitle" class="text-[11px] text-goldLight/85 font-medium block mt-0.5">لحسة صحراوية طبيعية 100% — حجم 1KG</span>
+            <span id="header-brand-subtitle" class="text-[10px] sm:text-[11px] text-goldLight/85 font-medium block mt-0.5 truncate">لحسة صحراوية طبيعية 100% — حجم 1KG</span>
           </div>
         </a>
 
@@ -228,12 +239,12 @@
         </nav>
 
         <!-- Header Actions -->
-        <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onclick="toggleStoreLanguage()"
             aria-label="تبديل اللغة العربية / الفرنسية"
-            class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-goldLight border border-goldDesert/40 text-xs font-cairo font-extrabold px-2.5 py-2 rounded-xl transition-all"
+            class="inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 text-goldLight border border-goldDesert/40 text-xs font-cairo font-extrabold px-2 sm:px-2.5 py-2 rounded-xl transition-all"
           >
             <span>🌐</span>
             <span id="lang-toggle-label">FR</span>
@@ -246,30 +257,30 @@
             rel="noopener noreferrer"
             class="hidden md:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 border border-goldDesert/40 text-goldLight text-xs font-bold px-3 py-2 rounded-xl transition-all"
           >
-            <span>📲</span>
+            <svg class="w-4 h-4 text-[#25D366] fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
             <span id="header-whatsapp-text" dir="ltr">07.15.66.23.47</span>
           </a>
 
           <a
             href="#order-section"
-            class="inline-flex items-center gap-1.5 bg-gradient-to-l from-goldDesert to-goldLight hover:brightness-105 text-emeraldDeepest font-cairo font-extrabold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl shadow-goldGlow transition-all"
+            class="inline-flex items-center gap-1 bg-gradient-to-l from-goldDesert to-goldLight hover:brightness-105 text-emeraldDeepest font-cairo font-extrabold text-[11px] sm:text-sm px-2.5 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-goldGlow transition-all shrink-0"
           >
             <span id="header-order-label">اطلب الآن</span>
-            <span id="header-min-price" class="bg-emeraldDeepest/15 px-1.5 py-0.5 rounded text-[11px]">199 د.م</span>
+            <span id="header-min-price" class="hidden xs:inline bg-emeraldDeepest/15 px-1.5 py-0.5 rounded text-[11px]">199 د.م</span>
           </a>
 
           <button
             type="button"
             onclick="requestAdminAccess()"
             title="لوحة تحكم الإدارة (Supabase Backend)"
-            class="inline-flex items-center gap-1 bg-white/10 hover:bg-goldDesert hover:text-emeraldDeepest text-creamWarm border border-white/20 text-xs font-cairo font-bold px-2.5 sm:px-3 py-2.5 rounded-xl transition-all"
+            class="inline-flex items-center gap-1 bg-white/10 hover:bg-goldDesert hover:text-emeraldDeepest text-creamWarm border border-white/20 text-xs font-cairo font-bold px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl transition-all shrink-0"
           >
             <span>🔐</span>
             <span id="header-admin-label" class="hidden sm:inline">لوحة الإدارة</span>
           </button>
 
-          <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-2 rounded-xl border border-goldDesert/30 text-goldLight hover:bg-white/10">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-1.5 sm:p-2 rounded-xl border border-goldDesert/30 text-goldLight hover:bg-white/10 shrink-0">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
@@ -321,7 +332,7 @@
             <!-- Hero Price Box -->
             <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-4 bg-black/30 border border-goldDesert/35 rounded-2xl px-5 py-3.5">
               <div>
-                <span class="text-xs text-creamWarm/70 block">الثمن الرسمي المخفّض:</span>
+                <span id="hero-price-label" class="text-xs text-creamWarm/70 block">الثمن الرسمي المخفّض:</span>
                 <div class="flex items-baseline gap-2.5">
                   <span id="hero-price-current" class="font-cairo font-black text-3xl sm:text-4xl text-goldLight">199 <span class="text-base font-bold">درهم</span></span>
                   <span id="hero-price-old" class="text-base sm:text-lg text-creamWarm/45 line-through font-bold">249 درهم</span>
@@ -330,7 +341,7 @@
               <div class="h-9 w-[1px] bg-goldDesert/25 hidden sm:block"></div>
               <div class="text-start">
                 <span id="hero-price-unit" class="inline-block bg-emeraldNatural/25 border border-emeraldNatural/50 text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-lg">توصيل مجاني 100%</span>
-                <span class="block text-[11px] text-creamWarm/75 mt-1">الدفع نقداً عند الاستلام (COD)</span>
+                <span id="hero-cod-note" class="block text-[11px] text-creamWarm/75 mt-1">الدفع نقداً عند الاستلام (COD)</span>
               </div>
             </div>
 
@@ -523,10 +534,10 @@
             </div>
 
             <div id="calc-result" class="hidden space-y-4 animate-fadeUp">
-              <div class="flex items-center gap-3 bg-white/10 border border-goldDesert/35 rounded-2xl p-3">
+                <div class="flex items-center gap-3 bg-white/10 border border-goldDesert/35 rounded-2xl p-3">
                 <div id="calc-res-media" class="w-14 h-16 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center overflow-hidden"></div>
                 <div>
-                  <span class="text-[11px] font-bold text-goldLight block">النسخة المقترحة لك:</span>
+                  <span id="calc-res-vlabel" class="text-[11px] font-bold text-goldLight block">النسخة المقترحة لك:</span>
                   <strong id="res-variant-name" class="font-cairo font-black text-base text-white block"></strong>
                   <span id="res-variant-tag" class="text-xs text-emerald-300 font-bold"></span>
                 </div>
@@ -534,24 +545,24 @@
 
               <div class="grid grid-cols-2 gap-3">
                 <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
-                  <span class="text-xs text-creamWarm/70 block">الزيادة المطلوبة</span>
+                  <span id="calc-res-diff-label" class="text-xs text-creamWarm/70 block">الزيادة المطلوبة</span>
                   <strong id="res-diff" class="font-cairo text-xl font-black text-goldLight">+8 كغ</strong>
                 </div>
                 <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
-                  <span class="text-xs text-creamWarm/70 block">المدة المتوقعة</span>
+                  <span id="calc-res-weeks-label" class="text-xs text-creamWarm/70 block">المدة المتوقعة</span>
                   <strong id="res-weeks" class="font-cairo text-xl font-black text-white">8 - 10 أسابيع</strong>
                 </div>
               </div>
 
               <div class="bg-black/25 rounded-2xl p-3.5 border border-goldDesert/25">
-                <span class="text-xs font-bold text-goldLight block mb-1">🥄 الجرعة اليومية الموصى بها:</span>
+                <span id="calc-res-dose-label" class="text-xs font-bold text-goldLight block mb-1">🥄 الجرعة اليومية الموصى بها:</span>
                 <p id="res-dosage" class="text-xs sm:text-sm text-creamWarm/95 leading-relaxed"></p>
               </div>
 
               <div class="bg-gradient-to-l from-goldDesert/25 to-emeraldNatural/20 rounded-2xl p-4 border border-goldDesert/50">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <span class="text-xs font-bold text-goldLight block">📦 الباقة الأوفر لهدفك:</span>
+                    <span id="calc-res-pack-label" class="text-xs font-bold text-goldLight block">📦 الباقة الأوفر لهدفك:</span>
                     <strong id="res-pack-title" class="font-cairo text-base sm:text-lg font-black text-white"></strong>
                     <span id="res-pack-save" class="block text-xs text-emerald-300 font-bold mt-0.5"></span>
                   </div>
@@ -814,11 +825,11 @@
                     <div id="summary-media-slot" class="w-14 h-16 rounded-xl bg-white p-1 border border-goldDesert/45 shrink-0 flex items-center justify-center overflow-hidden"></div>
                     <div class="flex-1 text-xs sm:text-sm space-y-1">
                       <div class="flex justify-between items-center">
-                        <span class="text-creamWarm/75">الباقة المختارة:</span>
+                        <span id="summary-pack-label" class="text-creamWarm/75">الباقة المختارة:</span>
                         <strong id="summary-offer" class="font-cairo font-extrabold text-white"></strong>
                       </div>
                       <div class="flex justify-between items-center">
-                        <span class="text-creamWarm/75">النسخة:</span>
+                        <span id="summary-var-label" class="text-creamWarm/75">النسخة:</span>
                         <strong id="summary-variant" class="font-cairo font-bold text-goldLight"></strong>
                       </div>
                       <div class="flex justify-between items-center">
@@ -953,7 +964,8 @@
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-cairo font-bold text-sm px-4 py-2.5 rounded-xl shadow transition-all"
               >
-                <span>📲 واتساب:</span>
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+                <span id="footer-whatsapp-label">واتساب:</span>
                 <span id="footer-whatsapp-text" dir="ltr">07.15.66.23.47</span>
               </a>
 
@@ -984,7 +996,7 @@
       aria-label="تواصل معنا عبر واتساب"
       class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-cairo font-extrabold text-xs sm:text-sm px-3.5 py-3 rounded-full shadow-2xl transition-transform hover:scale-105"
     >
-      <span class="text-base">📲</span>
+      <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
       <span id="floating-whatsapp-text" class="hidden sm:inline" dir="ltr">07.15.66.23.47</span>
     </a>
 
@@ -1098,32 +1110,32 @@
 
       <!-- Admin Navigation Tabs -->
       <div class="bg-white border-b border-slate-200 px-4">
-        <div class="max-w-7xl mx-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2">
-          <button type="button" onclick="switchAdminTab('orders')" data-admin-tab="orders" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-emeraldDeepest text-goldLight transition-all">
+        <div class="max-w-7xl mx-auto flex flex-nowrap lg:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5">
+          <button type="button" onclick="switchAdminTab('orders')" data-admin-tab="orders" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-emeraldDeepest text-goldLight transition-all">
             📦 الطلبات الواردة (<span id="admin-orders-badge">0</span>)
           </button>
-          <button type="button" onclick="switchAdminTab('analytics')" data-admin-tab="analytics" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          <button type="button" onclick="switchAdminTab('analytics')" data-admin-tab="analytics" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             📈 إحصائيات الزوار والمدن (<span id="admin-abandoned-badge">0</span>)
           </button>
-          <button type="button" onclick="switchAdminTab('packs')" data-admin-tab="packs" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          <button type="button" onclick="switchAdminTab('packs')" data-admin-tab="packs" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             🏷️ الباقات والأسعار
           </button>
-          <button type="button" onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          <button type="button" onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             🏺 المنتوجات والصور
           </button>
-          <button type="button" onclick="switchAdminTab('customers')" data-admin-tab="customers" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          <button type="button" onclick="switchAdminTab('customers')" data-admin-tab="customers" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             👥 الزبائن والمخزون
           </button>
-          <button type="button" onclick="switchAdminTab('ingredients')" data-admin-tab="ingredients" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          <button type="button" onclick="switchAdminTab('ingredients')" data-admin-tab="ingredients" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             🌿 المكونات
           </button>
-          <button type="button" onclick="switchAdminTab('reviews')" data-admin-tab="reviews" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          <button type="button" onclick="switchAdminTab('reviews')" data-admin-tab="reviews" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             ⭐ آراء الزبائن
           </button>
-          <button type="button" onclick="switchAdminTab('faqs')" data-admin-tab="faqs" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          <button type="button" onclick="switchAdminTab('faqs')" data-admin-tab="faqs" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             ❓ الأسئلة الشائعة
           </button>
-          <button type="button" onclick="switchAdminTab('settings')" data-admin-tab="settings" class="admin-tab-btn shrink-0 px-4 py-2.5 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          <button type="button" onclick="switchAdminTab('settings')" data-admin-tab="settings" class="admin-tab-btn shrink-0 px-3.5 py-2 rounded-xl font-cairo font-bold text-xs sm:text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
             🎛️ الأقسام والنشر
           </button>
         </div>
@@ -3931,20 +3943,26 @@ export async function onRequestPost(context) {
 
       const tabsBox = document.getElementById('hero-tabs-container');
       if (tabsBox) {
+        const frTabLabels = {
+          men: '💪 Formule Homme (1KG)',
+          women: '🌸 Formule Femme (1KG)',
+          duo: '🔥 Offre Duo (2KG)',
+        };
         tabsBox.innerHTML = slides
           .map((s) => {
             const isActive = s.id === activeSlide.id;
+            const label = currentLang === 'fr' ? (frTabLabels[s.id] || s.tabLabel) : s.tabLabel;
             return `
               <button
                 type="button"
                 onclick="selectHeroSlide('${escapeHTML(s.id)}')"
-                class="px-4 py-2.5 rounded-xl font-cairo font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
+                class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-cairo font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest shadow-goldGlow'
                     : 'text-creamWarm/85 hover:bg-white/10'
                 }"
               >
-                ${escapeHTML(s.tabLabel)}
+                ${escapeHTML(label)}
               </button>`;
           })
           .join('');
@@ -3959,22 +3977,72 @@ export async function onRequestPost(context) {
         if (el) el.textContent = val;
       };
 
-      setText('hero-badge-text', activeSlide.badge || '');
-      setHtml('hero-headline', activeSlide.headline || '');
-      setHtml('hero-subheadline', activeSlide.subheadline || '');
+      const frSlidesCopy = {
+        men: {
+          badge: 'La Lahsa Sahraouia 100% Naturelle — Format Familial 1 KG Net',
+          headline: 'Prise de Masse, Énergie Maximale et <span class="gold-text-gradient">Gain de Poids Sain</span> 100% Naturel',
+          subheadline: 'L’alternative marocaine noble aux compléments chimiques ! Pot de <strong class="text-goldLight">1 KG net</strong> riche en miel pur, amandes, noix, pistaches, cajou et pollen sans cortisone.',
+          weightText: '1 Kilogramme Net (1KG)',
+          promoChip: 'Économisez 50 DH',
+          caption: 'Formule Homme & Sportifs (1KG)',
+          unitBadge: 'Livraison 100% Gratuite',
+          bullets: [
+            'Calories propres et protéines naturelles pour les muscles',
+            'Énergie intense avant le sport et récupération rapide',
+            'Poids net de 1 Kilogramme complet (cure de 1 mois)',
+            'Garanti 100% sans cortisone ni conservateurs',
+          ],
+        },
+        women: {
+          badge: 'La Lahsa Sahraouia 100% Naturelle Femme — 1 KG Net',
+          headline: 'Ouverture d’Appétit, <span class="rose-gold-gradient">Silhouette Harmonieuze & Beauté</span> 100% Naturelle',
+          subheadline: 'Recette sahraouie authentique conçue pour la femme marocaine ! Pot de <strong class="text-roseSoft">1 KG net</strong> au miel pur, fruits secs et pollen pour un gain de poids harmonieux sans cortisone.',
+          weightText: '1 Kilogramme Net (1KG)',
+          promoChip: 'Formule Femme 🌸',
+          caption: 'Formule Femme — Beauté, Santé & Énergie (1KG)',
+          unitBadge: 'Livraison 100% Gratuite',
+          bullets: [
+            'Ouverture naturelle et progressive de l’appétit',
+            'Prise de poids harmonieuse et féminine',
+            'Riche en vitamines pour l’éclat de la peau et la vitalité',
+            '100% sûre et garantie sans cortisone (Dardak)',
+          ],
+        },
+        duo: {
+          badge: '🔥 Offre N°1 au Maroc — Le 2ème pot à 100 DH seulement !',
+          headline: 'Offre Duo <span class="gold-text-gradient">2 Kilogrammes Complets</span> à 299 DH + Livraison Gratuite !',
+          subheadline: 'Profitez de <strong class="text-goldLight">2 Pots (2 KG Net) à 299 DH seulement</strong> au lieu de 498 DH ! Choisissez (Homme + Femme) ou 2 pots identiques et économisez 199 DH immédiatement.',
+          weightText: '2 Kilogrammes Net (2KG)',
+          promoChip: 'Économisez 199 DH 🔥',
+          caption: 'Offre Duo : 1 Pot Homme + 1 Pot Femme (2KG)',
+          unitBadge: 'Économie 199 DH + Livraison Gratuite',
+          bullets: [
+            'Le 2ème pot à 100 DH seulement — 199 DH d’économie !',
+            'Au choix : (Homme + Femme) ou 2 pots de la même formule',
+            'Format total de 2 Kilogrammes net pour 2 mois de cure',
+            'Livraison 100% gratuite et paiement à la livraison (COD)',
+          ],
+        },
+      };
+
+      const copy = currentLang === 'fr' && frSlidesCopy[activeSlide.id] ? frSlidesCopy[activeSlide.id] : activeSlide;
+
+      setText('hero-badge-text', copy.badge || '');
+      setHtml('hero-headline', copy.headline || '');
+      setHtml('hero-subheadline', copy.subheadline || '');
       setHtml(
         'hero-price-current',
         `${Number(activeSlide.price)} <span class="text-base font-bold">${currentLang === 'fr' ? 'DH' : 'درهم'}</span>`
       );
       setText('hero-price-old', `${Number(activeSlide.oldPrice)} ${currentLang === 'fr' ? 'DH' : 'درهم'}`);
-      setText('hero-price-unit', activeSlide.unitBadge || '');
-      setText('hero-weight-chip', `⚖️ ${activeSlide.weightText || '1KG'}`);
-      setText('hero-promo-chip', activeSlide.promoChip || '');
-      setText('hero-caption-text', activeSlide.caption || '');
+      setText('hero-price-unit', copy.unitBadge || '');
+      setText('hero-weight-chip', `⚖️ ${copy.weightText || '1KG'}`);
+      setText('hero-promo-chip', copy.promoChip || '');
+      setText('hero-caption-text', copy.caption || '');
 
       const bulletsBox = document.getElementById('hero-bullets');
-      if (bulletsBox && Array.isArray(activeSlide.bullets)) {
-        bulletsBox.innerHTML = activeSlide.bullets
+      if (bulletsBox && Array.isArray(copy.bullets)) {
+        bulletsBox.innerHTML = copy.bullets
           .map(
             (b) => `
             <li class="flex items-start gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
@@ -3987,7 +4055,7 @@ export async function onRequestPost(context) {
 
       const mediaSlot = document.getElementById('hero-media-slot');
       if (mediaSlot) {
-        mediaSlot.innerHTML = buildSmartMediaHTML(activeSlide.mediaKey, activeSlide.caption);
+        mediaSlot.innerHTML = buildSmartMediaHTML(activeSlide.mediaKey, copy.caption);
       }
     }
 
@@ -4034,10 +4102,17 @@ export async function onRequestPost(context) {
         selectedPackId = packs[0].id;
       }
 
+      const unitLabel = currentLang === 'fr' ? 'DH' : 'درهم';
+      const frPacks = {
+        PACK_1_BOTTLE: { title: '1 Pot (1KG Net)', desc: 'Format 1 Kilogramme net — Cure découverte', badge: '' },
+        PACK_2_BOTTLES: { title: '2 Pots (2KG Net)', desc: 'Le 2ème pot à 100 DH seulement !', badge: '🔥 Plus Populaire — Économie 199 DH' },
+      };
+
       grid.innerHTML = packs
         .map((p) => {
           const isSelected = p.id === selectedPackId;
           const savings = Math.max(0, Number(p.oldPrice) - Number(p.price));
+          const localized = currentLang === 'fr' && frPacks[p.id] ? frPacks[p.id] : p;
           return `
             <button
               type="button"
@@ -4049,23 +4124,23 @@ export async function onRequestPost(context) {
               }"
             >
               ${
-                p.badge
-                  ? `<span class="inline-block mb-2 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-[11px] px-3 py-0.5 rounded-full">${escapeHTML(p.badge)}</span>`
+                localized.badge
+                  ? `<span class="inline-block mb-2 bg-gradient-to-l from-goldDesert to-goldLight text-emeraldDeepest font-cairo font-black text-[11px] px-3 py-0.5 rounded-full">${escapeHTML(localized.badge)}</span>`
                   : ''
               }
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h4 class="font-cairo font-black text-base sm:text-lg text-charcoal">${escapeHTML(p.title)}</h4>
-                  <p class="text-xs text-slate-600 mt-0.5">${escapeHTML(p.desc)}</p>
+                  <h4 class="font-cairo font-black text-base sm:text-lg text-charcoal">${escapeHTML(localized.title)}</h4>
+                  <p class="text-xs text-slate-600 mt-0.5">${escapeHTML(localized.desc)}</p>
                   ${
                     savings > 0
-                      ? `<span class="inline-block mt-2 text-[11px] font-extrabold text-emeraldNatural bg-emerald-50 px-2.5 py-0.5 rounded-lg">توفير ${savings} درهم</span>`
+                      ? `<span class="inline-block mt-2 text-[11px] font-extrabold text-emeraldNatural bg-emerald-50 px-2.5 py-0.5 rounded-lg">${currentLang === 'fr' ? `Économie ${savings} DH` : `توفير ${savings} درهم`}</span>`
                       : ''
                   }
                 </div>
                 <div class="text-end shrink-0">
-                  <span class="block text-xs text-slate-400 line-through font-bold">${Number(p.oldPrice)} د.م</span>
-                  <strong class="font-cairo font-black text-2xl text-emeraldRoyal">${Number(p.price)} <span class="text-xs">درهم</span></strong>
+                  <span class="block text-xs text-slate-400 line-through font-bold">${Number(p.oldPrice)} ${unitLabel}</span>
+                  <strong class="font-cairo font-black text-2xl text-emeraldRoyal">${Number(p.price)} <span class="text-xs">${unitLabel}</span></strong>
                 </div>
               </div>
             </button>`;
@@ -4087,9 +4162,16 @@ export async function onRequestPost(context) {
         selectedVariantId = variants[0].id;
       }
 
+      const frVariants = {
+        duo: { label: 'Homme + Femme (Offre Duo)', shortDesc: '1 pot Homme + 1 pot Femme 🔥' },
+        men: { label: 'Formule Homme & Sportifs', shortDesc: 'Prise de masse & Énergie' },
+        women: { label: 'Formule Femme (Rose)', shortDesc: 'Ouverture d’appétit & Silhouette' },
+      };
+
       box.innerHTML = variants
         .map((v) => {
           const isSelected = v.id === selectedVariantId;
+          const localized = currentLang === 'fr' && frVariants[v.id] ? frVariants[v.id] : v;
           return `
             <button
               type="button"
@@ -4101,11 +4183,11 @@ export async function onRequestPost(context) {
               }"
             >
               <div class="w-12 h-14 rounded-xl bg-white border border-slate-200 p-1 shrink-0 overflow-hidden">
-                ${buildSmartMediaHTML(v.mediaKey, v.label)}
+                ${buildSmartMediaHTML(v.mediaKey, localized.label)}
               </div>
               <div class="min-w-0">
-                <strong class="font-cairo font-black text-xs sm:text-sm text-charcoal block truncate">${escapeHTML(v.label)}</strong>
-                <span class="text-[11px] text-slate-500 block mt-0.5">${escapeHTML(v.shortDesc)}</span>
+                <strong class="font-cairo font-black text-xs sm:text-sm text-charcoal block truncate">${escapeHTML(localized.label)}</strong>
+                <span class="text-[11px] text-slate-500 block mt-0.5">${escapeHTML(localized.shortDesc)}</span>
               </div>
             </button>`;
         })
@@ -4144,15 +4226,26 @@ export async function onRequestPost(context) {
     function renderStoreIngredients() {
       const grid = document.getElementById('store-ingredients-grid');
       if (!grid) return;
+      const frIngredients = [
+        { name: 'Miel Pur Naturel', desc: 'Énergie immédiate et immunité renforcée sans sucre raffiné.' },
+        { name: 'Huile d’Olive Vierge', desc: 'Calories saines favorisant une digestion optimale.' },
+        { name: 'Pollen d’Abeille', desc: 'Stimule naturellement l’appétit et réduit la fatigue.' },
+        { name: 'Amandes Marocaines', desc: 'Riches en protéines et fibres pour la masse musculaire.' },
+        { name: 'Noix (Cerneaux)', desc: 'Acides gras Oméga-3 pour une prise de poids saine.' },
+        { name: 'Pistaches Grillées', desc: 'Antioxydants et protéines végétales de haute qualité.' },
+        { name: 'Noix de Cajou', desc: 'Minéraux essentiels et énergie durable toute la journée.' },
+        { name: 'Plantes Sahraouies', desc: 'Recette sahraouie authentique pour stabiliser le poids.' },
+      ];
       grid.innerHTML = (STORE_DB.ingredients || [])
-        .map(
-          (ing) => `
+        .map((ing, idx) => {
+          const loc = currentLang === 'fr' && frIngredients[idx] ? frIngredients[idx] : ing;
+          return `
           <div class="rounded-3xl bg-creamWarm border border-emeraldDeepest/10 p-5 hover:border-goldDesert transition-all shadow-sm">
             <div class="w-12 h-12 rounded-2xl bg-white border border-goldDesert/30 flex items-center justify-center text-2xl mb-3 shadow-sm">${escapeHTML(ing.icon)}</div>
-            <h3 class="font-cairo font-black text-base text-charcoal mb-1">${escapeHTML(ing.name)}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(ing.desc)}</p>
-          </div>`
-        )
+            <h3 class="font-cairo font-black text-base text-charcoal mb-1">${escapeHTML(loc.name)}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(loc.desc)}</p>
+          </div>`;
+        })
         .join('');
     }
 
@@ -4216,13 +4309,113 @@ export async function onRequestPost(context) {
 
     function applyStoreSettingsAndVisibility() {
       const s = STORE_DB.settings;
+      const isFr = currentLang === 'fr';
       const topBar = document.getElementById('top-announcement-bar');
       if (topBar) topBar.classList.toggle('hidden', s.showTopBar === false);
       const topText = document.getElementById('top-announcement-text');
-      if (topText && s.announcementHtml) topText.innerHTML = s.announcementHtml;
+      if (topText) {
+        topText.innerHTML = isFr
+          ? '🔥 Offre Officielle : 1 Pot <span class="text-goldLight">1KG à 199 DH</span> | 2 Pots <span class="text-goldLight">2KG à 299 DH seulement</span> (Économie 199 DH) | Livraison 100% Gratuite au Maroc 🇲🇦'
+          : (s.announcementHtml || '');
+      }
 
       const subEl = document.getElementById('header-brand-subtitle');
-      if (subEl) subEl.textContent = s.brandSubtitle;
+      if (subEl) subEl.textContent = isFr ? 'Lahsa Sahraouia 100% Naturelle — Format 1KG' : s.brandSubtitle;
+
+      const setText = (id, ar, fr) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = isFr ? fr : ar;
+      };
+      const setHtml = (id, ar, fr) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = isFr ? fr : ar;
+      };
+
+      setText('nav-link-products', 'المنتوجات', 'Produits');
+      setText('nav-text-calculator', 'الحاسبة الذكية', 'Calculateur IA');
+      setText('nav-link-ingredients', 'المكونات', 'Ingrédients');
+      setText('nav-link-reviews', 'آراء الزبائن', 'Avis Clients');
+      setText('nav-link-faq', 'الأسئلة الشائعة', 'FAQ');
+      setText('header-order-label', 'اطلب الآن', 'Commander');
+      setText('header-admin-label', 'لوحة الإدارة', 'Admin');
+
+      setText('hero-tabs-prompt', 'اختر النسخة أو العرض المناسب لهدفك:', 'Choisissez la formule adaptée à votre objectif :');
+      setText('hero-price-label', 'الثمن الرسمي المخفّض:', 'Prix officiel remisé :');
+      setText('hero-cod-note', 'الدفع نقداً عند الاستلام (COD)', 'Paiement en espèces à la livraison (COD)');
+      setText('hero-primary-cta-text', 'اطلب الآن — توصيل مجاني 🚚', 'Commander — Livraison Gratuite 🚚');
+      setText('hero-calc-cta-text', '🤖 احسب برنامجك بالذكاء الاصطناعي', '🤖 Calculer mon programme IA');
+      setText('hero-best-offer-btn', '🔥 عرض الثنائي: قنينتان (2KG) بـ 299 درهم فقط + توصيل مجاني', '🔥 Offre Duo : 2 Pots (2KG) à 299 DH seulement + Livraison Gratuite');
+
+      setText('trust-1-title', 'طبيعي 100%', '100% Naturel');
+      setText('trust-1-sub', 'مكسرات كاملة وعسل حر', 'Fruits secs entiers & miel pur');
+      setText('trust-2-title', 'خالي من الكورتيزون', 'Sans Cortisone');
+      setText('trust-2-sub', 'آمن ومضمون بدون دردك', 'Sûr et garanti sans Dardak');
+      setText('trust-3-title', 'وزن صافي 1KG', 'Poids Net 1KG');
+      setText('trust-3-sub', 'حجم عائلي يدوم طويلاً', 'Format familial longue durée');
+      setText('trust-4-title', 'توصيل مجاني 100%', 'Livraison 100% Gratuite');
+      setText('trust-4-sub', 'الدفع عند الاستلام بكل المغرب', 'Paiement à la livraison au Maroc');
+
+      setText('calc-badge-text', 'تقنية ذكية حصرية لمتجر NATUMASS', 'Technologie IA exclusive NATUMASS');
+      setHtml('calc-heading', 'حاسبة <span class="text-emeraldRoyal">NATUMASS</span> الذكية للجرعة والباقة', 'Calculateur Intelligent <span class="text-emeraldRoyal">NATUMASS</span>');
+      setText('calc-subheading', 'أدخل بياناتك ليحسب النظام الزيادة المطلوبة، النسخة الأنسب لجسمك، الجرعة اليومية، المدة المتوقعة، والباقة الأوفر.', 'Entrez vos informations pour découvrir votre formule idéale, le dosage quotidien et la durée estimée.');
+      setText('calc-gender-label', 'الجنس', 'Sexe');
+      setText('calc-male-text', 'رجل', 'Homme');
+      setText('calc-female-text', 'امرأة', 'Femme');
+      setText('calc-age-label', 'العمر (سنة)', 'Âge (ans)');
+      setText('calc-current-label', 'الوزن الحالي (كغ)', 'Poids actuel (kg)');
+      setText('calc-target-label', 'الوزن المطلوب (كغ)', 'Poids souhaité (kg)');
+      setText('calc-activity-label', 'مستوى النشاط الرياضي', 'Niveau d’activité physique');
+      setText('calc-act-none', 'بدون رياضة (نشاط يومي عادي)', 'Sans sport (activité quotidienne)');
+      setText('calc-act-light', 'رياضة خفيفة (مشي / تمارين منزلية)', 'Sport léger (marche / maison)');
+      setText('calc-act-gym', 'كمال الأجسام والجيم (تمرين مكثف)', 'Musculation & Salle de sport');
+      setText('calc-submit-text', 'احسب برنامجي المثالي الآن', 'Calculer mon programme idéal');
+      setText('calc-idle-title', 'برنامجك الشخصي جاهز للحساب', 'Votre programme personnalisé est prêt');
+      setText('calc-apply-btn-text', 'اعتماد هذه التوصية في استمارة الطلب', 'Appliquer cette recommandation à ma commande');
+
+      setText('ing-badge-text', '🔍 بطاقة الشفافية الكاملة للمكونات', '🔍 Transparence Totale des Ingrédients');
+      setHtml('ing-heading', 'مكونات <span class="text-emeraldRoyal">طبيعية 100%</span> واضحة ومضمونة', 'Ingrédients <span class="text-emeraldRoyal">100% Naturels</span> et Garantis');
+      setText('cortisone-badge-text', 'شهادة الشفافية والأمان 100%', 'Garantie Pureté & Sécurité 100%');
+      setText('cortisone-banner-title', 'خالي تماماً من الكورتيزون (دردك) والمواد الحافظة', '100% Sans Cortisone (Dardak) ni Conservateurs');
+
+      setText('order-top-badge', 'استمارة الطلب السريعة — الدفع عند الاستلام والتوصيل مجاني 100%', 'Formulaire Rapide — Paiement à la Livraison & Livraison Gratuite');
+      setHtml('order-main-heading', 'اطلب الآن من <span class="gold-text-gradient">NATUMASS</span>', 'Commandez sur <span class="gold-text-gradient">NATUMASS</span>');
+      setText('order-main-sub', 'استفد من التخفيض الرسمي والتوصيل المجاني لجميع المدن المغربية — لا تدفع شيئاً الآن، الدفع نقداً فقط عند استلام طلبيتك.', 'Profitez de la remise officielle et de la livraison gratuite partout au Maroc — Payez uniquement à la réception.');
+      setText('order-ribbon-title', 'اطلب الآن — الدفع عند الاستلام والتوصيل مجاني 100%', 'Commandez — Paiement à la livraison & Livraison 100% Gratuite');
+      setText('order-ribbon-fast', '⚡ شحن سريع خلال 24-48 ساعة', '⚡ Expédition rapide 24h-48h');
+      setText('step1-title', 'اختر الباقة المناسبة لك', 'Choisissez votre pack');
+      setText('step1-sub', 'جميع الباقات تشمل توصيلاً مجانياً لجميع مدن المغرب 🇲🇦', 'Tous les packs incluent la livraison gratuite partout au Maroc 🇲🇦');
+      setText('variant-step-title', 'اختر النسخة المطلوبة', 'Choisissez votre formule');
+      setText('variant-step-sub', 'اختر النسخة التي تناسب هدفك', 'Sélectionnez la formule adaptée à votre objectif');
+      setText('step3-title', 'أدخل معلومات التوصيل لتأكيد طلبك', 'Vos informations de livraison');
+      setText('step3-sub', 'لن تدفع شيئاً الآن — الدفع نقداً عند استلام طلبيتك وفحصها', 'Aucun paiement en ligne — Paiement en espèces à la réception');
+      setHtml('label-order-name', 'الاسم الكامل <span class="text-red-500">*</span>', 'Nom complet <span class="text-red-500">*</span>');
+      setHtml('label-order-phone', 'رقم الهاتف المغربي (واتساب أو اتصال) <span class="text-red-500">*</span>', 'Téléphone Marocain (WhatsApp/Appel) <span class="text-red-500">*</span>');
+      setHtml('label-order-region', 'الجهة (المغرب) <span class="text-xs text-slate-400 font-semibold">(اختياري)</span>', 'Région (Maroc) <span class="text-xs text-slate-400 font-semibold">(Optionnel)</span>');
+      setHtml('label-order-city', 'المدينة <span class="text-red-500">*</span>', 'Ville <span class="text-red-500">*</span>');
+      setHtml('label-order-notes', 'العنوان / ملاحظات التوصيل <span class="text-xs text-slate-400 font-semibold">(اختياري)</span>', 'Adresse / Notes de livraison <span class="text-xs text-slate-400 font-semibold">(Optionnel)</span>');
+      setText('summary-heading', '🧾 ملخص طلبيتك', '🧾 Récapitulatif de votre commande');
+      setText('summary-ready-badge', 'جاهز للشحن', 'Prêt à expédier');
+      setText('summary-pack-label', 'الباقة المختارة:', 'Pack sélectionné :');
+      setText('summary-var-label', 'النسخة:', 'Formule :');
+      setText('summary-old-label', 'السعر الأصلي:', 'Prix initial :');
+      setText('summary-save-label', 'قيمة الخصم:', 'Économie :');
+      setText('summary-ship-label', 'التوصيل لجميع المدن:', 'Livraison partout au Maroc :');
+      setText('summary-ship-val', 'مجاني (0 درهم) ✅', 'Gratuite (0 DH) ✅');
+      setText('summary-total-label', 'المبلغ الإجمالي عند الاستلام:', 'Total à payer à la livraison :');
+      setText('checkout-btn-label', 'تأكيد الطلب الآن', 'Confirmer ma commande');
+      setText('summary-pill-1', 'الدفع عند الاستلام', 'Paiement à la livraison');
+      setText('summary-pill-2', 'توصيل 24-48 ساعة', 'Livraison 24h-48h');
+      setText('summary-pill-3', 'طبيعي 100%', '100% Naturel');
+      setText('rev-badge-text', '⭐ تجارب حقيقية من مدن المغرب', '⭐ Avis vérifiés partout au Maroc');
+      setHtml('rev-heading', 'آراء زبائن <span class="text-emeraldRoyal">NATUMASS</span>', 'Avis des clients <span class="text-emeraldRoyal">NATUMASS</span>');
+      setText('faq-badge-text', '❓ إجابات واضحة وصريحة', '❓ Réponses claires');
+      setText('faq-heading', 'الأسئلة الشائعة حول NATUMASS', 'Questions Fréquentes (FAQ)');
+      setText('footer-whatsapp-label', 'واتساب:', 'WhatsApp :');
+
+      const nameInp = document.getElementById('order-name');
+      if (nameInp) nameInp.placeholder = isFr ? 'Ex: Mohamed Alami / Salma Bennani' : 'مثال: محمد العلمي / سلمى بناني';
+      const notesInp = document.getElementById('order-notes');
+      if (notesInp) notesInp.placeholder = isFr ? 'Quartier ou horaire de livraison souhaité' : 'الحي أو وقت الاتصال المناسب بك';
 
       const cleanWa = String(s.whatsappNumber || '212715662347').replace(/[^\d]/g, '');
       const waHref = `https://wa.me/${cleanWa}`;
@@ -4237,7 +4430,7 @@ export async function onRequestPost(context) {
 
       const minPrice = Math.min(...(STORE_DB.packs || []).map((p) => Number(p.price) || 199));
       const minEl = document.getElementById('header-min-price');
-      if (minEl) minEl.textContent = `${minPrice} ${currentLang === 'fr' ? 'DH' : 'درهم'}`;
+      if (minEl) minEl.textContent = `${minPrice} ${isFr ? 'DH' : 'درهم'}`;
 
       document.getElementById('trust-strip')?.classList.toggle('hidden', s.showTrustStrip === false);
       document.getElementById('calculator-section')?.classList.toggle('hidden', s.showCalculator === false);
