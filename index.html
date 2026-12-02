@@ -3099,7 +3099,7 @@
         .map((o) => {
           const cleanWa = String(o.phone || '').replace(/^\+212/, '212').replace(/^0/, '212').replace(/[^\d]/g, '');
           const waConfirmMsg = encodeURIComponent(
-            `السلام عليكم ${o.fullName} 👋 معك فريق NATUMASS بخصوص طلبيتك رقم ${o.orderId} (${o.pack} - ${o.variant}) بثمن ${o.totalPrice} والتوصيل مجاني إلى ${o.city}. هل نؤكد إرسالها؟ 🌿`
+            `السلام عليكم ${o.fullName} 👋\nمعك فريق *NATUMASS* بخصوص طلبيتك رقم *${o.orderId}*:\n• الباقة: ${o.pack}\n• النسخة: ${o.variant}\n• المجموع عند الاستلام: *${o.totalPrice}* (توصيل مجاني إلى ${o.city})\n\nالمرجو اختيار ردك لتأكيد الشحن:\n*1* - تأكيد الطلب ✅\n*2* - إلغاء الطلب ❌`
           );
           return `
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -3122,7 +3122,7 @@
                     .join('')}
                 </select>
                 <a href="https://wa.me/${cleanWa}?text=${waConfirmMsg}" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] text-white font-cairo font-bold text-xs px-3.5 py-2 rounded-xl hover:brightness-105">
-                  📲 واتساب الزبون
+                  📲 رسالة تأكيد / إلغاء (1 أو 2)
                 </a>
                 <button type="button" onclick="deleteAdminOrder('${escapeHTML(o.orderId)}')" class="bg-red-50 hover:bg-red-100 text-red-600 font-cairo font-bold text-xs px-3 py-2 rounded-xl">
                   🗑️
