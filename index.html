@@ -1807,6 +1807,7 @@
     let isSupabaseSchemaReady = false;
     let currentAdminUser = null;
     const DB_STORAGE_KEY = 'natumass_cms_db_v9';
+    const LEGACY_DB_STORAGE_KEY = 'natumass_cms_db_v8';
     const VISITOR_SESSION_KEY = 'natumass_visitor_sid_v1';
 
     function escapeHTML(str) {
@@ -2091,6 +2092,18 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           const def = createDefaultDatabase();
+          let legacySessions = [];
+          try {
+            const oldRaw = localStorage.getItem(LEGACY_DB_STORAGE_KEY);
+            if (oldRaw) {
+              const oldParsed = JSON.parse(oldRaw);
+              if (Array.isArray(oldParsed.visitorSessions)) legacySessions = oldParsed.visitorSessions;
+            }
+          } catch (e) {}
+          const mergedMap = new Map();
+          [...legacySessions, ...(Array.isArray(parsed.visitorSessions) ? parsed.visitorSessions : [])].forEach((v) => {
+            if (v && v.sessionId) mergedMap.set(v.sessionId, v);
+          });
           return {
             settings: { ...def.settings, ...(parsed.settings || {}) },
             images: { ...def.images, ...(parsed.images || {}) },
@@ -2102,7 +2115,7 @@
             faqs: Array.isArray(parsed.faqs) ? parsed.faqs : def.faqs,
             articles: Array.isArray(parsed.articles) && parsed.articles.length ? parsed.articles : def.articles,
             orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-            visitorSessions: Array.isArray(parsed.visitorSessions) ? parsed.visitorSessions : [],
+            visitorSessions: Array.from(mergedMap.values()).slice(0, 250),
             errorLogs: Array.isArray(parsed.errorLogs) ? parsed.errorLogs : [],
           };
         }
@@ -2339,6 +2352,10 @@
       const device = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'هاتف 📱' : 'حاسوب 💻';
       const endpoints = [
         {
+          url: 'https://get.geojs.io/v1/ip/geo.json',
+          parse: (d) => (d && d.city ? { city: d.city, region: d.region || '' } : null),
+        },
+        {
           url: 'https://ipwho.is/',
           parse: (d) => (d && d.success !== false && d.city ? { city: d.city, region: d.region || '' } : null),
         },
@@ -2351,7 +2368,7 @@
       for (const ep of endpoints) {
         try {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 3500);
+          const timer = setTimeout(() => controller.abort(), 4000);
           const res = await fetch(ep.url, { signal: controller.signal });
           clearTimeout(timer);
           if (!res.ok) continue;
@@ -2415,16 +2432,16 @@
 
         STORE_DB.visitorSessions = STORE_DB.visitorSessions.slice(0, 250);
         saveDatabase();
+        updateAdminBadgeCount();
+        if (!document.getElementById('admin-backend-view')?.classList.contains('hidden')) {
+          renderAdminVisitorAnalytics();
+        }
 
-        if (supabaseClient && isSupabaseSchemaReady) {
+        if (supabaseClient) {
           supabaseClient
-            .from('audit_logs')
-            .insert({
-              actor_email: 'visitor_tracker',
-              action: `VISITOR_${entry.stage.toUpperCase()}`,
-              entity_type: 'visitor_session',
-              entity_id: sid,
-              details: entry,
+            .rpc('log_visitor_session', {
+              p_session_id: sid,
+              p_details: entry,
             })
             .then(() => {})
             .catch(() => {});
