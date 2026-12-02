@@ -2271,6 +2271,106 @@
       }
     }
 
+    function translateMoroccanCityName(rawCity) {
+      const c = String(rawCity || '').trim().toLowerCase();
+      if (!c) return '';
+      const cityMap = {
+        casablanca: 'الدار البيضاء',
+        rabat: 'الرباط',
+        sale: 'سلا',
+        'salé': 'سلا',
+        marrakech: 'مراكش',
+        marrakesh: 'مراكش',
+        tangier: 'طنجة',
+        tanger: 'طنجة',
+        fes: 'فاس',
+        'fès': 'فاس',
+        fez: 'فاس',
+        agadir: 'أكادير',
+        meknes: 'مكناس',
+        'meknès': 'مكناس',
+        oujda: 'وجدة',
+        kenitra: 'القنيطرة',
+        'kénitra': 'القنيطرة',
+        tetouan: 'تطوان',
+        'tétouan': 'تطوان',
+        temara: 'تمارة',
+        'témara': 'تمارة',
+        mohammedia: 'المحمدية',
+        laayoune: 'العيون',
+        'laâyoune': 'العيون',
+        dakhla: 'الداخلة',
+        'beni mellal': 'بني ملال',
+        'béni mellal': 'بني ملال',
+        'el jadida': 'الجديدة',
+        safi: 'آسفي',
+        nador: 'الناظور',
+        khouribga: 'خريبكة',
+        settat: 'سطات',
+        taza: 'تازة',
+        'al hoceima': 'الحسيمة',
+        errachidia: 'الرشيدية',
+        guelmim: 'كلميم',
+        berrechid: 'برشيد',
+        khemisset: 'الخميسات',
+        larache: 'العرائش',
+        ouarzazate: 'ورزازات',
+        inezgane: 'إنزكان',
+        'ait melloul': 'أيت ملول',
+        berkane: 'بركان',
+        taourirt: 'تاوريرت',
+        guercif: 'جرسيف',
+        taroudant: 'تارودانت',
+        tiznit: 'تيزنيت',
+        essaouira: 'الصويرة',
+        khenifra: 'خنيفرة',
+        'fqih ben salah': 'الفقيه بن صالح',
+        'sidi slimane': 'سيدي سليمان',
+        'sidi kacem': 'سيدي قاسم',
+        chefchaouen: 'شفشاون',
+        fnideq: 'الفنيدق',
+        martil: 'مرتيل',
+        mdiq: 'المضيق',
+      };
+      return cityMap[c] || rawCity;
+    }
+
+    async function detectVisitorCityByIP() {
+      const device = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'هاتف 📱' : 'حاسوب 💻';
+      const endpoints = [
+        {
+          url: 'https://ipwho.is/',
+          parse: (d) => (d && d.success !== false && d.city ? { city: d.city, region: d.region || '' } : null),
+        },
+        {
+          url: 'https://ipapi.co/json/',
+          parse: (d) => (d && !d.error && d.city ? { city: d.city, region: d.region || '' } : null),
+        },
+      ];
+
+      for (const ep of endpoints) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3500);
+          const res = await fetch(ep.url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const parsed = ep.parse(json);
+          if (parsed && parsed.city) {
+            const arCity = translateMoroccanCityName(parsed.city);
+            recordVisitorActivity({
+              city: `${arCity} (${device})`,
+              region: parsed.region || '',
+            });
+            return;
+          }
+        } catch (e) {
+          // Try next geolocation provider silently
+        }
+      }
+    }
+
     function recordVisitorActivity(patch = {}) {
       try {
         if (!Array.isArray(STORE_DB.visitorSessions)) STORE_DB.visitorSessions = [];
@@ -4380,6 +4480,7 @@
       injectAnalyticsTrackers();
       renderEntireStorefront();
       recordVisitorActivity({ stage: 'visited' });
+      detectVisitorCityByIP();
       setupCheckoutFormAbandonmentTracker();
       if (window.location.hash === '#admin') {
         requestAdminAccess();
